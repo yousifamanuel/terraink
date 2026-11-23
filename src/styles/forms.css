@@ -4463,7 +4463,7 @@ button.color-editor-target.is-off:focus-visible {
   text-transform: uppercase;
 }
 
-/* Font list: each name in its own font, on the theme's colors. */
+/* Font list: each name in its own font, on the app's field colors. */
 .font-picker-field {
   display: grid;
   gap: 4px;
@@ -4477,8 +4477,12 @@ button.color-editor-target.is-off:focus-visible {
 }
 
 .font-picker {
+  --font-list-bg: #0b151e;
+  --font-list-bg: hsl(from #0b151e calc(h + var(--app-hue-shift, 0)) calc(s * var(--app-sat, 1)) l);
   display: grid;
   gap: 4px;
+  color: #ebf3fa;
+  color: hsl(from #ebf3fa var(--app-text-hue, calc(h + var(--app-hue-shift, 0))) var(--app-text-s, calc(s * var(--app-sat, 1))) l / alpha);
 }
 
 /* Closed state: the current font, written in itself. */
@@ -4492,6 +4496,8 @@ button.font-picker-trigger {
   border: 1px solid rgba(151, 183, 207, 0.26);
   border: 1px solid hsl(from rgba(151, 183, 207, 0.26) var(--app-text-hue, calc(h + var(--app-hue-shift, 0))) var(--app-text-s, calc(s * var(--app-sat, 1))) l / alpha);
   border-radius: 10px;
+  background: var(--font-list-bg);
+  color: inherit;
   font-size: 1rem;
   font-weight: 400;
   text-align: left;
@@ -4527,6 +4533,7 @@ button.font-picker-trigger:focus-visible {
   border: 1px solid rgba(151, 183, 207, 0.26);
   border: 1px solid hsl(from rgba(151, 183, 207, 0.26) var(--app-text-hue, calc(h + var(--app-hue-shift, 0))) var(--app-text-s, calc(s * var(--app-sat, 1))) l / alpha);
   border-radius: 10px;
+  background: var(--font-list-bg);
 }
 
 .font-picker-list::-webkit-scrollbar {

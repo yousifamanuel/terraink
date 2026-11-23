@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ensureFont } from "@/core/services";
 import { posterTitleWeight } from "@/core/fonts";
@@ -9,9 +9,6 @@ interface FontPickerProps {
   value: string;
   options: FontOption[];
   onSelect: (family: string) => void;
-  /** Theme colors, so the list previews the poster look. */
-  backgroundColor: string;
-  textColor: string;
 }
 
 const DEFAULT_FAMILY = "Space Grotesk";
@@ -25,15 +22,13 @@ const fontStack = (family: string) =>
 
 /**
  * Font dropdown: closed until clicked, then every font is listed at once,
- * each name written in its own font on the theme's colors. The fonts are
+ * each name written in its own font. The fonts are
  * loaded only when the list is first opened.
  */
 export default function FontPicker({
   value,
   options,
   onSelect,
-  backgroundColor,
-  textColor,
 }: FontPickerProps) {
   const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
@@ -114,8 +109,6 @@ export default function FontPicker({
         aria-expanded={isOpen}
         aria-label={`${t("poster.typography.font")}: ${labelFor(current)}`}
         style={{
-          backgroundColor,
-          color: textColor,
           fontFamily: fontStack(current),
           fontWeight: fontWeight(current),
         }}
@@ -128,22 +121,13 @@ export default function FontPicker({
         />
       </button>
       {isOpen ? (
-        <div
-          className="font-picker-list-wrap"
-          style={
-            {
-              color: textColor,
-              "--font-list-bg": backgroundColor,
-            } as CSSProperties
-          }
-        >
+        <div className="font-picker-list-wrap">
           <div
             ref={listRef}
             className="font-picker-list"
             onScroll={updateHasMore}
             role="listbox"
             aria-label={t("poster.typography.font")}
-            style={{ backgroundColor, color: textColor }}
           >
             {options.map((option) => {
               const family = String(option.value || "").trim();

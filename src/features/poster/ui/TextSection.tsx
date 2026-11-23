@@ -40,7 +40,7 @@ export default function TextSection({
   fontOptions,
 }: TextSectionProps) {
   const { t } = useTranslation();
-  const { state, dispatch, effectiveTheme } = usePosterContext();
+  const { state, dispatch } = usePosterContext();
   // The fields show what the poster prints, which follows the zoom until
   // the user types their own text.
   const posterNames = resolvePosterNames({
@@ -234,8 +234,6 @@ export default function TextSection({
             value={form.fontFamily}
             options={fontOptions}
             onSelect={(family) => setField("fontFamily", family)}
-            backgroundColor={effectiveTheme.ui.bg}
-            textColor={effectiveTheme.ui.text}
           />
         </div>
         <label className="toggle-field">
