@@ -1,76 +1,43 @@
 # Terraink Contributor License Agreement (CLA)
 
-Thank you for your interest in contributing to Terraink ("the Project"), owned and maintained by Yousuf Amanuel ("the Maintainer").
+## What this means for you
 
-By submitting a pull request or other Contribution to this Project, you agree to the following terms.
+- You keep the copyright to your contribution.
+- We may also use your contribution under other licenses than AGPL-3.0.
+- Nothing else changes for you.
 
-## 1. Definitions
+The terms below are the binding part. This summary only explains them.
 
-- **"Contribution"** means any original work of authorship, including modifications or additions to existing work, that you intentionally submit to the Project.
-- **"Submit"** means any form of code or content sent to the Project, including pull requests, patches, and commits, excluding issues, discussions, and communications conspicuously marked "Not a Contribution."
+## Terms
 
-## 2. Grant of Copyright License
+This agreement is between you and Yousuf Amanuel, who maintains Terraink ("we", "us"). It applies to every contribution you submit to Terraink.
 
-You grant the Maintainer a **perpetual, worldwide, irrevocable, non-exclusive, royalty-free license** to use, reproduce, modify, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute your Contributions and any derivative works thereof.
+### 1. Contribution
 
-This license grant is intended to enable the Project’s dual-licensing model, allowing the Maintainer to distribute the Project under both open-source and commercial or proprietary terms, while ensuring the long-term sustainability of the Project.
+A "contribution" is any code, documentation or other work you submit to the project, for example as a pull request, patch or commit. Issues, discussions and anything you mark "Not a contribution" are not contributions.
 
-This includes the right for the Maintainer to:
+### 2. Copyright license
 
-- Relicense your Contributions under different license terms, including proprietary or commercial licenses.
-- Include your Contributions in products or services offered under terms other than the GNU Affero General Public License v3.0 (AGPL-3.0).
-- Sublicense these rights to third parties.
+You keep the copyright to your contribution. You grant us a perpetual, worldwide, irrevocable, non-exclusive, royalty-free license to use, copy, modify, publicly display, distribute and sublicense your contribution and works based on it, under any license terms, including commercial ones. This lets us offer Terraink under other licenses alongside AGPL-3.0.
 
-## 2.1 Patent Grant
+Because this license is non-exclusive, you can still use and license your own contribution however you like.
 
-You grant the Maintainer a **perpetual, worldwide, non-exclusive, royalty-free patent license** to any patents you own or control that are necessarily infringed by your Contribution or by the use, modification, or distribution of your Contribution within the Project.
+### 3. Patent license
 
-## 3. Your Rights
+If you own or control patents that your contribution necessarily infringes, on its own or by its use, modification or distribution in Terraink, you grant us a perpetual, worldwide, non-exclusive, royalty-free license under those patents for that use.
 
-You retain copyright over your Contributions.
+### 4. Your right to submit
 
-You may use, reproduce, modify, and distribute your own Contributions independently of the Project.
+You confirm that you have the right to submit your contribution under this agreement: it is your own work, or you have permission to submit it. If your employer or school has rights to your work, you have their permission. Apart from this, you provide your contribution "as is", without any warranty.
 
-However:
+### 5. Project license
 
-- Any portion of the Project that incorporates your Contributions, or that your Contributions depend on, remains subject to the terms of the Project’s license (AGPL-3.0), unless otherwise relicensed by the Maintainer under the rights granted in this Agreement.
-- All distributions of the Project or substantial portions thereof must retain existing copyright notices and attribution, in accordance with the applicable open-source license.
+Terraink is licensed under the GNU Affero General Public License v3.0 (AGPL-3.0). Contributions we include are published under AGPL-3.0 too, and we may also offer them under other licenses as described in section 2. We do not have to accept or use any contribution.
 
-This Agreement does not grant you any right to:
+### 6. Trademarks
 
-- Distribute, sublicense, or sell the Project beyond what the AGPL-3.0 permits.
-- Use the Project’s name, logos, trademarks, or branding.
-- Represent yourself as acting on behalf of the Project or imply endorsement by the Maintainer.
+This agreement gives no rights to the Terraink name, logo or other trademarks. See [TRADEMARK.md](./TRADEMARK.md).
 
-## 4. Representations
+### 7. How you agree
 
-You represent and warrant that:
-
-- Each Contribution is your original creation, or you have the necessary rights to submit it under the terms of this Agreement.
-- Your Contribution does not infringe or violate any third-party rights, including copyright, patent, trademark, trade secret, or other proprietary rights.
-- If your employer or institution has rights to your work, you have obtained all necessary permissions to submit the Contribution under these terms.
-- You are legally entitled to grant the licenses described in this Agreement.
-
-## 5. No Obligation
-
-The Maintainer is under no obligation to accept, review, merge, or use any Contribution.
-
-Submitting a Contribution does not create any contractual obligation, partnership, or employment relationship between you and the Maintainer.
-
-## 6. Project License
-
-The Project is currently licensed under the **GNU Affero General Public License v3.0 (AGPL-3.0)**.
-
-The Maintainer may also distribute the Project under alternative license terms (including commercial or proprietary licenses) as permitted by the rights granted in this Agreement.
-
-Unless otherwise specified, Contributions incorporated into the Project will be made available under the AGPL-3.0.
-
-## 7. Trademark and Branding
-
-For the avoidance of doubt, this Agreement does not grant any rights to use the Project’s name, trademarks, logos, or branding.
-
-Any such use requires prior written permission from the Maintainer.
-
-## 8. How to Sign
-
-By opening a pull request and checking the CLA confirmation box in the pull request template, you acknowledge that you have read, understood, and agree to the terms of this Contributor License Agreement.
+You agree to these terms by submitting a contribution. In a pull request, you confirm this by checking the CLA box in the pull request template.
