@@ -7,6 +7,7 @@ bun install          # install dependencies
 bun run dev          # start dev server (http://localhost:5173)
 bun run build        # production build
 bun run typecheck    # type-check without emitting
+bun test             # run unit tests (tests/)
 bun run i18n:check   # check translation files against en.json
 ```
 

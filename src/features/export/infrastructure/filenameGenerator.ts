@@ -1,14 +1,14 @@
 import { slugify } from "@/shared/utils/string";
 
-function createTimestamp(): string {
-  const date = new Date();
-  const year = String(date.getFullYear());
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
-  const hours = String(date.getHours()).padStart(2, "0");
-  const minutes = String(date.getMinutes()).padStart(2, "0");
-  const seconds = String(date.getSeconds()).padStart(2, "0");
-  return `${year}${month}${day}_${hours}${minutes}${seconds}`;
+/** Used when the title leaves nothing for the file name. */
+const FALLBACK_NAME = "terraink";
+
+const pad = (value: number) => String(value).padStart(2, "0");
+
+/** "2026-11-29_1432": date and time of the export, to the minute. */
+function createTimestamp(date: Date): string {
+  const day = `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+  return `${day}_${pad(date.getHours())}${pad(date.getMinutes())}`;
 }
 
 function normalizeExtension(value: string | undefined): string {
@@ -18,12 +18,17 @@ function normalizeExtension(value: string | undefined): string {
   return trimmed || "png";
 }
 
+/**
+ * File name for an export: <title>_<theme>_<YYYY-MM-DD>_<HHMM>.<ext>.
+ * Dashes join words inside a part, underscores separate the parts.
+ */
 export function createPosterFilename(
-  cityOrLocation: string,
-  themeId: string,
+  title: string,
+  themeName: string,
   extension = "png",
+  date: Date = new Date(),
 ): string {
-  const citySlug = slugify(cityOrLocation) || "city";
-  const normalizedExtension = normalizeExtension(extension);
-  return `${citySlug}_${themeId}_${createTimestamp()}.${normalizedExtension}`;
+  const titleSlug = slugify(title) || FALLBACK_NAME;
+  const parts = [titleSlug, slugify(themeName), createTimestamp(date)].filter(Boolean);
+  return `${parts.join("_")}.${normalizeExtension(extension)}`;
 }

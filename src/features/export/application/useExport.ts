@@ -11,7 +11,6 @@ import { compositeExport } from "@/features/poster/infrastructure/renderer";
 import { resolveCanvasSize } from "@/features/poster/infrastructure/renderer/canvas";
 import { getAllMarkerIcons } from "@/features/markers/infrastructure/iconRegistry";
 import { ensureFont } from "@/core/services";
-import { slugify } from "@/shared/utils/string";
 import {
   createPngBlob,
   createPdfBlobFromCanvas,
@@ -115,9 +114,9 @@ function readAllTimeExportCount(): number {
 export function useExport() {
   const { state, dispatch, effectiveTheme, mapRef } = usePosterContext();
   const { form } = state;
-  // File names use a saved theme's name ("miami_night_2"), not its id.
+  // File names use a saved theme's name ("miami-night-2"), not its id.
   const savedTheme = state.savedThemes.find((theme) => theme.id === form.theme);
-  const fileThemeName = savedTheme ? slugify(savedTheme.name) : form.theme;
+  const fileThemeName = savedTheme ? savedTheme.name : form.theme;
   const hasVisibleMarkers = form.showMarkers && state.markers.length > 0;
   const visibleRoutes = useMemo(
     () =>
@@ -247,7 +246,7 @@ export function useExport() {
             routes: visibleRoutes,
           });
           const svgFilename = createPosterFilename(
-            form.displayCity || form.location,
+            posterNames.title,
             fileThemeName,
             "svg",
           );
@@ -294,7 +293,7 @@ export function useExport() {
 
         // 3. Download
         const filename = createPosterFilename(
-          form.displayCity || form.location,
+          posterNames.title,
           fileThemeName,
           format,
         );

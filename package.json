@@ -9,6 +9,7 @@
     "build": "bunx --bun vite build",
     "preview": "bunx --bun vite preview --host",
     "typecheck": "tsc --noEmit",
+    "test": "bun test",
     "showcase:grid": "node scripts/combine-showcase-grid.mjs",
     "i18n:check": "node scripts/check-i18n.mjs"
   },
