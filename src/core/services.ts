@@ -11,10 +11,18 @@ import { fetchAdapter } from "@/core/http/fetchAdapter";
 import { localFontsAdapter } from "@/core/fonts/localFontsAdapter";
 import { createNominatimAdapter } from "@/features/location/infrastructure/nominatimAdapter";
 import { createRecentLocationsStore } from "@/features/location/infrastructure/recentLocationsStore";
+import i18n from "@/core/i18n";
+import { FALLBACK_LANGUAGE } from "@/core/i18n/languages";
 
 /* ── Location / Geocoding ── */
 
-const nominatim = createNominatimAdapter(fetchAdapter, localStorageCache);
+// Place names come in the app's language (the menu pick, else the browser's
+// language when the app has it, else English).
+const nominatim = createNominatimAdapter(
+  fetchAdapter,
+  localStorageCache,
+  () => i18n.resolvedLanguage || FALLBACK_LANGUAGE,
+);
 
 export const searchLocations = nominatim.searchLocations;
 export const geocodeLocation = nominatim.geocodeLocation;
