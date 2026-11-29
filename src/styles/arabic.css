@@ -73,3 +73,9 @@
 html[lang|="ar"] body *:not(.poster-text-overlay, .poster-text-overlay *) {
   letter-spacing: normal !important;
 }
+
+/* The layout stays left to right, but each Arabic sentence reads right to
+   left, so Latin words, numbers and punctuation inside it land in order. */
+html[lang|="ar"] :is(p, h1, h2, h3, h4, li) {
+  unicode-bidi: plaintext;
+}

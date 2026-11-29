@@ -117,7 +117,9 @@ export default function SupportModal({
                   height={360}
                 />
                 <span className="support-modal__video-cta">
-                  <YouTubeIcon aria-hidden="true" /> {t("export.support.videoWatch")}
+                  <YouTubeIcon aria-hidden="true" />
+                  {/* Own direction, so "YouTube" sits in place in Arabic. */}
+                  <span dir="auto">{t("export.support.videoWatch")}</span>
                 </span>
               </a>
             </>
