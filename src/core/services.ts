@@ -67,6 +67,10 @@ export {
   saveStartupWindowHidden,
 } from "@/features/location/infrastructure/startupWindowStorage";
 export {
+  loadFileNameParts,
+  saveFileNameParts,
+} from "@/features/export/infrastructure/fileNamePartsStorage";
+export {
   loadAllTimeDownloadCount,
   saveAllTimeDownloadCount,
 } from "@/features/export/infrastructure/downloadCountStorage";

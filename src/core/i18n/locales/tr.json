@@ -612,6 +612,14 @@
       "saveModalOutro": "Bu değerler uygulamayı bir sonraki açışınızda kullanılacak.",
       "resetModalTitle": "Ayarları sıfırla",
       "resetModalMessage": "Kayıtlı varsayılanlarınız temizlensin mi? Uygulama bir sonraki ziyarette yerleşik varsayılanları kullanır."
+    },
+    "fileName": {
+      "label": "Dosya adı",
+      "hint": "Açmak veya kapatmak için bir parçaya dokun. Taşımak için sürükle. Kendi metnini yaz ve Enter'a bas.",
+      "date": "Tarih",
+      "time": "Saat",
+      "addText": "Metin ekle",
+      "removeText": "Metni kaldır"
     }
   },
   "shell": {

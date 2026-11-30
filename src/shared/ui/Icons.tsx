@@ -70,3 +70,4 @@ export { FiGlobe as LanguageIcon } from "react-icons/fi";
 export { FiExternalLink as ExternalLinkIcon } from "react-icons/fi";
 export { FiRotateCcw as ResetIcon } from "react-icons/fi";
 export { FiClock as HistoryIcon } from "react-icons/fi";
+export { FiPlus as AddIcon } from "react-icons/fi";

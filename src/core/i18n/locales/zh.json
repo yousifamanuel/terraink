@@ -610,6 +610,14 @@
       "saveModalOutro": "下次打开应用时将使用这些值。",
       "resetModalTitle": "重置设置",
       "resetModalMessage": "清除已保存的默认值？下次访问时应用将使用内置默认值。"
+    },
+    "fileName": {
+      "label": "文件名",
+      "hint": "点按某一项可开启或关闭，拖动可调整顺序。输入自定义文字后按回车键。",
+      "date": "日期",
+      "time": "时间",
+      "addText": "添加文字",
+      "removeText": "删除文字"
     }
   },
   "shell": {

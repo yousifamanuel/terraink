@@ -614,6 +614,14 @@
       "saveModalOutro": "Estes valores serão usados na próxima vez que você abrir o app.",
       "resetModalTitle": "Redefinir ajustes",
       "resetModalMessage": "Apagar seus padrões salvos? O app usará os padrões originais na próxima visita."
+    },
+    "fileName": {
+      "label": "Nome do arquivo",
+      "hint": "Toque em uma parte para ativá-la ou desativá-la. Arraste para movê-la. Digite seu texto e pressione Enter.",
+      "date": "Data",
+      "time": "Hora",
+      "addText": "Adicionar texto",
+      "removeText": "Remover texto"
     }
   },
   "shell": {

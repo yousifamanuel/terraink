@@ -612,6 +612,14 @@
       "saveModalOutro": "Gebruikt bij de volgende start van de app.",
       "resetModalTitle": "Instellingen resetten",
       "resetModalMessage": "Je opgeslagen standaarden wissen? De app gebruikt bij het volgende bezoek de ingebouwde standaarden."
+    },
+    "fileName": {
+      "label": "Bestandsnaam",
+      "hint": "Tik op een deel om het aan of uit te zetten. Sleep om het te verplaatsen. Typ je eigen tekst en druk op Enter.",
+      "date": "Datum",
+      "time": "Tijd",
+      "addText": "Tekst toevoegen",
+      "removeText": "Tekst verwijderen"
     }
   },
   "shell": {

@@ -616,6 +616,14 @@
       "saveModalOutro": "Zostaną użyte przy następnym otwarciu aplikacji.",
       "resetModalTitle": "Resetuj ustawienia",
       "resetModalMessage": "Wyczyścić zapisane ustawienia domyślne? Przy następnej wizycie aplikacja użyje wbudowanych."
+    },
+    "fileName": {
+      "label": "Nazwa pliku",
+      "hint": "Dotknij części, aby ją włączyć lub wyłączyć. Przeciągnij, aby ją przenieść. Wpisz własny tekst i naciśnij Enter.",
+      "date": "Data",
+      "time": "Godzina",
+      "addText": "Dodaj tekst",
+      "removeText": "Usuń tekst"
     }
   },
   "shell": {

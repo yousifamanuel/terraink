@@ -12,6 +12,7 @@ import i18n, { changeLanguage } from "@/core/i18n";
 import { Trans, useTranslation } from "react-i18next";
 import { SUPPORTED_LANGUAGES } from "@/core/i18n/languages";
 import { useStartupWindowPref } from "@/features/location/application/useStartupWindowPref";
+import FileNameSetting from "@/features/export/ui/FileNameSetting";
 
 function findFontLabel(fontFamily: string | undefined): string {
   if (!fontFamily) return i18n.t("settings.section.defaultFont");
@@ -134,6 +135,7 @@ export default function SettingsSection() {
             <span className="theme-switch-track" aria-hidden="true" />
           </span>
         </label>
+        <FileNameSetting />
         <div className="settings-default-row">
           <span className="settings-default-label">{t("settings.section.defaultTheme")}</span>
           <span className="settings-default-value">{themeLabel}</span>

@@ -614,6 +614,14 @@
       "saveModalOutro": "Ces valeurs seront utilisées à la prochaine ouverture de l’app.",
       "resetModalTitle": "Réinitialiser les réglages",
       "resetModalMessage": "Effacer vos valeurs par défaut enregistrées ? L’app utilisera les valeurs d’origine à la prochaine visite."
+    },
+    "fileName": {
+      "label": "Nom du fichier",
+      "hint": "Touchez une partie pour l'activer ou la désactiver. Faites-la glisser pour la déplacer. Tapez votre texte et appuyez sur Entrée.",
+      "date": "Date",
+      "time": "Heure",
+      "addText": "Ajouter un texte",
+      "removeText": "Retirer le texte"
     }
   },
   "shell": {

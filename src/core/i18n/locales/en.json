@@ -612,6 +612,14 @@
       "saveModalOutro": "These values will be used the next time you open the app.",
       "resetModalTitle": "Reset settings",
       "resetModalMessage": "Clear your saved defaults? The app will use built-in defaults on next visit."
+    },
+    "fileName": {
+      "label": "File name",
+      "hint": "Tap a part to turn it on or off. Drag to move it. Type your own text and press Enter.",
+      "date": "Date",
+      "time": "Time",
+      "addText": "Add text",
+      "removeText": "Remove text"
     }
   },
   "shell": {

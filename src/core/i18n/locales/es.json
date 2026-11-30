@@ -614,6 +614,14 @@
       "saveModalOutro": "Estos valores se usarán la próxima vez que abras la app.",
       "resetModalTitle": "Restablecer ajustes",
       "resetModalMessage": "¿Borrar tus valores predeterminados guardados? La app usará los valores integrados en tu próxima visita."
+    },
+    "fileName": {
+      "label": "Nombre de archivo",
+      "hint": "Toca una parte para activarla o desactivarla. Arrástrala para moverla. Escribe tu texto y pulsa Intro.",
+      "date": "Fecha",
+      "time": "Hora",
+      "addText": "Añadir texto",
+      "removeText": "Quitar texto"
     }
   },
   "shell": {

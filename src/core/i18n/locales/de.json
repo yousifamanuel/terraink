@@ -612,6 +612,14 @@
       "saveModalOutro": "Diese Werte werden beim nächsten Öffnen der App verwendet.",
       "resetModalTitle": "Zurücksetzen",
       "resetModalMessage": "Gespeicherte Standards löschen? Beim nächsten Besuch nutzt die App die integrierten Standards."
+    },
+    "fileName": {
+      "label": "Dateiname",
+      "hint": "Tippe auf einen Teil, um ihn an- oder auszuschalten. Ziehe ihn, um ihn zu verschieben. Eigenen Text eingeben und Enter drücken.",
+      "date": "Datum",
+      "time": "Uhrzeit",
+      "addText": "Text hinzufügen",
+      "removeText": "Text entfernen"
     }
   },
   "shell": {

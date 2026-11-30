@@ -4759,6 +4759,174 @@ input.app-checkbox:focus-visible {
   color: hsl(from #9bb3c5 var(--app-text-hue, calc(h + var(--app-hue-shift, 0))) var(--app-text-s, calc(s * var(--app-sat, 1))) l / alpha);
 }
 
+/* File name setting: small chips to turn on or off, drag, or type into. */
+.file-name-setting {
+  gap: 8px;
+}
+
+.file-name-setting-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+button.file-name-reset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #8cb6d0;
+  color: hsl(from #8cb6d0 var(--app-text-hue, calc(h + var(--app-hue-shift, 0))) var(--app-text-s, calc(s * var(--app-sat, 1))) l / alpha);
+  font-size: 0.74rem;
+  cursor: pointer;
+}
+
+button.file-name-reset:hover,
+button.file-name-reset:focus-visible {
+  text-decoration: underline;
+}
+
+.file-name-chips {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.file-name-chip,
+button.file-name-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  margin: 0;
+  padding: 0 10px;
+  border: 1px dashed rgba(146, 176, 200, 0.35);
+  border: 1px dashed hsl(from rgba(146, 176, 200, 0.35) var(--app-text-hue, calc(h + var(--app-hue-shift, 0))) var(--app-text-s, calc(s * var(--app-sat, 1))) l / alpha);
+  border-radius: 999px;
+  background: transparent;
+  color: #7f97a8;
+  color: hsl(from #7f97a8 var(--app-text-hue, calc(h + var(--app-hue-shift, 0))) var(--app-text-s, calc(s * var(--app-sat, 1))) l / alpha);
+  font-size: 0.8rem;
+  line-height: 1;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.file-name-chip.is-on,
+button.file-name-chip.is-on {
+  border-style: solid;
+  border-color: rgba(143, 215, 175, 0.7);
+  border-color: hsl(from rgba(143, 215, 175, 0.7) var(--app-accent-hue, h) var(--app-accent-s, s) l / alpha);
+  background: rgba(28, 64, 50, 0.9);
+  background: hsl(from rgba(28, 64, 50, 0.9) var(--app-accent-hue, h) var(--app-accent-s, s) l / alpha);
+  color: #e7f2fb;
+  color: hsl(from #e7f2fb var(--app-text-hue, calc(h + var(--app-hue-shift, 0))) var(--app-text-s, calc(s * var(--app-sat, 1))) l / alpha);
+}
+
+/* The spot where the dragged chip will land. */
+.file-name-chip.is-dragging {
+  opacity: 0.3;
+}
+
+/* Copy of the dragged chip that follows the pointer. */
+.file-name-chip.file-name-chip-ghost {
+  position: fixed;
+  z-index: 1000;
+  box-sizing: border-box;
+  pointer-events: none;
+  cursor: grabbing;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+}
+
+button.file-name-chip:focus-visible,
+button.file-name-chip-label:focus-visible {
+  outline: 2px solid rgba(94, 174, 212, 0.8);
+  outline-offset: 1px;
+}
+
+/* Own text chip: the label fills the chip (tap toggles), the x sits right. */
+.file-name-chip.is-text {
+  gap: 0;
+  padding: 0 6px 0 0;
+}
+
+button.file-name-chip-label {
+  align-self: stretch;
+  margin: 0;
+  padding: 0 4px 0 10px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: inherit;
+}
+
+/* Empty field at the end: looks like an off chip, Enter adds the text. */
+.file-name-chip.file-name-chip-new {
+  cursor: text;
+  touch-action: auto;
+}
+
+/* Beats the app-wide text field look (box, padding, focus ring). */
+.file-name-chip.file-name-chip-new input[type="text"],
+.file-name-chip.file-name-chip-new input[type="text"]:focus {
+  width: auto;
+  min-width: 6ch;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  box-shadow: none;
+  background: transparent;
+  color: #e7f2fb;
+  color: hsl(from #e7f2fb var(--app-text-hue, calc(h + var(--app-hue-shift, 0))) var(--app-text-s, calc(s * var(--app-sat, 1))) l / alpha);
+  font: inherit;
+  line-height: 1;
+  field-sizing: content;
+}
+
+.file-name-chip.file-name-chip-new input[type="text"]::placeholder {
+  color: #7f97a8;
+  color: hsl(from #7f97a8 var(--app-text-hue, calc(h + var(--app-hue-shift, 0))) var(--app-text-s, calc(s * var(--app-sat, 1))) l / alpha);
+}
+
+.file-name-chip-new:focus-within {
+  border-color: rgba(94, 174, 212, 0.8);
+  border-color: hsl(from rgba(94, 174, 212, 0.8) calc(h + var(--app-hue-shift, 0)) calc(s * var(--app-sat, 1)) l / alpha);
+}
+
+button.file-name-chip-remove {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  padding: 2px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+  opacity: 0.75;
+}
+
+button.file-name-chip-remove:hover,
+button.file-name-chip-remove:focus-visible {
+  opacity: 1;
+}
+
+.file-name-preview {
+  font-family: "Spline Sans Mono", monospace;
+  font-size: 0.76rem;
+  color: #e7f2fb;
+  color: hsl(from #e7f2fb var(--app-text-hue, calc(h + var(--app-hue-shift, 0))) var(--app-text-s, calc(s * var(--app-sat, 1))) l / alpha);
+  word-break: break-all;
+}
+
 /* Theme card star (favorite), top right; the saved-theme trash sits left of it. */
 button.theme-card-favorite {
   position: absolute;

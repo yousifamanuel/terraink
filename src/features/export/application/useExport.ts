@@ -16,8 +16,10 @@ import {
   createPdfBlobFromCanvas,
   createLayeredSvgBlobFromMap,
   createPosterFilename,
+  loadFileNameParts,
   triggerDownloadBlob,
 } from "@/core/services";
+import { resolveFileThemeName } from "@/features/export/domain/fileName";
 import {
   APP_VERSION,
   CM_PER_INCH,
@@ -114,9 +116,7 @@ function readAllTimeExportCount(): number {
 export function useExport() {
   const { state, dispatch, effectiveTheme, mapRef } = usePosterContext();
   const { form } = state;
-  // File names use a saved theme's name ("miami-night-2"), not its id.
-  const savedTheme = state.savedThemes.find((theme) => theme.id === form.theme);
-  const fileThemeName = savedTheme ? savedTheme.name : form.theme;
+  const fileThemeName = resolveFileThemeName(form.theme, state.savedThemes);
   const hasVisibleMarkers = form.showMarkers && state.markers.length > 0;
   const visibleRoutes = useMemo(
     () =>
@@ -245,11 +245,12 @@ export function useExport() {
               : [],
             routes: visibleRoutes,
           });
-          const svgFilename = createPosterFilename(
-            posterNames.title,
-            fileThemeName,
-            "svg",
-          );
+          const svgFilename = createPosterFilename({
+            ...posterNames,
+            themeName: fileThemeName,
+            parts: loadFileNameParts(),
+            extension: "svg",
+          });
           await triggerDownloadBlob(svgBlob, svgFilename);
           reportExportSuccess(nextCount, exportParams);
           registerSuccessfulExport(nextCount, nextVersionCount);
@@ -292,11 +293,12 @@ export function useExport() {
         });
 
         // 3. Download
-        const filename = createPosterFilename(
-          posterNames.title,
-          fileThemeName,
-          format,
-        );
+        const filename = createPosterFilename({
+          ...posterNames,
+          themeName: fileThemeName,
+          parts: loadFileNameParts(),
+          extension: format,
+        });
 
         if (format === "pdf") {
           const pdfBlob = createPdfBlobFromCanvas(canvas, {
