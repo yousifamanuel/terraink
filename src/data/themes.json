@@ -14,7 +14,7 @@
         "waterway": "#C7CDD0",
         "parks": "#E6E3D8",
         "buildings": "#E0DACD",
-        "aeroway": "#DAD4C7",
+        "aeroway": "#D2CEC7",
         "rail": "#2E2A26",
         "roads": {
           "major": "#3A3631",
@@ -40,7 +40,7 @@
         "waterway": "#E0BFC4",
         "parks": "#EDD6D6",
         "buildings": "#E9CCCE",
-        "aeroway": "#E3C6C8",
+        "aeroway": "#ECD8DB",
         "rail": "#7A4351",
         "roads": {
           "major": "#9C5566",
@@ -66,7 +66,7 @@
         "waterway": "#CDBC9C",
         "parks": "#E0D2B8",
         "buildings": "#DCCBAB",
-        "aeroway": "#D5C5A6",
+        "aeroway": "#E2D6C2",
         "rail": "#6B5436",
         "roads": {
           "major": "#8A6E45",
@@ -92,7 +92,7 @@
         "waterway": "#2C140C",
         "parks": "#381A10",
         "buildings": "#D2A55E",
-        "aeroway": "#381A10",
+        "aeroway": "#271810",
         "rail": "#ffd78a",
         "roads": {
           "major": "#FF5F1F",
@@ -118,7 +118,7 @@
         "waterway": "#2A0D17",
         "parks": "#351021",
         "buildings": "#EE8EA4",
-        "aeroway": "#351021",
+        "aeroway": "#251218",
         "rail": "#f6d7bc",
         "roads": {
           "major": "#C0103C",
@@ -144,7 +144,7 @@
         "waterway": "#C5D4CB",
         "parks": "#D3DFD7",
         "buildings": "#8BAD9B",
-        "aeroway": "#D3DFD7",
+        "aeroway": "#CADBCE",
         "rail": "#2d4739",
         "roads": {
           "major": "#3F624F",
@@ -170,7 +170,7 @@
         "waterway": "#C4B8A8",
         "parks": "#D2C6B7",
         "buildings": "#9E7A62",
-        "aeroway": "#D2C6B7",
+        "aeroway": "#D1C0B2",
         "rail": "#44362c",
         "roads": {
           "major": "#563A2A",
@@ -196,7 +196,7 @@
         "waterway": "#061020",
         "parks": "#0F2235",
         "buildings": "#6E5A45",
-        "aeroway": "#0F2235",
+        "aeroway": "#141E2A",
         "rail": "#d6b352",
         "roads": {
           "major": "#C99C37",
@@ -222,7 +222,7 @@
         "waterway": "#002044",
         "parks": "#1A0B2A",
         "buildings": "#FF2D95",
-        "aeroway": "#1A0B2A",
+        "aeroway": "#2B1853",
         "rail": "#00F5FF",
         "roads": {
           "major": "#FF2D95",
@@ -248,7 +248,7 @@
         "waterway": "#C6C6C6",
         "parks": "#555555",
         "buildings": "#6E6E6E",
-        "aeroway": "#8B8B8B",
+        "aeroway": "#5A5A5A",
         "rail": "#C6C6C6",
         "roads": {
           "major": "#C6C6C6",
@@ -274,7 +274,7 @@
         "waterway": "#A8C4C4",
         "parks": "#E8E0D0",
         "buildings": "#D9A08A",
-        "aeroway": "#E8E0D0",
+        "aeroway": "#EFDCCC",
         "rail": "#8b4513",
         "roads": {
           "major": "#A0522D",
@@ -300,7 +300,7 @@
         "waterway": "#0E2740",
         "parks": "#1F466F",
         "buildings": "#6EA4CC",
-        "aeroway": "#1F466F",
+        "aeroway": "#244364",
         "rail": "#e8f4ff",
         "roads": {
           "major": "#D8EEFA",
@@ -325,7 +325,7 @@
         "waterway": "#D0D0D0",
         "parks": "#F0F0F0",
         "buildings": "#505050",
-        "aeroway": "#F0F0F0",
+        "aeroway": "#E3E3E3",
         "rail": "#111111",
         "roads": {
           "major": "#111111",
@@ -351,7 +351,7 @@
         "waterway": "#C0D8D8",
         "parks": "#D8E8E0",
         "buildings": "#8AB6B6",
-        "aeroway": "#D8E8E0",
+        "aeroway": "#D8E6E6",
         "rail": "#2a5a5a",
         "roads": {
           "major": "#B87333",
@@ -377,7 +377,7 @@
         "waterway": "#0D4536",
         "parks": "#0F523E",
         "buildings": "#1A785B",
-        "aeroway": "#0F523E",
+        "aeroway": "#11362C",
         "rail": "#e3f9f1",
         "roads": {
           "major": "#4ADEB0",
@@ -403,7 +403,7 @@
         "waterway": "#B8D4D4",
         "parks": "#D4E8D4",
         "buildings": "#8AB19A",
-        "aeroway": "#D4E8D4",
+        "aeroway": "#D8E4DC",
         "rail": "#2d4a3e",
         "roads": {
           "major": "#3A5E4D",
@@ -429,7 +429,7 @@
         "waterway": "#E8E4E0",
         "parks": "#F0EDE8",
         "buildings": "#959595",
-        "aeroway": "#F0EDE8",
+        "aeroway": "#E6E4E2",
         "rail": "#2c2c2c",
         "roads": {
           "major": "#8B2500",
@@ -455,7 +455,7 @@
         "waterway": "#0B0B0B",
         "parks": "#171717",
         "buildings": "#6F6F6F",
-        "aeroway": "#171717",
+        "aeroway": "#0D0D0D",
         "rail": "#ffffff",
         "roads": {
           "major": "#E8E8E8",
@@ -481,7 +481,7 @@
         "waterway": "#B8D8E8",
         "parks": "#D8EAE8",
         "buildings": "#67AED0",
-        "aeroway": "#D8EAE8",
+        "aeroway": "#D2E9F0",
         "rail": "#1a5f7a",
         "roads": {
           "major": "#14536A",
@@ -507,7 +507,7 @@
         "waterway": "#D4E4ED",
         "parks": "#E8EDE4",
         "buildings": "#CEC3CB",
-        "aeroway": "#E8EDE4",
+        "aeroway": "#ECEAEA",
         "rail": "#5d5a6d",
         "roads": {
           "major": "#6870A0",
@@ -532,7 +532,7 @@
         "waterway": "#D4C8B4",
         "parks": "#EDE6D8",
         "buildings": "#C8943C",
-        "aeroway": "#EDE6D8",
+        "aeroway": "#F2DDC8",
         "rail": "#8b2500",
         "roads": {
           "major": "#8B2500",
@@ -558,7 +558,7 @@
         "waterway": "#95A691",
         "parks": "#A88E5E",
         "buildings": "#D2A06C",
-        "aeroway": "#E3CDA8",
+        "aeroway": "#D9C4A8",
         "rail": "#4E3424",
         "roads": {
           "major": "#A3361A",
@@ -584,7 +584,7 @@
         "waterway": "#9DBCDC",
         "parks": "#D6E4F1",
         "buildings": "#B9CFE4",
-        "aeroway": "#D6E4F1",
+        "aeroway": "#CDDBE9",
         "rail": "#1E4A75",
         "roads": {
           "major": "#143A63",
@@ -610,7 +610,7 @@
         "waterway": "#B8B089",
         "parks": "#DCC98C",
         "buildings": "#D9BD7E",
-        "aeroway": "#D6C48D",
+        "aeroway": "#DEC58A",
         "rail": "#5E4218",
         "roads": {
           "major": "#8C6524",
@@ -636,7 +636,7 @@
         "waterway": "#0A1A30",
         "parks": "#0D1A1A",
         "buildings": "#1A1A30",
-        "aeroway": "#151520",
+        "aeroway": "#0A3640",
         "rail": "#00E0E8",
         "roads": {
           "major": "#FF00FF",
@@ -662,7 +662,7 @@
         "waterway": "#DFC0B5",
         "parks": "#EACFC6",
         "buildings": "#E39B89",
-        "aeroway": "#EACFC6",
+        "aeroway": "#EECFC6",
         "rail": "#6e2f28",
         "roads": {
           "major": "#B9473A",
@@ -688,7 +688,7 @@
         "waterway": "#CBB5A1",
         "parks": "#D8C6B5",
         "buildings": "#C88B72",
-        "aeroway": "#D8C6B5",
+        "aeroway": "#DAC2B2",
         "rail": "#4e2f22",
         "roads": {
           "major": "#7C452E",
@@ -714,7 +714,7 @@
         "waterway": "#0A1C38",
         "parks": "#15325A",
         "buildings": "#2E4A70",
-        "aeroway": "#15325A",
+        "aeroway": "#243853",
         "rail": "#E8C26A",
         "roads": {
           "major": "#F0C24A",

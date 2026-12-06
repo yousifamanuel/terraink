@@ -40,6 +40,29 @@ const MAP_RAIL_WIDTH_STOPS: [number, number][] = [
   [18, 1.5],
 ];
 
+/**
+ * Runways, taxiways and aprons go from the aeroway color most of the way to
+ * the minor road color, so they look paved and stand out on the grounds.
+ */
+const AEROWAY_DETAIL_ROAD_BLEND = 0.75;
+/** Runways and taxiways: lines in the tiles, wider than roads up close. */
+const MAP_AEROWAY_LINE_MIN_ZOOM = 10;
+const MAP_RUNWAY_WIDTH_STOPS: [number, number][] = [
+  [10, 0.6],
+  [12, 1.3],
+  [14, 3.6],
+  [16, 8],
+  [18, 16],
+];
+/** Same zoom stops as the runways. */
+const MAP_TAXIWAY_WIDTH_STOPS: [number, number][] = [
+  [10, 0.2],
+  [12, 0.45],
+  [14, 1.2],
+  [16, 2.8],
+  [18, 5.5],
+];
+
 const MAP_COUNTRY_BORDER_WIDTH_STOPS: [number, number][] = [
   [0, 0.8],
   [4, 1.2],
@@ -263,6 +286,11 @@ export function generateMapStyle(
       theme.ui.text || "#111111",
       BUILDING_BLEND_FACTOR,
     );
+  const aerowayDetailColor = blendHex(
+    theme.map.aeroway,
+    theme.map.roads.minor_mid,
+    AEROWAY_DETAIL_ROAD_BLEND,
+  );
 
   const includeLandcover = options?.includeLandcover ?? true;
   const includeBuildings = options?.includeBuildings ?? true;
@@ -289,6 +317,8 @@ export function generateMapStyle(
   const pathCasingStops = scaledStops(MAP_ROAD_PATH_DETAIL_WIDTH_STOPS, 1.6);
   const majorCasingStops = scaledStops(MAP_ROAD_MAJOR_WIDTH_STOPS, 1.38);
   const waterwayWidthStops = compensateLineWidthStops(MAP_WATERWAY_WIDTH_STOPS);
+  const runwayWidthStops = compensateLineWidthStops(MAP_RUNWAY_WIDTH_STOPS);
+  const taxiwayWidthStops = compensateLineWidthStops(MAP_TAXIWAY_WIDTH_STOPS);
   const railWidthStops = compensateLineWidthStops(MAP_RAIL_WIDTH_STOPS);
   const countryBorderWidthStops = compensateLineWidthStops(MAP_COUNTRY_BORDER_WIDTH_STOPS);
   const roadMinorOverviewHighWidthStops = compensateLineWidthStops(
@@ -426,8 +456,42 @@ export function generateMapStyle(
         ],
         layout: { visibility: includeAeroway ? ("visible" as const) : ("none" as const) },
         paint: {
-          "fill-color": theme.map.aeroway,
+          // Aprons and runway areas are stronger than the airport grounds.
+          "fill-color": [
+            "match",
+            ["get", "class"],
+            "aerodrome",
+            theme.map.aeroway,
+            aerowayDetailColor,
+          ],
           "fill-opacity": 0.85,
+        },
+      },
+      {
+        id: "aeroway-line",
+        source: SOURCE_ID,
+        "source-layer": "aeroway",
+        type: "line" as const,
+        minzoom: MAP_AEROWAY_LINE_MIN_ZOOM,
+        filter: lineClassFilter(["runway", "taxiway"]),
+        layout: {
+          visibility: includeAeroway ? ("visible" as const) : ("none" as const),
+          "line-cap": "butt" as const,
+          "line-join": "round" as const,
+        },
+        paint: {
+          "line-color": aerowayDetailColor,
+          // Zoom must stay at the top of the expression, so the class is
+          // picked at each zoom stop.
+          "line-width": [
+            "interpolate",
+            ["linear"],
+            ["zoom"],
+            ...runwayWidthStops.flatMap(([zoom, runway], index) => [
+              zoom,
+              ["match", ["get", "class"], "runway", runway, taxiwayWidthStops[index][1]],
+            ]),
+          ],
         },
       },
 
