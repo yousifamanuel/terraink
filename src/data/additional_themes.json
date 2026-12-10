@@ -126,6 +126,266 @@
           "minor_low": "#AE9078"
         }
       }
+    },
+    "teal": {
+      "name": "Teal",
+      "description": "Muted teal-green with soft mint roads.",
+      "ui": {
+        "bg": "#4B6358",
+        "text": "#E2F0E4"
+      },
+      "map": {
+        "land": "#4B6358",
+        "landcover": "#7C9D80",
+        "water": "#33493E",
+        "waterway": "#33493E",
+        "parks": "#9DC49A",
+        "buildings": "#566F63",
+        "aeroway": "#627E6A",
+        "rail": "#8BAF8A",
+        "roads": {
+          "major": "#C8EABA",
+          "minor_high": "#B7DCAD",
+          "minor_mid": "#A6CFA0",
+          "minor_low": "#9BC297",
+          "path": "#78997C",
+          "outline": "#4B6358"
+        }
+      }
+    },
+    "moss": {
+      "name": "Moss",
+      "description": "Grey-green moss with pale roads and deep blue lakes.",
+      "ui": {
+        "bg": "#5F695E",
+        "text": "#F4F7F2"
+      },
+      "map": {
+        "land": "#5F695E",
+        "landcover": "#899287",
+        "water": "#1F2C44",
+        "waterway": "#1F2C44",
+        "parks": "#A5AEA2",
+        "buildings": "#6A7469",
+        "aeroway": "#798278",
+        "rail": "#A8B0A7",
+        "roads": {
+          "major": "#F0F5EE",
+          "minor_high": "#DCE2DA",
+          "minor_mid": "#C8CFC6",
+          "minor_low": "#BBC3BA",
+          "path": "#949C92",
+          "outline": "#5F695E"
+        }
+      }
+    },
+    "peach": {
+      "name": "Peach",
+      "description": "Soft peach with deeper coral streets.",
+      "ui": {
+        "bg": "#FAC4A2",
+        "text": "#8C2E3A"
+      },
+      "map": {
+        "land": "#FAC4A2",
+        "landcover": "#EC9F8C",
+        "water": "#F0B49E",
+        "waterway": "#F0B49E",
+        "parks": "#E2867E",
+        "buildings": "#F2B496",
+        "aeroway": "#EDA693",
+        "rail": "#D67078",
+        "roads": {
+          "major": "#AE2846",
+          "minor_high": "#BA3A56",
+          "minor_mid": "#C64C66",
+          "minor_low": "#CC5A6D",
+          "path": "#E08884",
+          "outline": "#FAC4A2"
+        }
+      }
+    },
+    "cobalt": {
+      "name": "Cobalt",
+      "description": "Deep cobalt blue with a mustard river.",
+      "ui": {
+        "bg": "#2F4A6A",
+        "text": "#F0F5FA"
+      },
+      "map": {
+        "land": "#2F4A6A",
+        "landcover": "#286C94",
+        "water": "#E1A425",
+        "waterway": "#E1A425",
+        "parks": "#2382B0",
+        "buildings": "#38557A",
+        "aeroway": "#45607F",
+        "rail": "#6C88A5",
+        "roads": {
+          "major": "#CADDEE",
+          "minor_high": "#A8C0D6",
+          "minor_mid": "#86A2BE",
+          "minor_low": "#7C97B4",
+          "path": "#5A7694",
+          "outline": "#2F4A6A"
+        }
+      }
+    },
+    "espresso": {
+      "name": "Espresso",
+      "description": "Dark coffee brown with cream streets.",
+      "ui": {
+        "bg": "#5F4B38",
+        "text": "#F4ECE0"
+      },
+      "map": {
+        "land": "#5F4B38",
+        "landcover": "#8B7969",
+        "water": "#54442A",
+        "waterway": "#54442A",
+        "parks": "#A8988A",
+        "buildings": "#6A5541",
+        "aeroway": "#7A6855",
+        "rail": "#AC9B89",
+        "roads": {
+          "major": "#F2E8DA",
+          "minor_high": "#E0D2C3",
+          "minor_mid": "#CDBDAC",
+          "minor_low": "#C0AF9E",
+          "path": "#968472",
+          "outline": "#5F4B38"
+        }
+      }
+    },
+    "mauve": {
+      "name": "Mauve",
+      "description": "Dusty plum with pale pink streets and a dark plum sea.",
+      "ui": {
+        "bg": "#6A535C",
+        "text": "#F8ECF2"
+      },
+      "map": {
+        "land": "#6A535C",
+        "landcover": "#8F7581",
+        "water": "#4C3842",
+        "waterway": "#4C3842",
+        "parks": "#A88B9A",
+        "buildings": "#76606A",
+        "aeroway": "#816873",
+        "rail": "#AA8E9C",
+        "roads": {
+          "major": "#F6E6EE",
+          "minor_high": "#DEC7D2",
+          "minor_mid": "#C5A8B7",
+          "minor_low": "#BA9EAC",
+          "path": "#987E8A",
+          "outline": "#6A535C"
+        }
+      }
+    },
+    "scarlet": {
+      "name": "Scarlet",
+      "description": "Bright red land with a deep crimson sea and blush streets.",
+      "ui": {
+        "bg": "#B66A6D",
+        "text": "#FFF0EF"
+      },
+      "map": {
+        "land": "#B66A6D",
+        "landcover": "#C17D7F",
+        "water": "#A4474A",
+        "waterway": "#A4474A",
+        "parks": "#C98A8B",
+        "buildings": "#AC6366",
+        "aeroway": "#C27A7C",
+        "rail": "#D89596",
+        "roads": {
+          "major": "#FCD8D6",
+          "minor_high": "#F1C0BF",
+          "minor_mid": "#E6A8A8",
+          "minor_low": "#E0A1A1",
+          "path": "#CE898A",
+          "outline": "#B66A6D"
+        }
+      }
+    },
+    "saffron": {
+      "name": "Saffron",
+      "description": "Mustard-orange land with pale yellow streets and a deep teal sea.",
+      "ui": {
+        "bg": "#D58008",
+        "text": "#FFF1C8"
+      },
+      "map": {
+        "land": "#D58008",
+        "landcover": "#CA7807",
+        "water": "#175D7B",
+        "waterway": "#175D7B",
+        "parks": "#C27206",
+        "buildings": "#DE9218",
+        "aeroway": "#E09214",
+        "rail": "#F2B12B",
+        "roads": {
+          "major": "#FFE04E",
+          "minor_high": "#FFD344",
+          "minor_mid": "#FFC63A",
+          "minor_low": "#FABE34",
+          "path": "#EAA321",
+          "outline": "#D58008"
+        }
+      }
+    },
+    "olive_grove": {
+      "name": "Olive Grove",
+      "description": "Grey-green land with white streets and a lime sea.",
+      "ui": {
+        "bg": "#7F8977",
+        "text": "#F6FAF2"
+      },
+      "map": {
+        "land": "#7F8977",
+        "landcover": "#959E8B",
+        "water": "#CCD48E",
+        "waterway": "#CCD48E",
+        "parks": "#A3AC98",
+        "buildings": "#8A9480",
+        "aeroway": "#919B89",
+        "rail": "#B2BBAA",
+        "roads": {
+          "major": "#F3F8EE",
+          "minor_high": "#DEE4D7",
+          "minor_mid": "#C8D0C0",
+          "minor_low": "#BFC7B7",
+          "path": "#A4AC9C",
+          "outline": "#7F8977"
+        }
+      }
+    },
+    "rosewood": {
+      "name": "Rosewood",
+      "description": "Dusty wine land with pink streets and rose water.",
+      "ui": {
+        "bg": "#6F4A47",
+        "text": "#F6E2DE"
+      },
+      "map": {
+        "land": "#6F4A47",
+        "landcover": "#917460",
+        "water": "#C68E93",
+        "waterway": "#C68E93",
+        "parks": "#A89070",
+        "buildings": "#7A5652",
+        "aeroway": "#88625E",
+        "rail": "#B48C87",
+        "roads": {
+          "major": "#EED2CC",
+          "minor_high": "#E0BDB7",
+          "minor_mid": "#D2A8A2",
+          "minor_low": "#C69D97",
+          "path": "#A07974",
+          "outline": "#6F4A47"
+        }
+      }
     }
   }
 }
