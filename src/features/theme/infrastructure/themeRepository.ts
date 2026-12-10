@@ -128,34 +128,60 @@ const referenceAliases: Record<string, string> = {
 };
 
 const preferredThemeOrder = [
+  // Top
   "midnight_blue",
   "terracotta",
   "neon",
+  // Featured
+  "autumn",
   "heatwave",
   "ruby",
-  "sage",
-  "rustic",
-  "autumn",
-  "blueprint",
-  "contrast_zones",
-  "copper_patina",
-  "emerald",
-  "forest",
-  "japanese_ink",
-  "noir",
-  "ocean",
-  "pastel_dream",
-  "amber",
-  "mono_blue",
-  "desert",
+  "shoreline",
+  "florida_beach",
+  "honeycomb",
+  "vineyard",
+  "parchment",
+  // Night colors
   "cyber",
-  "coral",
-  "copper",
-  "old_navy",
-  "carrara",
-  "blush",
+  "miami_night",
+  "palm_dusk",
+  // Dark warm
+  "wine",
+  "bronze",
+  // Green
+  "forest",
+  "sage",
+  "meadow",
+  "emerald",
+  // Teal
+  "lagoon",
+  "copper_patina",
+  // Blue
+  "ocean",
+  "mono_blue",
+  "pink_gum",
+  "pastel_dream",
+  // Sand
   "sandstone",
+  "rustic",
+  "desert",
+  // Warm
+  "copper",
+  "amber",
+  "coral",
+  "blush",
+  // Light neutral
+  "japanese_ink",
+  "carrara",
+  "contrast_zones",
+  // Dark gray
+  "noir",
   "graphite",
+  // Dark blue
+  "slate",
+  "harbor",
+  "blueprint",
+  "old_navy",
 ];
 
 function isObject(value: unknown): value is ThemeObject {

@@ -1,5 +1,291 @@
 {
   "themes": {
+    "lagoon": {
+      "name": "Lagoon",
+      "description": "Cream paper with teal roads and sea-green water.",
+      "ui": {
+        "bg": "#ECF2EC",
+        "text": "#2F5F5A"
+      },
+      "map": {
+        "land": "#ECF2EC",
+        "landcover": "#CFDFD5",
+        "water": "#8FBBB6",
+        "waterway": "#8FBBB6",
+        "parks": "#BCD2C6",
+        "buildings": "#D6E2DA",
+        "aeroway": "#D1DFD9",
+        "rail": "#A0BDB7",
+        "roads": {
+          "major": "#3F6F69",
+          "minor_high": "#5F8A84",
+          "minor_mid": "#7FA6A0",
+          "minor_low": "#8CAFA9",
+          "path": "#B6CCC6",
+          "outline": "#ECF2EC"
+        }
+      }
+    },
+    "meadow": {
+      "name": "Meadow",
+      "description": "Olive-khaki land with pale yellow roads and blue water.",
+      "ui": {
+        "bg": "#ABAC7D",
+        "text": "#FBFBE6"
+      },
+      "map": {
+        "land": "#ABAC7D",
+        "landcover": "#BBBD8E",
+        "water": "#6F9DB4",
+        "waterway": "#6F9DB4",
+        "parks": "#C6C89A",
+        "buildings": "#A2A374",
+        "aeroway": "#B6B788",
+        "rail": "#CACC9C",
+        "roads": {
+          "major": "#F2F3C4",
+          "minor_high": "#E4E6B6",
+          "minor_mid": "#D7D9A9",
+          "minor_low": "#D2D4A4",
+          "path": "#C1C293",
+          "outline": "#ABAC7D"
+        }
+      }
+    },
+    "harbor": {
+      "name": "Harbor",
+      "description": "Dark navy with white streets and a sand-colored river.",
+      "ui": {
+        "bg": "#333D4C",
+        "text": "#EEF2F6"
+      },
+      "map": {
+        "land": "#333D4C",
+        "landcover": "#4D5665",
+        "water": "#D6D3C3",
+        "waterway": "#D6D3C3",
+        "parks": "#5E6676",
+        "buildings": "#3D4757",
+        "aeroway": "#4E5866",
+        "rail": "#7F8794",
+        "roads": {
+          "major": "#E6ECF1",
+          "minor_high": "#C3CAD2",
+          "minor_mid": "#A0A7B3",
+          "minor_low": "#939AA7",
+          "path": "#6A7280",
+          "outline": "#333D4C"
+        }
+      }
+    },
+    "vineyard": {
+      "name": "Vineyard",
+      "description": "Warm cream with dark streets and a wine-red river.",
+      "ui": {
+        "bg": "#F3EBD3",
+        "text": "#3C2E26"
+      },
+      "map": {
+        "land": "#F3EBD3",
+        "landcover": "#B6AD9C",
+        "water": "#A4545A",
+        "waterway": "#A4545A",
+        "parks": "#8E8378",
+        "buildings": "#DCD1BA",
+        "aeroway": "#CDC4AF",
+        "rail": "#887D6F",
+        "roads": {
+          "major": "#3E332A",
+          "minor_high": "#4C4037",
+          "minor_mid": "#5A4E44",
+          "minor_low": "#6C6155",
+          "path": "#A69C8C",
+          "outline": "#F3EBD3"
+        }
+      }
+    },
+    "shoreline": {
+      "name": "Shoreline",
+      "description": "Pale cream with dark green streets and light blue water.",
+      "ui": {
+        "bg": "#EEEFD6",
+        "text": "#24391F"
+      },
+      "map": {
+        "land": "#EEEFD6",
+        "landcover": "#B5C19A",
+        "water": "#D0E1EF",
+        "waterway": "#D0E1EF",
+        "parks": "#8FA272",
+        "buildings": "#DCDDC3",
+        "aeroway": "#C4C9AE",
+        "rail": "#788566",
+        "roads": {
+          "major": "#1F341B",
+          "minor_high": "#324628",
+          "minor_mid": "#465836",
+          "minor_low": "#5A6A49",
+          "path": "#9AA486",
+          "outline": "#EEEFD6"
+        }
+      }
+    },
+    "parchment": {
+      "name": "Parchment",
+      "description": "Cream paper with blue-grey streets and a brown river.",
+      "ui": {
+        "bg": "#F8F6E3",
+        "text": "#33445E"
+      },
+      "map": {
+        "land": "#F8F6E3",
+        "landcover": "#B9C1C7",
+        "water": "#9C7E70",
+        "waterway": "#9C7E70",
+        "parks": "#8F9EB5",
+        "buildings": "#B9C3D1",
+        "aeroway": "#D0D4CD",
+        "rail": "#8895A6",
+        "roads": {
+          "major": "#455B7C",
+          "minor_high": "#4E6484",
+          "minor_mid": "#586C8C",
+          "minor_low": "#6B7D96",
+          "path": "#A8B1B8",
+          "outline": "#F8F6E3"
+        }
+      }
+    },
+    "pink_gum": {
+      "name": "Pink Gum",
+      "description": "Soft blue land with white streets and a pink sea.",
+      "ui": {
+        "bg": "#6A88A6",
+        "text": "#F6F9FD"
+      },
+      "map": {
+        "land": "#6A88A6",
+        "landcover": "#8CA7C2",
+        "water": "#E3C3D9",
+        "waterway": "#E3C3D9",
+        "parks": "#A3BCD5",
+        "buildings": "#7592B0",
+        "aeroway": "#7F9AB6",
+        "rail": "#A4BAD1",
+        "roads": {
+          "major": "#F2F7FC",
+          "minor_high": "#D8E4F0",
+          "minor_mid": "#BDD0E4",
+          "minor_low": "#B3C7DD",
+          "path": "#94ACC5",
+          "outline": "#6A88A6"
+        }
+      }
+    },
+    "bronze": {
+      "name": "Bronze",
+      "description": "Dark brown land with gold streets and tan water.",
+      "ui": {
+        "bg": "#5C4A2E",
+        "text": "#F4D598"
+      },
+      "map": {
+        "land": "#5C4A2E",
+        "landcover": "#8E744B",
+        "water": "#CDB58A",
+        "waterway": "#CDB58A",
+        "parks": "#B0905E",
+        "buildings": "#665336",
+        "aeroway": "#7A6136",
+        "rail": "#B18A44",
+        "roads": {
+          "major": "#F2C064",
+          "minor_high": "#E4B359",
+          "minor_mid": "#D6A64E",
+          "minor_low": "#C79B4A",
+          "path": "#99783E",
+          "outline": "#5C4A2E"
+        }
+      }
+    },
+    "slate": {
+      "name": "Slate",
+      "description": "Blue-grey slate with fine white streets.",
+      "ui": {
+        "bg": "#3B4652",
+        "text": "#EEF2F6"
+      },
+      "map": {
+        "land": "#3B4652",
+        "landcover": "#636C78",
+        "water": "#242C38",
+        "waterway": "#242C38",
+        "parks": "#7D8592",
+        "buildings": "#46515D",
+        "aeroway": "#56606C",
+        "rail": "#868F9B",
+        "roads": {
+          "major": "#E8EDF3",
+          "minor_high": "#C7CED6",
+          "minor_mid": "#A6AEBA",
+          "minor_low": "#99A2AE",
+          "path": "#707A86",
+          "outline": "#3B4652"
+        }
+      }
+    },
+    "wine": {
+      "name": "Wine",
+      "description": "Deep burgundy with fine pale-pink streets.",
+      "ui": {
+        "bg": "#4D2330",
+        "text": "#F6E4EA"
+      },
+      "map": {
+        "land": "#4D2330",
+        "landcover": "#582E3B",
+        "water": "#310B17",
+        "waterway": "#310B17",
+        "parks": "#5F3543",
+        "buildings": "#55293A",
+        "aeroway": "#613644",
+        "rail": "#845967",
+        "roads": {
+          "major": "#ECCAD5",
+          "minor_high": "#C49DAA",
+          "minor_mid": "#9C707E",
+          "minor_low": "#936775",
+          "path": "#744A57",
+          "outline": "#4D2330"
+        }
+      }
+    },
+    "honeycomb": {
+      "name": "Honeycomb",
+      "description": "Light cream with gold main roads and olive parks.",
+      "ui": {
+        "bg": "#F4EEDE",
+        "text": "#4A3E26"
+      },
+      "map": {
+        "land": "#F4EEDE",
+        "landcover": "#F4EEDE",
+        "water": "#C9D5D6",
+        "waterway": "#C9D5D6",
+        "parks": "#8A7E48",
+        "buildings": "#B0A286",
+        "aeroway": "#D6CEBD",
+        "rail": "#9F9482",
+        "roads": {
+          "major": "#B8862A",
+          "minor_high": "#997A42",
+          "minor_mid": "#7A6E5A",
+          "minor_low": "#897D6A",
+          "path": "#B7AE9C",
+          "outline": "#F4EEDE"
+        }
+      }
+    },
     "carrara": {
       "name": "Carrara",
       "description": "White marble — pale stone with soft charcoal veining",
