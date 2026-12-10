@@ -725,6 +725,85 @@
           "minor_low": "#3E4D62"
         }
       }
+    },
+    "miami_night": {
+      "name": "Miami Night",
+      "description": "Purple night with pink main roads fading into sunset orange.",
+      "ui": {
+        "bg": "#2B1146",
+        "text": "#FFB347"
+      },
+      "map": {
+        "land": "#2B1146",
+        "landcover": "#341657",
+        "water": "#1F0C4C",
+        "waterway": "#3B1A7A",
+        "parks": "#371550",
+        "buildings": "#5C2B85",
+        "aeroway": "#4A204B",
+        "rail": "#FFB347",
+        "roads": {
+          "major": "#FF4FA0",
+          "path": "#4D296F",
+          "outline": "#2B1146",
+          "minor_high": "#FF7A6B",
+          "minor_mid": "#A64E5B",
+          "minor_low": "#633889"
+        }
+      }
+    },
+    "palm_dusk": {
+      "name": "Palm Dusk",
+      "description": "Soft lilac dusk with peach and mauve roads.",
+      "ui": {
+        "bg": "#241733",
+        "text": "#FFB38A"
+      },
+      "map": {
+        "land": "#241733",
+        "landcover": "#2C1C40",
+        "water": "#33285A",
+        "waterway": "#46387A",
+        "parks": "#283139",
+        "buildings": "#4A3060",
+        "aeroway": "#42284C",
+        "rail": "#FF8FB1",
+        "roads": {
+          "major": "#FFA27A",
+          "path": "#483059",
+          "outline": "#241733",
+          "minor_high": "#FF8FB1",
+          "minor_mid": "#9E5D95",
+          "minor_low": "#6B4476"
+        }
+      }
+    },
+    "florida_beach": {
+      "name": "Florida Beach",
+      "description": "Beach at night: sand-gold roads glowing by a dark turquoise sea.",
+      "ui": {
+        "bg": "#071E26",
+        "text": "#FFD27A"
+      },
+      "map": {
+        "land": "#071E26",
+        "landcover": "#0A2730",
+        "water": "#0A4A55",
+        "waterway": "#14B8C4",
+        "parks": "#0B2A2A",
+        "buildings": "#12404A",
+        "aeroway": "#2A3A38",
+        "rail": "#FFF1D0",
+        "roads": {
+          "major": "#FFD27A",
+          "path": "#394540",
+          "outline": "#071E26",
+          "minor_high": "#FFF1D0",
+          "minor_mid": "#928C6F",
+          "minor_low": "#5B6152"
+        },
+        "sand": "#4A4128"
+      }
     }
   }
 }

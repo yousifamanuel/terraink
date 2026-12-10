@@ -39,6 +39,7 @@ export const THEME_CATEGORIES: ThemeCategory[] = [
       "mono_blue",
       "blueprint",
       "forest",
+      "florida_beach",
     ],
   },
   {
@@ -63,9 +64,16 @@ export const THEME_CATEGORIES: ThemeCategory[] = [
       "emerald",
       "noir",
       "graphite",
+      "miami_night",
+      "palm_dusk",
+      "florida_beach",
     ],
   },
-  { id: "electric", color: "#FF2BD6", themeIds: ["neon", "cyber"] },
+  {
+    id: "electric",
+    color: "#FF2BD6",
+    themeIds: ["neon", "cyber", "miami_night"],
+  },
 ];
 
 /** Themes of one category, kept in the list's own order. */
