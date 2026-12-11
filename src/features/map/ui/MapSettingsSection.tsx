@@ -201,7 +201,12 @@ export default function MapSettingsSection({
   );
 
   const summaryThemeOption = useMemo(
-    () => ({ ...selectedThemeOption, palette: currentThemePalette }),
+    // Edited colors change the card colors too, so they are worked out again.
+    () => ({
+      ...selectedThemeOption,
+      palette: currentThemePalette,
+      preview: undefined,
+    }),
     [currentThemePalette, selectedThemeOption],
   );
 

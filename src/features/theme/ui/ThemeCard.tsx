@@ -1,9 +1,6 @@
 import { useTranslation } from "react-i18next";
-import {
-  DISPLAY_PALETTE_KEYS,
-  type ThemeOption,
-  type ThemeColorKey,
-} from "../domain/types";
+import type { ThemeOption } from "../domain/types";
+import { pickPreviewColors } from "../domain/previewColors";
 import { StarIcon, StarOutlineIcon, TrashIcon } from "@/shared/ui/Icons";
 
 interface ThemeCardProps {
@@ -33,31 +30,11 @@ export default function ThemeCard({
     return null;
   }
 
-  const majorPaletteKeys: ThemeColorKey[] = showFullPalette
-    ? DISPLAY_PALETTE_KEYS
-    : [
-        "ui.text",
-        "map.land",
-        "map.roads.major",
-        "map.roads.minor_high",
-        "map.roads.minor_mid",
-      ];
-  const majorPaletteIndices = majorPaletteKeys
-    .map((key) => DISPLAY_PALETTE_KEYS.indexOf(key))
-    .filter((index) => index >= 0);
-  const palette = (() => {
-    if (!Array.isArray(themeOption.palette)) return [];
-    const seen = new Set<string>();
-    const result: string[] = [];
-    for (const index of majorPaletteIndices) {
-      const color = themeOption.palette[index];
-      if (color && !seen.has(color)) {
-        seen.add(color);
-        result.push(color);
-      }
-    }
-    return result;
-  })();
+  // The full palette, or the card colors (made at build time for built-in
+  // themes, worked out here for saved and edited ones).
+  const palette = showFullPalette
+    ? [...new Set((themeOption.palette ?? []).filter(Boolean))]
+    : (themeOption.preview ?? pickPreviewColors(themeOption.palette ?? []));
   const className = [
     "theme-card",
     isSelected ? "is-selected" : "",

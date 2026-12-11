@@ -1,6 +1,8 @@
 // NOTE: additional_themes.json exists in src/data/ but is currently unused.
 // It is preserved for potential future expansion of the theme registry.
 import themesManifest from "@/data/themes.json";
+// Card colors, made from themes.json by scripts/theme-preview.ts.
+import themePreviews from "@/data/themePreviews.generated.json";
 import { blendHex, normalizeHexColor } from "@/shared/utils/color";
 import { getThemeColorByPath } from "../domain/colorPaths";
 import type { ResolvedTheme, ThemeColorKey, ThemeOption } from "../domain/types";
@@ -413,12 +415,14 @@ export function getThemePalette(theme: unknown): string[] {
 function toThemeOption(id: string): ThemeOption {
   const theme = themesByName[id];
   const { text, translations } = readDescriptions(theme);
+  const preview = (themePreviews as Record<string, string[]>)[id];
   return {
     id,
     name: String(getPathValue(theme, "name") ?? id),
     description: text,
     ...(translations ? { descriptions: translations } : {}),
     palette: getThemePalette(theme),
+    ...(preview ? { preview } : {}),
   };
 }
 

@@ -1,0 +1,3 @@
+[test]
+# Makes src/data/themePreviews.generated.json before tests load the themes.
+preload = ["./tests/setup.ts"]

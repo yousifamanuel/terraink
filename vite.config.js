@@ -2,6 +2,7 @@ import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react";
 import path from "path";
 import fs from "fs";
+import { execFileSync } from "child_process";
 
 const packageJson = JSON.parse(
   fs.readFileSync(path.resolve(__dirname, "package.json"), "utf8"),
@@ -32,6 +33,26 @@ function getPackageName(id) {
   }
 
   return parts[0];
+}
+
+/**
+ * Makes the theme card colors (src/data/themePreviews.generated.json) when
+ * the dev server or a build starts, and again in dev when themes.json
+ * changes. See scripts/theme-preview.ts.
+ */
+function themePreviewsPlugin() {
+  const run = () =>
+    execFileSync("bun", ["scripts/theme-preview.ts"], {
+      cwd: __dirname,
+      stdio: "inherit",
+    });
+  return {
+    name: "theme-previews",
+    buildStart: run,
+    handleHotUpdate({ file }) {
+      if (file.endsWith(path.join("src", "data", "themes.json"))) run();
+    },
+  };
 }
 
 /**
@@ -412,6 +433,7 @@ function localUpdatesPlugin() {
 
 export default defineConfig({
   plugins: [
+    themePreviewsPlugin(),
     react(),
     adsensePlugin(),
     legalPagesPlugin(),

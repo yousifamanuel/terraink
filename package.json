@@ -8,7 +8,7 @@
     "dev": "bunx --bun vite --host",
     "build": "bunx --bun vite build",
     "preview": "bunx --bun vite preview --host",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "bun scripts/theme-preview.ts && tsc --noEmit",
     "test": "bun test",
     "showcase:grid": "node scripts/combine-showcase-grid.mjs",
     "i18n:check": "node scripts/check-i18n.mjs"

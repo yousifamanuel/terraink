@@ -39,6 +39,9 @@ Thumbs.db
 # Local updates announcement file for development
 updates.json
 
+# Made by scripts/theme-preview.ts on dev, build, typecheck and test
+src/data/themePreviews.generated.json
+
 # ignore agent setting files
 .claude/
 

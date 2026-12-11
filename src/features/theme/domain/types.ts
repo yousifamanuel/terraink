@@ -80,6 +80,9 @@ export interface ThemeOption {
   /** Translated descriptions by language code (themes loaded at runtime). */
   descriptions?: Record<string, string>;
   palette: string[];
+  /** Colors the theme card shows (made at build time for built-in themes;
+   * worked out from `palette` when missing). */
+  preview?: string[];
 }
 
 export interface SavedTheme {
