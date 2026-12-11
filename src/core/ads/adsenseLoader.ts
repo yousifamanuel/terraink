@@ -9,7 +9,14 @@ let requested = false;
  */
 export function loadAds(): void {
   const client = String(ADSENSE_AD_CLIENT ?? "").trim();
-  if (requested || !client || typeof document === "undefined") return;
+  if (
+    requested ||
+    !client ||
+    typeof document === "undefined" ||
+    window.matchMedia("(max-width: 768px), (hover: none) and (pointer: coarse)").matches
+  ) {
+    return;
+  }
   requested = true;
   const script = document.createElement("script");
   script.async = true;
