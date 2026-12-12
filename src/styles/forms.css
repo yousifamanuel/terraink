@@ -2735,6 +2735,20 @@ button.marker-picker__clear-uploaded {
   height: 100%;
 }
 
+/* Holds the shade filter only; takes no space. */
+.marker-visual__shade-filter {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.marker-visual__shade {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .marker-visual__image-mask {
   width: 100%;
   height: 100%;
