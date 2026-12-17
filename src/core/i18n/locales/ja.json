@@ -292,7 +292,8 @@
       "markers": "マーカー",
       "routes": "ルート",
       "style": "スタイル",
-      "text": "文字"
+      "text": "文字",
+      "effects": "エフェクト"
     },
     "info": {
       "ariaLabel": "現在の設定",
@@ -409,7 +410,9 @@
   "campaigns": {
     "intro": {
       "title": "Terraink で {{name}} を楽しもう",
-      "hint": "新しいテーマを試してみよう。"
+      "hint": "新しいテーマを試してみよう。",
+      "switch": "{{name}}テーマ",
+      "tabHint": "エフェクトタブでいつでも変更できます。"
     }
   },
   "theme": {
@@ -729,7 +732,8 @@
       "mobileNav": "モバイルナビゲーション",
       "sections": "設定セクション",
       "hideLocation": "場所の行を隠す",
-      "showLocation": "場所の行を表示"
+      "showLocation": "場所の行を表示",
+      "effects": "エフェクト"
     },
     "markerSize": {
       "group": "選択中のマーカーサイズ",
@@ -782,5 +786,20 @@
   },
   "hints": {
     "new": "新着"
+  },
+  "effects": {
+    "campaigns": "キャンペーン",
+    "noCampaigns": "現在キャンペーンはありません。",
+    "campaignSwitch": "{{name}}のオン/オフ",
+    "decoration": "デコレーション",
+    "decorations": {
+      "none": "なし",
+      "snow": "雪",
+      "snowflakes": "結晶",
+      "snowCap": "積雪",
+      "baubles": "オーナメント",
+      "lights": "ライト",
+      "sparkles": "きらめき"
+    }
   }
 }

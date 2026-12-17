@@ -297,7 +297,8 @@
       "markers": "العلامات",
       "routes": "المسارات",
       "style": "النمط",
-      "text": "النص"
+      "text": "النص",
+      "effects": "تأثيرات"
     },
     "info": {
       "ariaLabel": "الإعدادات الحالية",
@@ -419,7 +420,9 @@
   "campaigns": {
     "intro": {
       "title": "Terraink تحتفل بـ {{name}}",
-      "hint": "جرّب السمات الجديدة."
+      "hint": "جرّب السمات الجديدة.",
+      "switch": "سمات {{name}}",
+      "tabHint": "يمكنك تغيير ذلك في أي وقت من تبويب التأثيرات."
     }
   },
   "theme": {
@@ -739,7 +742,8 @@
       "mobileNav": "التنقل على الجوال",
       "sections": "أقسام الإعدادات",
       "hideLocation": "إخفاء صف الموقع",
-      "showLocation": "إظهار صف الموقع"
+      "showLocation": "إظهار صف الموقع",
+      "effects": "تأثيرات"
     },
     "markerSize": {
       "group": "حجم العلامة المحددة",
@@ -792,5 +796,20 @@
   },
   "hints": {
     "new": "جديد"
+  },
+  "effects": {
+    "campaigns": "المناسبات",
+    "noCampaigns": "لا توجد مناسبات حالياً.",
+    "campaignSwitch": "تشغيل {{name}} أو إيقافه",
+    "decoration": "الزينة",
+    "decorations": {
+      "none": "بلا",
+      "snow": "ثلج",
+      "snowflakes": "ندف",
+      "snowCap": "غطاء ثلجي",
+      "baubles": "كرات",
+      "lights": "أضواء",
+      "sparkles": "لمعان"
+    }
   }
 }

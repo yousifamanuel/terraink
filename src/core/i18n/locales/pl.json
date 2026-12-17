@@ -295,7 +295,8 @@
       "markers": "Znaczniki",
       "routes": "Trasy",
       "style": "Styl",
-      "text": "Tekst"
+      "text": "Tekst",
+      "effects": "Efekty"
     },
     "info": {
       "ariaLabel": "Ustawienia",
@@ -415,7 +416,9 @@
   "campaigns": {
     "intro": {
       "title": "Terraink świętuje {{name}}",
-      "hint": "Wypróbuj nowe motywy."
+      "hint": "Wypróbuj nowe motywy.",
+      "switch": "Motywy {{name}}",
+      "tabHint": "Możesz to zmienić w każdej chwili w zakładce Efekty."
     }
   },
   "theme": {
@@ -735,7 +738,8 @@
       "mobileNav": "Nawigacja",
       "sections": "Sekcje",
       "hideLocation": "Ukryj lokalizację",
-      "showLocation": "Pokaż lokalizację"
+      "showLocation": "Pokaż lokalizację",
+      "effects": "Efekty"
     },
     "markerSize": {
       "group": "Rozmiar wybranego znacznika",
@@ -788,5 +792,20 @@
   },
   "hints": {
     "new": "Nowe"
+  },
+  "effects": {
+    "campaigns": "Akcje",
+    "noCampaigns": "Obecnie nie ma akcji.",
+    "campaignSwitch": "Włącz lub wyłącz {{name}}",
+    "decoration": "Dekoracja",
+    "decorations": {
+      "none": "Brak",
+      "snow": "Śnieg",
+      "snowflakes": "Płatki",
+      "snowCap": "Czapa",
+      "baubles": "Bombki",
+      "lights": "Lampki",
+      "sparkles": "Iskry"
+    }
   }
 }

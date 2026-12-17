@@ -293,7 +293,8 @@
       "markers": "Markers",
       "routes": "Routes",
       "style": "Stijl",
-      "text": "Tekst"
+      "text": "Tekst",
+      "effects": "Effecten"
     },
     "info": {
       "ariaLabel": "Instellingen",
@@ -411,7 +412,9 @@
   "campaigns": {
     "intro": {
       "title": "Terraink viert {{name}}",
-      "hint": "Probeer de nieuwe thema's."
+      "hint": "Probeer de nieuwe thema's.",
+      "switch": "{{name}}-thema's",
+      "tabHint": "Je kunt dit altijd wijzigen in het tabblad Effecten."
     }
   },
   "theme": {
@@ -731,7 +734,8 @@
       "mobileNav": "Mobiele navigatie",
       "sections": "Secties",
       "hideLocation": "Locatie verbergen",
-      "showLocation": "Locatierij tonen"
+      "showLocation": "Locatierij tonen",
+      "effects": "Effecten"
     },
     "markerSize": {
       "group": "Markergrootte",
@@ -784,5 +788,20 @@
   },
   "hints": {
     "new": "Nieuw"
+  },
+  "effects": {
+    "campaigns": "Acties",
+    "noCampaigns": "Er zijn nu geen acties.",
+    "campaignSwitch": "{{name}} aan- of uitzetten",
+    "decoration": "Decoratie",
+    "decorations": {
+      "none": "Geen",
+      "snow": "Sneeuw",
+      "snowflakes": "Vlokken",
+      "snowCap": "Sneeuwrand",
+      "baubles": "Ballen",
+      "lights": "Lichtjes",
+      "sparkles": "Glinsters"
+    }
   }
 }

@@ -16,6 +16,7 @@ import RoutesSection from "@/features/routes/ui/RoutesSection";
 import StyleSection from "@/features/poster/ui/StyleSection";
 import ColorSection from "@/features/poster/ui/ColorSection";
 import TextSection from "@/features/poster/ui/TextSection";
+import EffectsSection from "@/features/effects/ui/EffectsSection";
 import {
   LocationIcon,
   ThemeIcon,
@@ -26,11 +27,16 @@ import {
   StyleIcon,
   TextIcon,
   ColorIcon,
+  EffectsIcon,
   ChevronDownIcon,
 } from "@/shared/ui/Icons";
 
 import { themeOptions } from "@/features/theme/infrastructure/themeRepository";
-import { withCampaignFonts } from "@/features/campaigns/application/activeCampaign";
+import {
+  useActiveCampaign,
+  visibleThemeOptions,
+  withCampaignFonts,
+} from "@/features/campaigns/application/activeCampaign";
 import { layoutGroups } from "@/features/layout/infrastructure/layoutRepository";
 import {
   MIN_POSTER_CM,
@@ -48,7 +54,8 @@ type SectionId =
   | "routes"
   | "style"
   | "text"
-  | "color";
+  | "color"
+  | "effects";
 
 const accordionSections: {
   id: SectionId;
@@ -64,6 +71,7 @@ const accordionSections: {
   { id: "text", labelKey: "poster.sections.text", Icon: TextIcon },
   { id: "style", labelKey: "poster.sections.style", Icon: StyleIcon },
   { id: "color", labelKey: "poster.sections.color", Icon: ColorIcon },
+  { id: "effects", labelKey: "poster.sections.effects", Icon: EffectsIcon },
 ];
 
 export default function SettingsPanel({
@@ -76,8 +84,11 @@ export default function SettingsPanel({
   const { t } = useTranslation();
   const { state, dispatch, mapRef, selectedTheme, effectiveTheme } =
     usePosterContext();
-  // A running campaign's fonts join the list.
+  // The active campaign's fonts and themes join the lists (re-rendered
+  // when a campaign is turned on or off).
+  useActiveCampaign();
   const fontOptions = withCampaignFonts(FONT_OPTIONS);
+  const shownThemeOptions = visibleThemeOptions(themeOptions);
   const {
     handleChange,
     handleNumericFieldBlur,
@@ -109,7 +120,7 @@ export default function SettingsPanel({
 
   const [isColorEditorActive, setIsColorEditorActive] = useState(false);
   const [openSections, setOpenSections] = useState<Set<SectionId>>(
-    new Set(["location", "theme", "layout", "style", "text"]),
+    new Set(["location", "theme", "layout", "style", "text", "effects"]),
   );
 
   const isAuxEditorActive = isColorEditorActive;
@@ -202,7 +213,7 @@ export default function SettingsPanel({
                 onThemeChange={handleThemeChange}
                 onLayoutChange={handleLayoutChange}
                 selectedTheme={selectedTheme}
-                themeOptions={themeOptions}
+                themeOptions={shownThemeOptions}
                 layoutGroups={layoutGroups}
                 minPosterCm={MIN_POSTER_CM}
                 maxPosterCm={MAX_POSTER_CM}
@@ -245,7 +256,7 @@ export default function SettingsPanel({
                 onThemeChange={handleThemeChange}
                 onLayoutChange={handleLayoutChange}
                 selectedTheme={selectedTheme}
-                themeOptions={themeOptions}
+                themeOptions={shownThemeOptions}
                 layoutGroups={layoutGroups}
                 minPosterCm={MIN_POSTER_CM}
                 maxPosterCm={MAX_POSTER_CM}
@@ -391,6 +402,25 @@ export default function SettingsPanel({
         >
           <div className="accordion-body-inner">
             {!isAuxEditorActive ? <ColorSection /> : null}
+          </div>
+        </div>
+      </div>
+
+      <div
+        className={`mobile-section mobile-section--effects accordion-item${openSections.has("effects") ? " accordion-item--open" : ""}`}
+      >
+        <AccordionHeader
+          sectionId="effects"
+          label={t(accordionSections[9].labelKey)}
+          Icon={accordionSections[9].Icon}
+          isOpen={openSections.has("effects")}
+          onToggle={toggleSection}
+        />
+        <div
+          className={`accordion-body${openSections.has("effects") ? " is-open" : ""}`}
+        >
+          <div className="accordion-body-inner">
+            {!isAuxEditorActive ? <EffectsSection /> : null}
           </div>
         </div>
       </div>

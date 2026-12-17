@@ -292,7 +292,8 @@
       "markers": "标记",
       "routes": "路线",
       "style": "样式",
-      "text": "文字"
+      "text": "文字",
+      "effects": "特效"
     },
     "info": {
       "ariaLabel": "当前设置",
@@ -409,7 +410,9 @@
   "campaigns": {
     "intro": {
       "title": "Terraink 正在庆祝 {{name}}",
-      "hint": "试试新主题。"
+      "hint": "试试新主题。",
+      "switch": "{{name}}主题",
+      "tabHint": "你可以随时在“特效”标签中更改。"
     }
   },
   "theme": {
@@ -729,7 +732,8 @@
       "mobileNav": "移动端导航",
       "sections": "设置分区",
       "hideLocation": "隐藏位置栏",
-      "showLocation": "显示位置栏"
+      "showLocation": "显示位置栏",
+      "effects": "特效"
     },
     "markerSize": {
       "group": "所选标记大小",
@@ -782,5 +786,20 @@
   },
   "hints": {
     "new": "新"
+  },
+  "effects": {
+    "campaigns": "活动",
+    "noCampaigns": "目前没有活动。",
+    "campaignSwitch": "开启或关闭{{name}}",
+    "decoration": "装饰",
+    "decorations": {
+      "none": "无",
+      "snow": "雪花飘落",
+      "snowflakes": "雪花",
+      "snowCap": "积雪",
+      "baubles": "彩球",
+      "lights": "彩灯",
+      "sparkles": "闪光"
+    }
   }
 }

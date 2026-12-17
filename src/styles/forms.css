@@ -5127,3 +5127,65 @@ button.theme-category-tab.has-color::before {
   opacity: 0.45;
   cursor: not-allowed;
 }
+
+/* ── Effects tab ── */
+
+.effects-campaigns {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.effects-campaign {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid rgba(146, 176, 200, 0.25);
+  border: 1px solid hsl(from rgba(146, 176, 200, 0.25) var(--app-text-hue, calc(h + var(--app-hue-shift, 0))) var(--app-text-s, calc(s * var(--app-sat, 1))) l / alpha);
+  border-radius: 10px;
+  background: rgba(10, 20, 31, 0.78);
+  background: hsl(from rgba(10, 20, 31, 0.78) calc(h + var(--app-hue-shift, 0)) calc(s * var(--app-sat, 1)) l / alpha);
+  cursor: pointer;
+}
+
+.effects-campaign.is-on {
+  border-color: rgba(143, 215, 175, 0.8);
+  border-color: hsl(from rgba(143, 215, 175, 0.8) var(--app-accent-hue, h) var(--app-accent-s, s) l / alpha);
+}
+
+.effects-campaign-swatches {
+  display: grid;
+  grid-template-columns: repeat(4, 12px);
+  gap: 3px;
+  flex: none;
+}
+
+.effects-campaign-swatches i {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+.effects-campaign-name {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+  color: #e7f2fb;
+  color: hsl(from #e7f2fb var(--app-text-hue, calc(h + var(--app-hue-shift, 0))) var(--app-text-s, calc(s * var(--app-sat, 1))) l / alpha);
+  overflow-wrap: anywhere;
+}
+
+.effects-empty {
+  margin: 0 0 16px;
+  font-size: 0.85rem;
+  color: #9bb3c5;
+  color: hsl(from #9bb3c5 var(--app-text-hue, calc(h + var(--app-hue-shift, 0))) var(--app-text-s, calc(s * var(--app-sat, 1))) l / alpha);
+}
+
+.effects-group {
+  margin-bottom: 14px;
+}

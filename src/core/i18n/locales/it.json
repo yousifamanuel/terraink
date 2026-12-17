@@ -294,7 +294,8 @@
       "markers": "Segnaposto",
       "routes": "Percorsi",
       "style": "Stile",
-      "text": "Testo"
+      "text": "Testo",
+      "effects": "Effetti"
     },
     "info": {
       "ariaLabel": "Impostazioni attuali",
@@ -413,7 +414,9 @@
   "campaigns": {
     "intro": {
       "title": "Terraink festeggia {{name}}",
-      "hint": "Prova i nuovi temi."
+      "hint": "Prova i nuovi temi.",
+      "switch": "Temi {{name}}",
+      "tabHint": "Puoi cambiarlo quando vuoi nella scheda Effetti."
     }
   },
   "theme": {
@@ -733,7 +736,8 @@
       "mobileNav": "Navigazione mobile",
       "sections": "Sezioni",
       "hideLocation": "Nascondi luogo",
-      "showLocation": "Mostra luogo"
+      "showLocation": "Mostra luogo",
+      "effects": "Effetti"
     },
     "markerSize": {
       "group": "Dimensione segnaposto",
@@ -786,5 +790,20 @@
   },
   "hints": {
     "new": "Nuovo"
+  },
+  "effects": {
+    "campaigns": "Eventi",
+    "noCampaigns": "Al momento non ci sono eventi.",
+    "campaignSwitch": "Attiva o disattiva {{name}}",
+    "decoration": "Decorazione",
+    "decorations": {
+      "none": "Nessuna",
+      "snow": "Neve",
+      "snowflakes": "Fiocchi",
+      "snowCap": "Neve alta",
+      "baubles": "Palline",
+      "lights": "Luci",
+      "sparkles": "Scintille"
+    }
   }
 }

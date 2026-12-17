@@ -293,7 +293,8 @@
       "markers": "Marker",
       "routes": "Routen",
       "style": "Stil",
-      "text": "Text"
+      "text": "Text",
+      "effects": "Effekte"
     },
     "info": {
       "ariaLabel": "Aktuelle Auswahl",
@@ -411,7 +412,9 @@
   "campaigns": {
     "intro": {
       "title": "Terraink feiert {{name}}",
-      "hint": "Probier die neuen Designs aus."
+      "hint": "Probier die neuen Designs aus.",
+      "switch": "{{name}}-Themen",
+      "tabHint": "Das kannst du jederzeit im Tab Effekte ändern."
     }
   },
   "theme": {
@@ -731,7 +734,8 @@
       "mobileNav": "Mobile Navigation",
       "sections": "Bereiche",
       "hideLocation": "Ortszeile ausblenden",
-      "showLocation": "Ortszeile anzeigen"
+      "showLocation": "Ortszeile anzeigen",
+      "effects": "Effekte"
     },
     "markerSize": {
       "group": "Größe der gewählten Marker",
@@ -784,5 +788,20 @@
   },
   "hints": {
     "new": "Neu"
+  },
+  "effects": {
+    "campaigns": "Aktionen",
+    "noCampaigns": "Gerade gibt es keine Aktionen.",
+    "campaignSwitch": "{{name}} ein- oder ausschalten",
+    "decoration": "Dekoration",
+    "decorations": {
+      "none": "Keine",
+      "snow": "Schnee",
+      "snowflakes": "Flocken",
+      "snowCap": "Schneedach",
+      "baubles": "Kugeln",
+      "lights": "Lichter",
+      "sparkles": "Funkeln"
+    }
   }
 }

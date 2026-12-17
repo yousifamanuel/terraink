@@ -1,23 +1,17 @@
 import { useEffect, useRef, type Dispatch } from "react";
 import { ensureFont } from "@/core/services";
 import type { PosterAction, PosterForm } from "@/features/poster/application/posterReducer";
-import {
-  enterCampaignText,
-  getCampaign,
-  isCampaignTheme,
-  leaveCampaignText,
-  type CampaignText,
-} from "./activeCampaign";
+import { campaignFieldsForTheme, type CampaignText } from "./activeCampaign";
 
 // Only the newest font request applies, so quick switches can't end on an
 // older font that finished loading late.
 let latestFontRequest = 0;
 
 /**
- * Sets the text fields; the font only once its files are loaded, as the
- * poster text is drawn on a canvas for exports and would keep the fallback.
+ * Sets the fields; the font only once its files are loaded, as the poster
+ * text is drawn on a canvas for exports and would keep the fallback.
  */
-function applyText(fields: Partial<CampaignText>, dispatch: Dispatch<PosterAction>) {
+function applyFields(fields: Partial<CampaignText>, dispatch: Dispatch<PosterAction>) {
   const { fontFamily, ...rest } = fields;
   if (Object.keys(rest).length > 0) dispatch({ type: "SET_FORM_FIELDS", fields: rest });
   if (fontFamily === undefined) return;
@@ -31,19 +25,18 @@ function applyText(fields: Partial<CampaignText>, dispatch: Dispatch<PosterActio
 }
 
 /**
- * Moving from a normal theme to one of the campaign's themes applies its font,
- * text sizes and glow; moving back puts the previous ones back.
+ * Moving into, between or out of the active campaign's themes applies their
+ * font, sizes, glow, decoration and border, or puts the previous ones back.
  */
 export function useCampaignThemeText(form: PosterForm, dispatch: Dispatch<PosterAction>): void {
   const previousTheme = useRef(form.theme);
 
   useEffect(() => {
     const was = previousTheme.current;
+    if (was === form.theme) return;
     previousTheme.current = form.theme;
-    if (!getCampaign() || was === form.theme) return;
-    const isIn = isCampaignTheme(form.theme);
-    if (isIn && !isCampaignTheme(was)) applyText(enterCampaignText(form), dispatch);
-    else if (!isIn && isCampaignTheme(was)) applyText(leaveCampaignText(form), dispatch);
+    const fields = campaignFieldsForTheme(form, form.theme, was);
+    if (Object.keys(fields).length > 0) applyFields(fields, dispatch);
     // Only theme changes matter; the other fields are read at that moment.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [form.theme, dispatch]);

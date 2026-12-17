@@ -827,6 +827,12 @@
     display: none;
   }
 
+  [data-desktop-tab="effects"]
+    .desktop-settings-slide
+    .mobile-section:not(.mobile-section--effects) {
+    display: none;
+  }
+
   [data-desktop-tab="style"]
     .desktop-settings-slide
     .mobile-section:not(.mobile-section--style) {

@@ -11,9 +11,19 @@ import FooterNote from "@/shared/ui/FooterNote";
 import PreviewPanel from "@/features/poster/ui/PreviewPanel";
 import MobileNavBar, { type MobileTab } from "@/shared/ui/MobileNavBar";
 import {
-  markTabHintsSeen,
+  markTabHintsSeen as markHintsSeen,
   useTabHintCounts,
 } from "@/features/hints/application/useFeatureHints";
+import {
+  markCampaignsSeenInTab,
+  useUnseenCampaignCount,
+} from "@/features/campaigns/application/useCampaignSwitch";
+
+/** Opening a tab marks its new features (and, for Effects, campaigns) seen. */
+function markTabHintsSeen(tab: MobileTab): void {
+  markHintsSeen(tab);
+  if (tab === "effects") markCampaignsSeenInTab();
+}
 import {
   OPEN_PANEL_TAB_EVENT,
   type OpenPanelTabDetail,
@@ -112,7 +122,13 @@ export default function AppShell() {
   const [legalDoc, setLegalDoc] = useState<LegalDocType | null>(null);
   const news = useNews();
   // New features per nav tab; opening a tab marks them seen.
-  const tabDots = useTabHintCounts();
+  const hintDots = useTabHintCounts();
+  // A campaign inside its dates is new on the Effects tab until it is opened.
+  const unseenCampaigns = useUnseenCampaignCount();
+  const tabDots =
+    unseenCampaigns > 0
+      ? { ...hintDots, effects: (hintDots.effects ?? 0) + unseenCampaigns }
+      : hintDots;
   const [newsOpen, setNewsOpen] = useState(false);
   const openNews = async (source: NewsOpenSource) => {
     setAboutOpen(false);

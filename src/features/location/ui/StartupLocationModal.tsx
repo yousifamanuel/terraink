@@ -28,7 +28,11 @@ import {
 import { useStartupWindowPref } from "@/features/location/application/useStartupWindowPref";
 import LocationSuggestionsDropdown from "./LocationSuggestionsDropdown";
 import CampaignIntro from "@/features/campaigns/ui/CampaignIntro";
-import { getCampaign } from "@/features/campaigns/application/activeCampaign";
+import {
+  getCampaign,
+  useActiveCampaign,
+} from "@/features/campaigns/application/activeCampaign";
+import { useCampaignSwitch } from "@/features/campaigns/application/useCampaignSwitch";
 import { isCampaignSeen, markCampaignSeen } from "@/core/services";
 import { useAppTheme } from "@/features/appTheme/application/useAppTheme";
 import type { SearchResult } from "@/features/location/domain/types";
@@ -62,7 +66,16 @@ export default function StartupLocationModal({
   const { hidden: windowHidden, setHidden: setWindowHidden } = useStartupWindowPref();
   // A running campaign is announced at the top. Visitors who turned the
   // window off ("Don't show again") see only the announcement, once.
-  const campaign = getCampaign();
+  // Captured once: the announcement stays while its switch is turned off.
+  const [campaign] = useState(getCampaign);
+  const activeCampaign = useActiveCampaign();
+  const { setOn: setCampaignOn } = useCampaignSwitch();
+  const campaignSwitch = campaign
+    ? {
+        isOn: activeCampaign?.id === campaign.id,
+        onToggle: (on: boolean) => setCampaignOn(campaign, on),
+      }
+    : null;
   const [campaignOnly] = useState(
     windowHidden && campaign !== null && !isCampaignSeen(campaign.id),
   );
@@ -275,7 +288,7 @@ export default function StartupLocationModal({
     return null;
   }
 
-  if (campaignOnly && campaign) {
+  if (campaignOnly && campaign && campaignSwitch) {
     return (
       <div
         className={`startup-location-modal${isClosing ? " is-closing" : ""}`}
@@ -288,7 +301,7 @@ export default function StartupLocationModal({
           <p className="startup-location-app-name">Terraink</p>
         </div>
         <div className="startup-location-card is-visible">
-          <CampaignIntro campaign={campaign} />
+          <CampaignIntro campaign={campaign} {...campaignSwitch} />
           <button
             type="button"
             className="startup-location-action startup-location-action--confirm"
@@ -314,7 +327,7 @@ export default function StartupLocationModal({
       </div>
 
       <div className="startup-location-card is-visible">
-        {campaign ? <CampaignIntro campaign={campaign} /> : null}
+        {campaign && campaignSwitch ? <CampaignIntro campaign={campaign} {...campaignSwitch} /> : null}
         <p className="startup-location-title" id="startup-location-title">
           {t("location.startup.title")}
         </p>

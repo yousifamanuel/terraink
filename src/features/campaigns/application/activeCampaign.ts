@@ -1,16 +1,21 @@
+import { useSyncExternalStore } from "react";
 import type { FontOption } from "@/core/config";
 import {
   ensureFont,
   getTheme,
   loadBundledCampaigns,
+  loadCampaignChoice,
   registerThemes,
+  saveCampaignChoice,
 } from "@/core/services";
 import type { PosterForm } from "@/features/poster/application/posterReducer";
+import type { ThemeOption } from "@/features/theme/domain/types";
 import { setStartAppTheme } from "@/features/appTheme/application/useAppTheme";
 import {
   isCampaignLive,
   parseCampaignManifest,
   pickDefaultTheme,
+  type CampaignPosterSettings,
 } from "../domain/types";
 
 export interface Campaign {
@@ -22,23 +27,27 @@ export interface Campaign {
   /** Its fonts; the first is applied with its themes. */
   fonts: string[];
   defaultThemeId: string;
-  /** Poster text sizes in percent, and glow, applied with its themes. */
-  titleSize?: number;
-  subtitleSize?: number;
-  textGlow: boolean;
-  roadGlow: boolean;
+  /** Inside its start/end dates (it turns on by itself only then). */
+  live: boolean;
+  /** Campaign-wide settings, and the extra ones per theme. */
+  settings: CampaignPosterSettings;
+  themeSettings: Record<string, CampaignPosterSettings>;
   /** Colors of the main theme, for the announcement. */
   colors: { bg: string; text: string; accent: string };
+  /** Background color of each theme, for its card in the Effects tab. */
+  swatches: string[];
 }
 
 /**
- * The first bundled campaign that is usable and live. Its themes join the
- * normal theme list right away, before the app renders.
+ * Every bundled campaign that is usable, in VITE_CAMPAIGNS order. Their
+ * themes are registered right away; the list only shows the active one's.
  */
-function pickCampaign(): Campaign | null {
+function loadCampaigns(): Campaign[] {
+  const now = new Date();
+  const result: Campaign[] = [];
   for (const bundled of loadBundledCampaigns()) {
     const manifest = parseCampaignManifest(bundled.manifest, bundled.id);
-    if (!manifest || !isCampaignLive(manifest, new Date())) continue;
+    if (!manifest) continue;
 
     const registered = new Set(registerThemes(bundled.themes).map((option) => option.id));
     const themeIds = manifest.themes.filter((id) => registered.has(id));
@@ -46,42 +55,112 @@ function pickCampaign(): Campaign | null {
     if (!defaultThemeId) continue;
 
     const mainTheme = getTheme(defaultThemeId);
-    if (manifest.fonts[0]) void ensureFont(manifest.fonts[0]).catch(() => undefined);
-    return {
+    result.push({
       id: manifest.id,
       name: manifest.name,
       themeIds,
       fonts: manifest.fonts,
       defaultThemeId,
-      titleSize: manifest.titleSize,
-      subtitleSize: manifest.subtitleSize,
-      textGlow: Boolean(manifest.textGlow),
-      roadGlow: Boolean(manifest.roadGlow),
+      live: isCampaignLive(manifest, now),
+      settings: {
+        ...(manifest.fonts[0] ? { fontFamily: manifest.fonts[0] } : {}),
+        ...(manifest.titleSize ? { titleSize: manifest.titleSize } : {}),
+        ...(manifest.subtitleSize ? { subtitleSize: manifest.subtitleSize } : {}),
+        ...(manifest.textGlow ? { textGlow: true } : {}),
+        ...(manifest.roadGlow ? { roadGlow: true } : {}),
+      },
+      themeSettings: manifest.themeSettings,
       colors: {
         bg: mainTheme.ui.bg,
         text: mainTheme.ui.text,
         accent: mainTheme.map.roads.major,
       },
-    };
+      swatches: themeIds.map((id) => getTheme(id).ui.bg),
+    });
   }
-  return null;
+  return result;
 }
 
-const campaign = pickCampaign();
-// The app starts in the main theme's look (if it offers one).
-if (campaign) setStartAppTheme(campaign.defaultThemeId);
+const campaigns = loadCampaigns();
 
-/** The running campaign, or null when none is bundled. */
+/**
+ * The visitor's own choice wins (while that campaign is still bundled);
+ * otherwise the first campaign inside its dates that they didn't turn off.
+ */
+function pickStartCampaign(): string | null {
+  const choice = loadCampaignChoice();
+  if (choice.on && campaigns.some((campaign) => campaign.id === choice.on)) return choice.on;
+  return (
+    campaigns.find((campaign) => campaign.live && !choice.off.includes(campaign.id))?.id ?? null
+  );
+}
+
+let activeId = pickStartCampaign();
+const listeners = new Set<() => void>();
+
+const startCampaign = campaigns.find((campaign) => campaign.id === activeId) ?? null;
+// The app starts in the main theme's look (if it offers one).
+if (startCampaign) setStartAppTheme(startCampaign.defaultThemeId);
+// Its fonts start loading early, so its themes open in the right font.
+if (startCampaign?.fonts[0]) void ensureFont(startCampaign.fonts[0]).catch(() => undefined);
+
+/** All bundled campaigns, for the Effects tab. */
+export function getCampaigns(): Campaign[] {
+  return campaigns;
+}
+
+/** The campaign that is on, or null. */
 export function getCampaign(): Campaign | null {
-  return campaign;
+  return campaigns.find((campaign) => campaign.id === activeId) ?? null;
 }
 
 /**
- * The font list with the campaign's fonts first, right after the default
- * option (each font listed once).
+ * Turns a campaign on (one at a time) or all off, and remembers the choice.
+ * The caller moves the poster into or out of its themes.
+ */
+export function setActiveCampaign(id: string | null): void {
+  const previous = activeId;
+  if (previous === id) return;
+  activeId = id;
+  const choice = loadCampaignChoice();
+  const off = new Set(choice.off);
+  if (id) off.delete(id);
+  if (previous) off.add(previous);
+  saveCampaignChoice({ on: id, off: [...off] });
+  listeners.forEach((listener) => listener());
+}
+
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
+/** The campaign that is on; re-renders when it changes. */
+export function useActiveCampaign(): Campaign | null {
+  const id = useSyncExternalStore(subscribe, () => activeId);
+  return campaigns.find((campaign) => campaign.id === id) ?? null;
+}
+
+/** Whether the theme belongs to the campaign that is on. */
+export function isCampaignTheme(themeId: string): boolean {
+  return Boolean(getCampaign()?.themeIds.includes(themeId));
+}
+
+/** Themes of campaigns that are off stay out of the theme list. */
+export function visibleThemeOptions(options: ThemeOption[]): ThemeOption[] {
+  const active = getCampaign();
+  const hidden = new Set(
+    campaigns.filter((campaign) => campaign !== active).flatMap((campaign) => campaign.themeIds),
+  );
+  return options.filter((option) => !hidden.has(option.id));
+}
+
+/**
+ * The font list with the active campaign's fonts first, right after the
+ * default option (each font listed once).
  */
 export function withCampaignFonts(options: FontOption[]): FontOption[] {
-  const families = campaign?.fonts ?? [];
+  const families = getCampaign()?.fonts ?? [];
   if (families.length === 0) return options;
   const head = options[0]?.value === "" ? [options[0]] : [];
   const rest = options.slice(head.length);
@@ -92,8 +171,9 @@ export function withCampaignFonts(options: FontOption[]): FontOption[] {
   return [...head, ...campaignOptions, ...others];
 }
 
-/** The campaign as an extra theme filter group, selected first. */
+/** The active campaign as an extra theme filter group, selected first. */
 export function campaignThemeGroup() {
+  const campaign = getCampaign();
   if (!campaign) return null;
   return {
     id: `campaign:${campaign.id}`,
@@ -103,77 +183,124 @@ export function campaignThemeGroup() {
   };
 }
 
-export function isCampaignTheme(themeId: string): boolean {
-  return Boolean(campaign?.themeIds.includes(themeId));
-}
-
-/** Poster text settings the campaign's themes bring along. */
+/** Poster settings a campaign theme can bring along. */
 export type CampaignText = Pick<
   PosterForm,
-  "fontFamily" | "titleSize" | "subtitleSize" | "textGlow" | "roadGlow"
+  | "fontFamily"
+  | "titleSize"
+  | "subtitleSize"
+  | "textGlow"
+  | "roadGlow"
+  | "decoration"
+  | "showBorder"
+  | "borderWidth"
+  | "borderFill"
 >;
 
-/** What its themes set; unset fields are left alone. */
-export function campaignText(): Partial<CampaignText> {
-  if (!campaign) return {};
-  return {
-    ...(campaign.fonts[0] ? { fontFamily: campaign.fonts[0] } : {}),
-    ...(campaign.titleSize ? { titleSize: String(campaign.titleSize) } : {}),
-    ...(campaign.subtitleSize ? { subtitleSize: String(campaign.subtitleSize) } : {}),
-    ...(campaign.textGlow ? { textGlow: true } : {}),
-    ...(campaign.roadGlow ? { roadGlow: true } : {}),
-  };
+const CAMPAIGN_FIELDS: (keyof CampaignText)[] = [
+  "fontFamily",
+  "titleSize",
+  "subtitleSize",
+  "textGlow",
+  "roadGlow",
+  "decoration",
+  "showBorder",
+  "borderWidth",
+  "borderFill",
+];
+
+/** Settings as poster form values (numbers become strings). */
+function toFormFields(settings: CampaignPosterSettings): Partial<CampaignText> {
+  const fields: Partial<Record<keyof CampaignText, unknown>> = {};
+  for (const key of CAMPAIGN_FIELDS) {
+    const value = settings[key];
+    if (value === undefined) continue;
+    fields[key] = typeof value === "number" ? String(value) : value;
+  }
+  return fields as Partial<CampaignText>;
 }
 
-// Text settings from before the campaign's themes were entered, and what
-// they set; null while a normal theme is in use.
-let entered: { before: CampaignText; applied: Partial<CampaignText> } | null = null;
-
-/** Records entering the campaign's themes; returns the fields to set. */
-export function enterCampaignText(form: CampaignText): Partial<CampaignText> {
-  const applied = campaignText();
-  entered = {
-    before: {
-      fontFamily: form.fontFamily,
-      titleSize: form.titleSize,
-      subtitleSize: form.subtitleSize,
-      textGlow: form.textGlow,
-      roadGlow: form.roadGlow,
-    },
-    applied,
-  };
-  return applied;
+/** What the theme sets: the campaign's settings, then the theme's own. */
+function settingsForTheme(themeId: string): Partial<CampaignText> {
+  const campaign = getCampaign();
+  if (!campaign || !campaign.themeIds.includes(themeId)) return {};
+  return toFormFields({ ...campaign.settings, ...campaign.themeSettings[themeId] });
 }
 
-/**
- * Leaving the campaign's themes: returns the fields to put back. A field the
- * visitor changed in the meantime keeps their value.
- */
-export function leaveCampaignText(form: CampaignText): Partial<CampaignText> {
-  if (!entered) return {};
-  const { before, applied } = entered;
-  entered = null;
-  const restore: Partial<Record<keyof CampaignText, string | boolean>> = {};
+// Settings and theme from before the campaign's themes were entered, and
+// what the current campaign theme set; null while a normal theme is in use.
+let entered: {
+  before: CampaignText;
+  theme: string;
+  applied: Partial<CampaignText>;
+} | null = null;
+
+function snapshot(form: PosterForm): CampaignText {
+  return Object.fromEntries(CAMPAIGN_FIELDS.map((key) => [key, form[key]])) as CampaignText;
+}
+
+/** Fields the visitor left as the campaign set them go back to before. */
+function restoreUnchanged(
+  form: PosterForm,
+  applied: Partial<CampaignText>,
+  before: CampaignText,
+  keep: Partial<CampaignText> = {},
+): Partial<CampaignText> {
+  const restore: Partial<Record<keyof CampaignText, unknown>> = {};
   for (const key of Object.keys(applied) as (keyof CampaignText)[]) {
+    if (key in keep) continue;
     if (form[key] === applied[key]) restore[key] = before[key];
   }
   return restore as Partial<CampaignText>;
 }
 
 /**
+ * The poster moves to another theme: returns the fields to set. Entering
+ * the campaign's themes applies their settings, moving between them swaps
+ * one theme's settings for the next, and leaving puts the old ones back.
+ * A field the visitor changed in the meantime keeps their value.
+ */
+export function campaignFieldsForTheme(
+  form: PosterForm,
+  nextTheme: string,
+  previousTheme: string,
+): Partial<CampaignText> {
+  const target = settingsForTheme(nextTheme);
+  const isIn = isCampaignTheme(nextTheme);
+  if (!isIn) {
+    if (!entered) return {};
+    const restore = restoreUnchanged(form, entered.applied, entered.before);
+    entered = null;
+    return restore;
+  }
+  if (!entered) {
+    entered = { before: snapshot(form), theme: previousTheme, applied: {} };
+  }
+  const restore = restoreUnchanged(form, entered.applied, entered.before, target);
+  entered.applied = target;
+  return { ...restore, ...target };
+}
+
+/** The theme in use before the campaign's themes were entered, if any. */
+export function themeBeforeCampaign(): string | null {
+  return entered?.theme ?? null;
+}
+
+/**
  * The start form: visitors without a saved default theme open on the
- * campaign's main theme with its font and sizes (a saved default font stays).
+ * active campaign's main theme with its settings (a saved font stays).
  */
 export function applyCampaignStart(
   form: PosterForm,
   hasSavedTheme: boolean,
   hasSavedFont: boolean,
 ): PosterForm {
+  const campaign = getCampaign();
   if (!campaign || hasSavedTheme) return form;
-  const text = enterCampaignText(form);
+  const fields = campaignFieldsForTheme(form, campaign.defaultThemeId, form.theme);
   if (hasSavedFont && entered) {
-    delete text.fontFamily;
+    delete fields.fontFamily;
     delete entered.applied.fontFamily;
   }
-  return { ...form, theme: campaign.defaultThemeId, ...text };
+  return { ...form, theme: campaign.defaultThemeId, ...fields };
 }

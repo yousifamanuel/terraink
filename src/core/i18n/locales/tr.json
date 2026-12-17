@@ -293,7 +293,8 @@
       "markers": "İşaretçiler",
       "routes": "Rotalar",
       "style": "Stil",
-      "text": "Metin"
+      "text": "Metin",
+      "effects": "Efektler"
     },
     "info": {
       "ariaLabel": "Geçerli ayarlar",
@@ -411,7 +412,9 @@
   "campaigns": {
     "intro": {
       "title": "Terraink {{name}} kutluyor",
-      "hint": "Yeni temaları dene."
+      "hint": "Yeni temaları dene.",
+      "switch": "{{name}} temaları",
+      "tabHint": "Bunu istediğin zaman Efektler sekmesinden değiştirebilirsin."
     }
   },
   "theme": {
@@ -731,7 +734,8 @@
       "mobileNav": "Mobil gezinme",
       "sections": "Ayar bölümleri",
       "hideLocation": "Konumu gizle",
-      "showLocation": "Konumu göster"
+      "showLocation": "Konumu göster",
+      "effects": "Efektler"
     },
     "markerSize": {
       "group": "Seçili işaretçi boyutu",
@@ -784,5 +788,20 @@
   },
   "hints": {
     "new": "Yeni"
+  },
+  "effects": {
+    "campaigns": "Kampanyalar",
+    "noCampaigns": "Şu anda kampanya yok.",
+    "campaignSwitch": "{{name}} aç veya kapat",
+    "decoration": "Süsleme",
+    "decorations": {
+      "none": "Yok",
+      "snow": "Kar",
+      "snowflakes": "Kar tanesi",
+      "snowCap": "Kar örtüsü",
+      "baubles": "Toplar",
+      "lights": "Işıklar",
+      "sparkles": "Parıltı"
+    }
   }
 }

@@ -9,6 +9,7 @@ import {
   StyleIcon,
   TextIcon,
   ColorIcon,
+  EffectsIcon,
   NewsIcon,
   SettingsIcon,
 } from "./Icons";
@@ -21,6 +22,7 @@ const tabs: {
   Icon: React.ComponentType<{ className?: string }>;
 }[] = [
   { id: "theme", labelKey: "shell.nav.theme", Icon: ThemeIcon },
+  { id: "effects", labelKey: "shell.nav.effects", Icon: EffectsIcon },
   { id: "layout", labelKey: "shell.nav.layout", Icon: LayoutIcon },
   { id: "text", labelKey: "shell.nav.text", Icon: TextIcon },
   { id: "style", labelKey: "shell.nav.style", Icon: StyleIcon },

@@ -607,6 +607,21 @@ button.install-prompt-dismiss:hover {
   font-size: 0.78rem;
 }
 
+.campaign-intro-switch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--campaign-text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.campaign-intro-switch input:checked + .theme-switch-track {
+  background: var(--campaign-accent);
+}
+
 .startup-location-card {
   width: min(360px, calc(100% - 16px));
   border: 1px solid var(--line);

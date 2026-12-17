@@ -1556,6 +1556,11 @@
     display: none;
   }
 
+  /* Effects tab: show only the effects section */
+  [data-mobile-tab="effects"] .mobile-section:not(.mobile-section--effects) {
+    display: none;
+  }
+
   /* Style tab: show only the style section */
   [data-mobile-tab="style"] .mobile-section:not(.mobile-section--style) {
     display: none;

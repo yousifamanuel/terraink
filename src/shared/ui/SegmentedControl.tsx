@@ -10,6 +10,8 @@ interface SegmentedControlProps<T extends string> {
   value: T;
   options: SegmentedOption<T>[];
   onChange: (value: T) => void;
+  /** Buttons per row; all in one row by default. */
+  columns?: number;
 }
 
 /** A row of buttons where exactly one is selected (e.g. Top | Bottom). */
@@ -19,6 +21,7 @@ export default function SegmentedControl<T extends string>({
   value,
   options,
   onChange,
+  columns,
 }: SegmentedControlProps<T>) {
   return (
     <div className="segmented-control" role="radiogroup" aria-label={label}>
@@ -28,7 +31,7 @@ export default function SegmentedControl<T extends string>({
       </span>
       <div
         className="segmented-control-buttons"
-        style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` }}
+        style={{ gridTemplateColumns: `repeat(${columns ?? options.length}, minmax(0, 1fr))` }}
       >
         {options.map((option) => (
           <button

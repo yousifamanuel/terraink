@@ -9,6 +9,7 @@ import {
   StyleIcon,
   TextIcon,
   ColorIcon,
+  EffectsIcon,
   SettingsIcon,
 } from "./Icons";
 import NavTab from "./NavTab";
@@ -23,6 +24,7 @@ export type MobileTab =
   | "layers"
   | "markers"
   | "routes"
+  | "effects"
   | "settings";
 
 const tabs: {
@@ -32,6 +34,7 @@ const tabs: {
 }[] = [
   { id: "location", labelKey: "shell.nav.location", Icon: LocationIcon },
   { id: "theme", labelKey: "shell.nav.theme", Icon: ThemeIcon },
+  { id: "effects", labelKey: "shell.nav.effects", Icon: EffectsIcon },
   { id: "layout", labelKey: "shell.nav.layout", Icon: LayoutIcon },
   { id: "text", labelKey: "shell.nav.text", Icon: TextIcon },
   { id: "style", labelKey: "shell.nav.style", Icon: StyleIcon },

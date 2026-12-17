@@ -90,7 +90,12 @@ export {
 export { loadBundledCampaigns } from "@/features/campaigns/infrastructure/campaignBundle";
 export {
   isCampaignSeen,
+  isCampaignTabSeen,
+  loadCampaignChoice,
   markCampaignSeen,
+  markCampaignTabSeen,
+  saveCampaignChoice,
+  type CampaignChoice,
 } from "@/features/campaigns/infrastructure/campaignPrefsStorage";
 export {
   getTheme,

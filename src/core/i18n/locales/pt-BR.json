@@ -294,7 +294,8 @@
       "markers": "Marcadores",
       "routes": "Rotas",
       "style": "Estilo",
-      "text": "Texto"
+      "text": "Texto",
+      "effects": "Efeitos"
     },
     "info": {
       "ariaLabel": "Ajustes atuais",
@@ -413,7 +414,9 @@
   "campaigns": {
     "intro": {
       "title": "A Terraink celebra {{name}}",
-      "hint": "Experimente os novos temas."
+      "hint": "Experimente os novos temas.",
+      "switch": "Temas de {{name}}",
+      "tabHint": "Você pode mudar isso a qualquer momento na aba Efeitos."
     }
   },
   "theme": {
@@ -733,7 +736,8 @@
       "mobileNav": "Navegação",
       "sections": "Seções de ajustes",
       "hideLocation": "Ocultar local",
-      "showLocation": "Mostrar local"
+      "showLocation": "Mostrar local",
+      "effects": "Efeitos"
     },
     "markerSize": {
       "group": "Tamanho do marcador",
@@ -786,5 +790,20 @@
   },
   "hints": {
     "new": "Novo"
+  },
+  "effects": {
+    "campaigns": "Temporadas",
+    "noCampaigns": "Nenhuma temporada no momento.",
+    "campaignSwitch": "Ativar ou desativar {{name}}",
+    "decoration": "Decoração",
+    "decorations": {
+      "none": "Nenhuma",
+      "snow": "Neve",
+      "snowflakes": "Flocos",
+      "snowCap": "Neve alta",
+      "baubles": "Bolas",
+      "lights": "Luzes",
+      "sparkles": "Brilhos"
+    }
   }
 }

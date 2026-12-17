@@ -1,3 +1,22 @@
+import { isBorderFillId, isDecorationId } from "@/features/effects/domain/types";
+import type { BorderFillId, DecorationId } from "@/features/effects/domain/types";
+
+/**
+ * Poster settings a campaign theme brings along; any field may be left out.
+ * Sizes and widths are in percent, as in the poster settings.
+ */
+export interface CampaignPosterSettings {
+  fontFamily?: string;
+  titleSize?: number;
+  subtitleSize?: number;
+  textGlow?: boolean;
+  roadGlow?: boolean;
+  decoration?: DecorationId;
+  showBorder?: boolean;
+  borderWidth?: number;
+  borderFill?: BorderFillId;
+}
+
 /**
  * A campaign is a time-limited set of themes and fonts, bundled at build
  * time from a folder outside the app, one sub-folder per campaign:
@@ -28,6 +47,11 @@ export interface CampaignManifest {
   endsAt?: string;
   /** Themes file next to campaign.json (default "themes.json"). */
   themesFile?: string;
+  /**
+   * Settings per theme id, on top of the campaign-wide ones above (e.g. the
+   * theme's own font, decoration and border pattern).
+   */
+  themeSettings: Record<string, CampaignPosterSettings>;
 }
 
 function asStringList(value: unknown): string[] {
@@ -44,6 +68,40 @@ function asOptionalPercent(value: unknown): number | undefined {
 function asOptionalString(value: unknown): string | undefined {
   const text = typeof value === "string" ? value.trim() : "";
   return text || undefined;
+}
+
+function asOptionalBoolean(value: unknown): boolean | undefined {
+  return typeof value === "boolean" ? value : undefined;
+}
+
+/** Keeps the fields that are known and well-formed; drops the rest. */
+function parsePosterSettings(raw: unknown): CampaignPosterSettings {
+  if (typeof raw !== "object" || raw === null) return {};
+  const data = raw as Record<string, unknown>;
+  const settings: CampaignPosterSettings = {
+    fontFamily: asOptionalString(data.fontFamily),
+    titleSize: asOptionalPercent(data.titleSize),
+    subtitleSize: asOptionalPercent(data.subtitleSize),
+    textGlow: asOptionalBoolean(data.textGlow),
+    roadGlow: asOptionalBoolean(data.roadGlow),
+    decoration: isDecorationId(data.decoration) ? data.decoration : undefined,
+    showBorder: asOptionalBoolean(data.showBorder),
+    borderWidth: asOptionalPercent(data.borderWidth),
+    borderFill: isBorderFillId(data.borderFill) ? data.borderFill : undefined,
+  };
+  return Object.fromEntries(
+    Object.entries(settings).filter(([, value]) => value !== undefined),
+  ) as CampaignPosterSettings;
+}
+
+function parseThemeSettings(raw: unknown): Record<string, CampaignPosterSettings> {
+  if (typeof raw !== "object" || raw === null) return {};
+  return Object.fromEntries(
+    Object.entries(raw as Record<string, unknown>).map(([id, value]) => [
+      id,
+      parsePosterSettings(value),
+    ]),
+  );
 }
 
 /** Reads campaign.json; null when it is not usable. */
@@ -69,6 +127,7 @@ export function parseCampaignManifest(
     startsAt: asOptionalString(data.startsAt),
     endsAt: asOptionalString(data.endsAt),
     themesFile: asOptionalString(data.themesFile),
+    themeSettings: parseThemeSettings(data.themeSettings),
   };
 }
 

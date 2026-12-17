@@ -294,7 +294,8 @@
       "markers": "Repères",
       "routes": "Trajets",
       "style": "Style",
-      "text": "Texte"
+      "text": "Texte",
+      "effects": "Effets"
     },
     "info": {
       "ariaLabel": "Réglages actuels",
@@ -413,7 +414,9 @@
   "campaigns": {
     "intro": {
       "title": "Terraink fête {{name}}",
-      "hint": "Essayez les nouveaux thèmes."
+      "hint": "Essayez les nouveaux thèmes.",
+      "switch": "Thèmes {{name}}",
+      "tabHint": "Modifiable à tout moment dans l'onglet Effets."
     }
   },
   "theme": {
@@ -733,7 +736,8 @@
       "mobileNav": "Navigation mobile",
       "sections": "Sections des réglages",
       "hideLocation": "Masquer la ligne du lieu",
-      "showLocation": "Afficher la ligne du lieu"
+      "showLocation": "Afficher la ligne du lieu",
+      "effects": "Effets"
     },
     "markerSize": {
       "group": "Taille du repère",
@@ -786,5 +790,20 @@
   },
   "hints": {
     "new": "Nouveau"
+  },
+  "effects": {
+    "campaigns": "Événements",
+    "noCampaigns": "Aucun événement pour le moment.",
+    "campaignSwitch": "Activer ou désactiver {{name}}",
+    "decoration": "Décoration",
+    "decorations": {
+      "none": "Aucune",
+      "snow": "Neige",
+      "snowflakes": "Flocons",
+      "snowCap": "Neige haute",
+      "baubles": "Boules",
+      "lights": "Guirlande",
+      "sparkles": "Étincelles"
+    }
   }
 }
