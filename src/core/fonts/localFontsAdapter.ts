@@ -71,6 +71,18 @@ const FONT_LOADERS: Record<string, () => Promise<unknown>> = {
   "bungee inline": () => import("@fontsource/bungee-inline/400.css"),
   "faster one": () => import("@fontsource/faster-one/400.css"),
   lobster: () => import("@fontsource/lobster/400.css"),
+  "berkshire swash": () => import("@fontsource/berkshire-swash/400.css"),
+  "cinzel decorative": () =>
+    Promise.all([
+      import("@fontsource/cinzel-decorative/400.css"),
+      import("@fontsource/cinzel-decorative/700.css"),
+    ]),
+  "great vibes": () => import("@fontsource/great-vibes/400.css"),
+  "mountains of christmas": () =>
+    Promise.all([
+      import("@fontsource/mountains-of-christmas/400.css"),
+      import("@fontsource/mountains-of-christmas/700.css"),
+    ]),
   monoton: () => import("@fontsource/monoton/400.css"),
   orbitron: () =>
     Promise.all([

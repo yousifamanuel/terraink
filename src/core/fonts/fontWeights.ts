@@ -4,9 +4,11 @@
  * them at their regular weight.
  */
 const REGULAR_ONLY_FAMILIES = new Set([
+  "berkshire swash",
   "bungee",
   "bungee inline",
   "faster one",
+  "great vibes",
   "lobster",
   "monoton",
   "pacifico",

@@ -3,9 +3,10 @@ FONT LICENSES — terraink.app
 ================================================================================
 
 All typefaces bundled with and served by terraink.app are licensed under the
-SIL Open Font License, Version 1.1, except Yellowtail, which is licensed under
-the Apache License, Version 2.0. Each font below names its license; both full
-license texts are reproduced at the end of this file.
+SIL Open Font License, Version 1.1, except Mountains of Christmas and
+Yellowtail, which are licensed under the Apache License, Version 2.0. Each
+font below names its license; both full license texts are reproduced at the
+end of this file.
 
 The font files are self-hosted: they are served from terraink.app itself and
 are not fetched from any third-party content delivery network.
@@ -77,6 +78,10 @@ Source Sans Pro
 Campaign typefaces
 ------------------
 
+Berkshire Swash (OFL 1.1)
+  Copyright (c) 2012 by Brian J. Bonislawsky DBA Astigmatic (AOETI)
+  (astigma@astigmatic.com), with Reserved Font Name "Berkshire Swash".
+
 Bungee (OFL 1.1)
   Copyright 2023 The Bungee Project Authors
   https://github.com/djrrb/Bungee
@@ -85,9 +90,17 @@ Bungee Inline (OFL 1.1)
   Copyright 2023 The Bungee Project Authors
   https://github.com/djrrb/Bungee
 
+Cinzel Decorative (OFL 1.1)
+  Copyright 2012 Natanael Gama (info@ndiscovered.com), with Reserved Font
+  Name "Cinzel".
+
 Faster One (OFL 1.1)
   Copyright 2012 The Faster Project Authors (https://github.com/etunni/faster),
   with Reserved Font Name "Faster".
+
+Great Vibes (OFL 1.1)
+  Copyright 2010 The Great Vibes Pro Project Authors
+  https://github.com/googlefonts/great-vibes
 
 Lobster (OFL 1.1)
   Copyright 2010 The Lobster Project Authors, with Reserved Font Name "Lobster".
@@ -96,6 +109,10 @@ Lobster (OFL 1.1)
 Monoton (OFL 1.1)
   Copyright (c) 2011, Vernon Adams (vern@newtypography.co.uk), with Reserved
   Font Name "Monoton".
+
+Mountains of Christmas (Apache License 2.0)
+  Copyright (c) 2010 2011, Font Diner, Inc DBA Tart Workshop
+  (diner@fontdiner.com), with Reserved Font Name "Mountains of Christmas".
 
 Orbitron (OFL 1.1)
   Copyright 2018 The Orbitron Project Authors
@@ -204,7 +221,7 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
 --------------------------------------------------------------------------------
-FULL LICENSE TEXT: APACHE LICENSE 2.0 (Yellowtail)
+FULL LICENSE TEXT: APACHE LICENSE 2.0 (Mountains of Christmas, Yellowtail)
 --------------------------------------------------------------------------------
 
                                  Apache License
