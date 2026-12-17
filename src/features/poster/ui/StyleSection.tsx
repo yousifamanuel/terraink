@@ -13,6 +13,7 @@ import {
   TEXT_GLOW_MAX,
   TEXT_GLOW_MIN,
 } from "@/features/poster/domain/posterStyleTemplates";
+import { BORDER_FILLS } from "@/features/effects/domain/types";
 import SliderField from "@/shared/ui/SliderField";
 import SegmentedControl from "@/shared/ui/SegmentedControl";
 import { DEFAULT_FORM, usePosterContext } from "./PosterContext";
@@ -26,6 +27,7 @@ const STYLE_KEYS = [
   "borderLine",
   "borderDash",
   "borderThickness",
+  "borderFill",
   "showMarkers",
   "textGlow",
   "textGlowStrength",
@@ -94,6 +96,15 @@ export default function StyleSection({ form, onChange }: StyleSectionProps) {
             unit="%"
             defaultValue={Number(DEFAULT_FORM.borderWidth)}
             onChange={(value) => setField("borderWidth", String(value))}
+          />
+          <SegmentedControl
+            label={t("poster.typography.borderFill")}
+            value={form.borderFill}
+            options={BORDER_FILLS.map((fill) => ({
+              value: fill,
+              label: t(`poster.typography.fill.${fill}`),
+            }))}
+            onChange={(value) => setField("borderFill", value)}
           />
           <SegmentedControl
             label={t("poster.typography.borderLine")}

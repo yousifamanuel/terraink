@@ -188,6 +188,17 @@
   border-width: max(1px, 0.25cqmin);
 }
 
+/* Decoration over the map, and the patterned border band (SVG images). */
+.poster-effect-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
 /* Plain band between the poster edge and the border line (covers the map). */
 .poster-border-band {
   position: absolute;

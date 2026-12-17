@@ -389,7 +389,13 @@
       "resetText": "إعادة ضبط كل إعدادات النص",
       "textGlow": "توهج العنوان",
       "glowStrength": "شدة التوهج",
-      "roadGlow": "توهج الطرق"
+      "roadGlow": "توهج الطرق",
+      "borderFill": "النقش",
+      "fill": {
+        "plain": "سادة",
+        "candyStripes": "خطوط",
+        "icing": "تزيين"
+      }
     },
     "color": {
       "title": "اللون",

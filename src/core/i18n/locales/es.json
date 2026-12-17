@@ -383,7 +383,13 @@
       "resetText": "Restablecer todo el texto",
       "textGlow": "Brillo del título",
       "glowStrength": "Intensidad",
-      "roadGlow": "Brillo de calles"
+      "roadGlow": "Brillo de calles",
+      "borderFill": "Motivo",
+      "fill": {
+        "plain": "Liso",
+        "candyStripes": "Rayas",
+        "icing": "Glaseado"
+      }
     },
     "color": {
       "title": "Color",

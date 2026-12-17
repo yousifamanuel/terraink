@@ -20,6 +20,12 @@ import {
   DOUBLE_LINE_GAP,
   type PosterStyleTemplate,
 } from "@/features/poster/domain/posterStyleTemplates";
+import type { ResolvedTheme } from "@/features/theme/domain/types";
+import {
+  borderFillSvg,
+  decorationSvg,
+} from "@/features/effects/domain/posterEffects";
+import { svgDataUrl } from "@/features/effects/domain/effectSvg";
 
 /** Share of the text box the title may fill, so letters never touch its edge. */
 const TITLE_FIT = 0.98;
@@ -43,6 +49,9 @@ interface PosterTextOverlayProps {
   includeCredits: boolean;
   showOverlay: boolean;
   template: PosterStyleTemplate;
+  /** Poster width ÷ height and theme, for the decoration and border pattern. */
+  aspect: number;
+  theme: ResolvedTheme;
 }
 
 export default function PosterTextOverlay({
@@ -61,6 +70,8 @@ export default function PosterTextOverlay({
   includeCredits,
   showOverlay,
   template,
+  aspect,
+  theme,
 }: PosterTextOverlayProps) {
   const toCqMin = (px: number) => (px / TEXT_DIMENSION_REFERENCE_PX) * 100;
   const text = template.text;
@@ -144,8 +155,27 @@ export default function PosterTextOverlay({
             textAlign: "left" as const,
           };
 
+  // Same drawings as the exports, stretched over the poster.
+  const effects = useMemo(() => {
+    const input = {
+      decoration: template.decoration,
+      borderFill: template.frame.fill ?? "plain",
+      inset: template.frame.type === "none" ? 0 : template.frame.inset,
+      aspect,
+      theme,
+      borderColors: { base: borderColor, pattern: borderLineColor },
+    };
+    return {
+      decoration: svgDataUrl(decorationSvg(input)),
+      borderFill: svgDataUrl(borderFillSvg(input)),
+    };
+  }, [template.decoration, template.frame, aspect, theme, borderColor, borderLineColor]);
+
   return (
     <div className="poster-text-overlay" style={{ color: textColor }}>
+      {effects.decoration ? (
+        <img className="poster-effect-layer" src={effects.decoration} alt="" aria-hidden="true" />
+      ) : null}
       {template.frame.type !== "none" ? (
         <>
           {/* cqmin = share of the shorter side, so the band is even on all sides */}
@@ -176,6 +206,9 @@ export default function PosterTextOverlay({
               );
             },
           )}
+          {effects.borderFill ? (
+            <img className="poster-effect-layer" src={effects.borderFill} alt="" aria-hidden="true" />
+          ) : null}
         </>
       ) : null}
 

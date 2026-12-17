@@ -379,7 +379,13 @@
       "resetText": "重置所有文字设置",
       "textGlow": "标题发光",
       "glowStrength": "发光强度",
-      "roadGlow": "道路发光"
+      "roadGlow": "道路发光",
+      "borderFill": "图案",
+      "fill": {
+        "plain": "纯色",
+        "candyStripes": "条纹",
+        "icing": "糖霜"
+      }
     },
     "color": {
       "title": "颜色",

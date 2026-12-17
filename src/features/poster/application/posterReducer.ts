@@ -1,3 +1,4 @@
+import type { BorderFillId, DecorationId } from "@/features/effects/domain/types";
 import type { SearchResult } from "@/features/location/domain/types";
 import type { CoordinateFormat } from "@/shared/geo/posterBounds";
 import type {
@@ -68,6 +69,10 @@ export interface PosterForm {
   borderDash: BorderDash;
   /** Line thickness in % of the shorter side. */
   borderThickness: string;
+  /** Plain border color or a pattern in the band. */
+  borderFill: BorderFillId;
+  /** Picture drawn over the map (snow, lights, …). */
+  decoration: DecorationId;
   /** Title / subtitle size in % of default, text block offset in % of height. */
   titleSize: string;
   subtitleSize: string;

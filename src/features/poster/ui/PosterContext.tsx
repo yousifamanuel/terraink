@@ -103,6 +103,8 @@ export const DEFAULT_FORM: PosterForm = {
   borderLine: DEFAULT_POSTER_LAYOUT.borderLine,
   borderDash: DEFAULT_POSTER_LAYOUT.borderDash,
   borderThickness: String(DEFAULT_POSTER_LAYOUT.borderThickness),
+  borderFill: DEFAULT_POSTER_LAYOUT.borderFill,
+  decoration: DEFAULT_POSTER_LAYOUT.decoration,
   titleSize: String(DEFAULT_POSTER_LAYOUT.titleSize),
   subtitleSize: String(DEFAULT_POSTER_LAYOUT.subtitleSize),
   textOffset: String(DEFAULT_POSTER_LAYOUT.textOffset),

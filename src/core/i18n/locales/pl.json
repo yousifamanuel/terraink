@@ -385,7 +385,13 @@
       "resetText": "Resetuj wszystkie ustawienia tekstu",
       "textGlow": "Poświata tytułu",
       "glowStrength": "Siła poświaty",
-      "roadGlow": "Poświata dróg"
+      "roadGlow": "Poświata dróg",
+      "borderFill": "Wzór",
+      "fill": {
+        "plain": "Gładki",
+        "candyStripes": "Paski",
+        "icing": "Lukier"
+      }
     },
     "color": {
       "title": "Kolor",

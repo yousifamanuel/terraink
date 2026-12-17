@@ -7,13 +7,16 @@ import { routeEndpointMarkerItems } from "@/features/routes/infrastructure/helpe
 import type { ExportOptions, CanvasSize } from "../../domain/types";
 import { buildPosterLayout } from "@/features/poster/domain/posterStyleTemplates";
 import { getThemeColorByPath } from "@/features/theme/domain/colorPaths";
+import { borderFillSvg, decorationSvg } from "@/features/effects/domain/posterEffects";
+import { drawEffectSvg } from "@/features/effects/infrastructure/drawEffectSvg";
 
 /**
  * Composites a final poster from a MapLibre snapshot canvas.
  *
  * 1. Draws the captured map image.
  * 2. Applies gradient fades (top + bottom).
- * 3. Draws poster text (city, country, coords, attribution).
+ * 3. Draws routes, markers, the decoration and the border.
+ * 4. Draws poster text (city, country, coords, attribution).
  *
  * Returns the composited canvas + its size metadata.
  */
@@ -103,15 +106,21 @@ export async function compositeExport(
     );
   }
 
-  // 6. Template frame
-  drawTemplateFrame(
-    ctx,
-    width,
-    height,
-    getThemeColorByPath(theme, "ui.borderLine"),
-    getThemeColorByPath(theme, "ui.border"),
-    template,
-  );
+  // 6. Decoration (inside the border), then the frame and its pattern
+  const borderColor = getThemeColorByPath(theme, "ui.border");
+  const borderLineColor = getThemeColorByPath(theme, "ui.borderLine");
+  const effects = {
+    decoration: template.decoration,
+    borderFill: template.frame.fill ?? "plain",
+    inset: template.frame.type === "none" ? 0 : template.frame.inset,
+    aspect: width / height,
+    theme,
+    borderColors: { base: borderColor, pattern: borderLineColor },
+    pixelSize: { width, height },
+  };
+  await drawEffectSvg(ctx, decorationSvg(effects), width, height);
+  drawTemplateFrame(ctx, width, height, borderLineColor, borderColor, template);
+  await drawEffectSvg(ctx, borderFillSvg(effects), width, height);
 
   // 7. Poster text
   drawPosterText(

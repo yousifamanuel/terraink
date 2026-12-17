@@ -1,0 +1,51 @@
+import { describe, expect, test } from "bun:test";
+import { buildBorderFill } from "@/features/effects/domain/borderFills";
+import { buildDecoration } from "@/features/effects/domain/decorations";
+import { effectBox, effectSvgDocument, innerRect } from "@/features/effects/domain/effectSvg";
+import { DECORATIONS } from "@/features/effects/domain/types";
+
+const colors = { snow: "#FFFFFF", ink: "#F2F6FB", accent: "#C8202F" };
+const portrait = 3 / 4;
+
+describe("poster effects", () => {
+  test("the shorter side is 1000 units", () => {
+    expect(effectBox(portrait)).toEqual({ width: 1000, height: 1000 / portrait });
+    expect(effectBox(2)).toEqual({ width: 2000, height: 1000 });
+  });
+
+  test("decorations stay inside the border", () => {
+    const rect = innerRect(portrait, 0.04);
+    expect(rect).toEqual({ x: 40, y: 40, width: 920, height: 1000 / portrait - 80 });
+    const svg = buildDecoration("snow", rect, colors);
+    expect(svg).toContain('<rect x="40" y="40" width="920"');
+  });
+
+  test("every decoration draws something, the same way each time", () => {
+    const rect = innerRect(portrait, 0);
+    for (const id of DECORATIONS.filter((id) => id !== "none")) {
+      const first = buildDecoration(id, rect, colors);
+      expect(first.length).toBeGreaterThan(200);
+      expect(buildDecoration(id, rect, colors)).toBe(first);
+      expect(first).not.toContain("NaN");
+    }
+    expect(buildDecoration("none", rect, colors)).toBe("");
+  });
+
+  test("border patterns need a border and a pattern", () => {
+    const fill = { base: "#FFFFFF", pattern: "#C8202F" };
+    expect(buildBorderFill("plain", portrait, 0.04, fill)).toBe("");
+    expect(buildBorderFill("candyStripes", portrait, 0, fill)).toBe("");
+    expect(buildBorderFill("candyStripes", portrait, 0.04, fill)).toContain("fx-stripes");
+    // A wider border shows more of each stripe, not wider stripes.
+    const pattern = (inset: number) =>
+      buildBorderFill("candyStripes", portrait, inset, fill).split("</defs>")[0];
+    expect(pattern(0.12)).toBe(pattern(0.04));
+    expect(buildBorderFill("icing", portrait, 0.04, fill)).toContain("<circle");
+  });
+
+  test("an export document carries its pixel size", () => {
+    const svg = effectSvgDocument("<g/>", portrait, { width: 3000, height: 4000 });
+    expect(svg).toContain('width="3000" height="4000"');
+    expect(effectSvgDocument("", portrait)).toBe("");
+  });
+});

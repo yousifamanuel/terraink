@@ -381,7 +381,13 @@
       "resetText": "Alle tekstinstellingen herstellen",
       "textGlow": "Titelgloed",
       "glowStrength": "Gloedsterkte",
-      "roadGlow": "Weggloed"
+      "roadGlow": "Weggloed",
+      "borderFill": "Patroon",
+      "fill": {
+        "plain": "Effen",
+        "candyStripes": "Strepen",
+        "icing": "Glazuur"
+      }
     },
     "color": {
       "title": "Kleur",

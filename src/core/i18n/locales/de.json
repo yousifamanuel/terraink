@@ -381,7 +381,13 @@
       "resetText": "Alle Text-Einstellungen zurücksetzen",
       "textGlow": "Titel-Leuchten",
       "glowStrength": "Leuchtstärke",
-      "roadGlow": "Straßen-Leuchten"
+      "roadGlow": "Straßen-Leuchten",
+      "borderFill": "Muster",
+      "fill": {
+        "plain": "Schlicht",
+        "candyStripes": "Streifen",
+        "icing": "Zuckerguss"
+      }
     },
     "color": {
       "title": "Farbe",

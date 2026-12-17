@@ -383,7 +383,13 @@
       "resetText": "Réinitialiser tout le texte",
       "textGlow": "Lueur du titre",
       "glowStrength": "Intensité",
-      "roadGlow": "Lueur des routes"
+      "roadGlow": "Lueur des routes",
+      "borderFill": "Motif",
+      "fill": {
+        "plain": "Uni",
+        "candyStripes": "Rayures",
+        "icing": "Glaçage"
+      }
     },
     "color": {
       "title": "Couleur",

@@ -491,6 +491,8 @@ export default function PreviewPanel() {
             includeCredits={form.includeCredits}
             showOverlay={form.showMarkers}
             template={posterLayout}
+            aspect={aspect}
+            theme={effectiveTheme}
           />
 
           <div className="map-controls" aria-label={t("poster.controls.mapControls")}>

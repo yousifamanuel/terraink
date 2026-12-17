@@ -383,7 +383,13 @@
       "resetText": "Reimposta tutto il testo",
       "textGlow": "Bagliore titolo",
       "glowStrength": "Intensità",
-      "roadGlow": "Bagliore strade"
+      "roadGlow": "Bagliore strade",
+      "borderFill": "Motivo",
+      "fill": {
+        "plain": "Tinta unita",
+        "candyStripes": "Righe",
+        "icing": "Glassa"
+      }
     },
     "color": {
       "title": "Colore",

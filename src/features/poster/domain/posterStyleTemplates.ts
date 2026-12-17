@@ -1,3 +1,10 @@
+import {
+  isBorderFillId,
+  isDecorationId,
+  type BorderFillId,
+  type DecorationId,
+} from "@/features/effects/domain/types";
+
 export type PosterTextAlign = "left" | "center" | "right";
 
 export interface PosterFadeSpec {
@@ -22,6 +29,8 @@ export interface PosterFrameSpec {
   dash?: BorderDash;
   /** Line width as a share of the shorter side. */
   thickness?: number;
+  /** What fills the band: its plain color or a pattern. */
+  fill?: BorderFillId;
 }
 
 /** Gap between the two lines of a double border, in line widths. */
@@ -71,6 +80,8 @@ export interface PosterStyleTemplate {
   frame: PosterFrameSpec;
   text: PosterTextLayoutSpec;
   attribution: PosterAttributionSpec;
+  /** Picture drawn over the map, inside the border. */
+  decoration: DecorationId;
 }
 
 /** Where the title block sits on the poster. */
@@ -90,6 +101,10 @@ export interface PosterLayoutOptions {
   borderDash: BorderDash;
   /** Line thickness in % of the shorter side. */
   borderThickness: number;
+  /** Plain border color or a pattern in the band. */
+  borderFill: BorderFillId;
+  /** Picture drawn over the map (snow, lights, …), inside the border. */
+  decoration: DecorationId;
   /** Title and subtitle size in % of the default. */
   titleSize: number;
   subtitleSize: number;
@@ -110,10 +125,12 @@ export const DEFAULT_POSTER_LAYOUT: PosterLayoutOptions = {
   textPosition: "bottom",
   textAlign: "center",
   border: false,
-  borderWidth: 4,
+  borderWidth: 3,
   borderLine: "single",
   borderDash: "solid",
   borderThickness: 0.25,
+  borderFill: "plain",
+  decoration: "none",
   titleSize: 100,
   subtitleSize: 100,
   textOffset: 0,
@@ -281,6 +298,8 @@ export function buildPosterLayout(
     borderLine,
     borderDash,
     borderThickness,
+    borderFill,
+    decoration,
     titleSize,
     subtitleSize,
     textOffset,
@@ -344,6 +363,7 @@ export function buildPosterLayout(
           line: borderLine,
           dash: borderDash,
           thickness,
+          fill: isBorderFillId(borderFill) ? borderFill : "plain",
         }
       : { type: "none", inset: 0, alpha: 0 },
     text: {
@@ -364,5 +384,6 @@ export function buildPosterLayout(
       glow: textGlow ? clampRange(textGlowStrength, TEXT_GLOW_MIN, TEXT_GLOW_MAX, DEFAULT_POSTER_LAYOUT.textGlowStrength) / 100 : 0,
     },
     attribution: { margin: marginX, marginY, side: "split" },
+    decoration: isDecorationId(decoration) ? decoration : "none",
   };
 }

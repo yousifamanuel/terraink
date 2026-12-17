@@ -381,7 +381,13 @@
       "resetText": "Tüm metin ayarlarını sıfırla",
       "textGlow": "Başlık parıltısı",
       "glowStrength": "Parıltı gücü",
-      "roadGlow": "Yol parıltısı"
+      "roadGlow": "Yol parıltısı",
+      "borderFill": "Desen",
+      "fill": {
+        "plain": "Düz",
+        "candyStripes": "Çizgili",
+        "icing": "Krema"
+      }
     },
     "color": {
       "title": "Renk",

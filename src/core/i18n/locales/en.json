@@ -381,7 +381,13 @@
       "resetText": "Reset all text settings",
       "textGlow": "Title glow",
       "glowStrength": "Glow strength",
-      "roadGlow": "Road glow"
+      "roadGlow": "Road glow",
+      "borderFill": "Pattern",
+      "fill": {
+        "plain": "Plain",
+        "candyStripes": "Stripes",
+        "icing": "Icing"
+      }
     },
     "color": {
       "title": "Color",

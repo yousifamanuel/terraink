@@ -11,6 +11,8 @@ export function getPosterLayoutOptions(form: PosterForm): PosterLayoutOptions {
     borderLine: form.borderLine,
     borderDash: form.borderDash,
     borderThickness: Number(form.borderThickness),
+    borderFill: form.borderFill,
+    decoration: form.decoration,
     titleSize: Number(form.titleSize),
     subtitleSize: Number(form.subtitleSize),
     textOffset: Number(form.textOffset),

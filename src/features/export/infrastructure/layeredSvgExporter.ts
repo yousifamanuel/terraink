@@ -16,6 +16,8 @@ import {
 import { drawPosterText } from "@/features/poster/infrastructure/renderer/typography";
 import type { ResolvedTheme } from "@/features/theme/domain/types";
 import { getThemeColorByPath } from "@/features/theme/domain/colorPaths";
+import { borderFillSvg, decorationSvg } from "@/features/effects/domain/posterEffects";
+import { svgDataUrl } from "@/features/effects/domain/effectSvg";
 import {
   buildPosterLayout,
   type PosterLayoutOptions,
@@ -259,6 +261,22 @@ export async function createLayeredSvgBlobFromMap({
       }
     }
 
+    // Decoration and border pattern stay vector drawings in the SVG.
+    const effects = {
+      decoration: template.decoration,
+      borderFill: template.frame.fill ?? "plain",
+      inset: template.frame.type === "none" ? 0 : template.frame.inset,
+      aspect: exportWidth / exportHeight,
+      theme,
+      borderColors: {
+        base: getThemeColorByPath(theme, "ui.border"),
+        pattern: getThemeColorByPath(theme, "ui.borderLine"),
+      },
+      pixelSize: { width: exportWidth, height: exportHeight },
+    };
+    const decorationUrl = svgDataUrl(decorationSvg(effects));
+    if (decorationUrl) overlayLayers.push({ id: "decoration", dataUrl: decorationUrl });
+
     if (template.frame.type !== "none") {
       overlayLayers.push({
         id: "frame",
@@ -273,6 +291,8 @@ export async function createLayeredSvgBlobFromMap({
           );
         }),
       });
+      const borderFillUrl = svgDataUrl(borderFillSvg(effects));
+      if (borderFillUrl) overlayLayers.push({ id: "border-pattern", dataUrl: borderFillUrl });
     }
 
     overlayLayers.push({
