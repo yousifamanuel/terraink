@@ -63,6 +63,7 @@ export { FiLayers as LayersIcon } from "react-icons/fi";
 export { BsPinMap as MarkersIcon } from "react-icons/bs";
 export { FaRoute as RouteIcon } from "react-icons/fa6";
 export { FaWandMagicSparkles as EffectsIcon } from "react-icons/fa6";
+export { FaShuffle as ShuffleIcon } from "react-icons/fa6";
 export { FiChevronDown as ChevronDownIcon } from "react-icons/fi";
 export { FiArrowRight as ArrowRightIcon } from "react-icons/fi";
 export { FiX as CloseIcon } from "react-icons/fi";

@@ -29,14 +29,20 @@ export function innerRect(aspect: number, inset: number): EffectRect {
   };
 }
 
+/** Draws thrown away first, so nearby seeds give unrelated numbers. */
+const WARM_UP_STEPS = 4;
+
 /** Same numbers on every run, so the preview and the export match. */
 export function seededRandom(seed: number): () => number {
   let state = seed % 2147483647;
   if (state <= 0) state += 2147483646;
-  return () => {
+  const next = () => {
     state = (state * 16807) % 2147483647;
     return (state - 1) / 2147483646;
   };
+  // The first numbers from a small seed are tiny; skip them.
+  for (let step = 0; step < WARM_UP_STEPS; step += 1) next();
+  return next;
 }
 
 /** One decimal is plenty at 1000 units and keeps the markup short. */

@@ -13,6 +13,7 @@ export function getPosterLayoutOptions(form: PosterForm): PosterLayoutOptions {
     borderThickness: Number(form.borderThickness),
     borderFill: form.borderFill,
     decoration: form.decoration,
+    decorationSeed: form.decorationSeed,
     titleSize: Number(form.titleSize),
     subtitleSize: Number(form.subtitleSize),
     textOffset: Number(form.textOffset),

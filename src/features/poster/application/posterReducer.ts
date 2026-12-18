@@ -73,6 +73,8 @@ export interface PosterForm {
   borderFill: BorderFillId;
   /** Picture drawn over the map (snow, lights, …). */
   decoration: DecorationId;
+  /** Shuffle seed for the decoration. */
+  decorationSeed: number;
   /** Title / subtitle size in % of default, text block offset in % of height. */
   titleSize: string;
   subtitleSize: string;

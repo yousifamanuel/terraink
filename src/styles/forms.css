@@ -5189,3 +5189,18 @@ button.theme-category-tab.has-color::before {
 .effects-group {
   margin-bottom: 14px;
 }
+
+/* New spots and sizes for the decoration's pieces. */
+button.effects-shuffle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 6px;
+}
+
+button.effects-shuffle:disabled {
+  opacity: 0.45;
+  cursor: default;
+}

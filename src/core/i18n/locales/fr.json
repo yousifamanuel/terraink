@@ -796,6 +796,7 @@
     "noCampaigns": "Aucun événement pour le moment.",
     "campaignSwitch": "Activer ou désactiver {{name}}",
     "decoration": "Décoration",
+    "shuffle": "Mélanger",
     "decorations": {
       "none": "Aucune",
       "snow": "Neige",

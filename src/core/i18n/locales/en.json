@@ -794,6 +794,7 @@
     "noCampaigns": "No campaigns right now.",
     "campaignSwitch": "Turn {{name}} on or off",
     "decoration": "Decoration",
+    "shuffle": "Shuffle",
     "decorations": {
       "none": "None",
       "snow": "Snow",

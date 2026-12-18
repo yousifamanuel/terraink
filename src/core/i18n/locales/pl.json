@@ -798,6 +798,7 @@
     "noCampaigns": "Obecnie nie ma akcji.",
     "campaignSwitch": "Włącz lub wyłącz {{name}}",
     "decoration": "Dekoracja",
+    "shuffle": "Losuj",
     "decorations": {
       "none": "Brak",
       "snow": "Śnieg",

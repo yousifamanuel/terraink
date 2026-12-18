@@ -82,6 +82,8 @@ export interface PosterStyleTemplate {
   attribution: PosterAttributionSpec;
   /** Picture drawn over the map, inside the border. */
   decoration: DecorationId;
+  /** Shuffle seed for the decoration. */
+  decorationSeed: number;
 }
 
 /** Where the title block sits on the poster. */
@@ -105,6 +107,8 @@ export interface PosterLayoutOptions {
   borderFill: BorderFillId;
   /** Picture drawn over the map (snow, lights, …), inside the border. */
   decoration: DecorationId;
+  /** Shuffle seed: a new number moves and resizes the decoration's pieces. */
+  decorationSeed: number;
   /** Title and subtitle size in % of the default. */
   titleSize: number;
   subtitleSize: number;
@@ -131,6 +135,7 @@ export const DEFAULT_POSTER_LAYOUT: PosterLayoutOptions = {
   borderThickness: 0.25,
   borderFill: "plain",
   decoration: "none",
+  decorationSeed: 0,
   titleSize: 100,
   subtitleSize: 100,
   textOffset: 0,
@@ -300,6 +305,7 @@ export function buildPosterLayout(
     borderThickness,
     borderFill,
     decoration,
+    decorationSeed,
     titleSize,
     subtitleSize,
     textOffset,
@@ -385,5 +391,6 @@ export function buildPosterLayout(
     },
     attribution: { margin: marginX, marginY, side: "split" },
     decoration: isDecorationId(decoration) ? decoration : "none",
+    decorationSeed: Number.isFinite(decorationSeed) ? decorationSeed : 0,
   };
 }

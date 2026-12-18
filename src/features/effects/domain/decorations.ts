@@ -13,8 +13,31 @@ const DESIGN_AREA = 300 * 400 * U * U;
 const BULB_COLORS = ["#FF5A5A", "#FFD25A", "#5AD17A", "#5AA8FF"];
 /** Highlight on baubles, and the snow cap. */
 const SHINE = "#FFFFFF";
+/** Snowflake line width as a share of its size. */
+const FLAKE_STROKE = 0.075;
 
 type Random = () => number;
+
+/** A placed shape: its center and size, in effect units. */
+interface Piece {
+  x: number;
+  y: number;
+  size: number;
+}
+
+/**
+ * The one shuffle every decoration uses: moves a piece by up to `move` in
+ * each direction and grows or shrinks it by up to `grow`, then hands it back.
+ */
+function shuffle<T extends Piece>(piece: T, random: Random, move: number, grow = 0.25): T {
+  const spread = () => random() * 2 - 1;
+  return {
+    ...piece,
+    x: piece.x + spread() * move,
+    y: piece.y + spread() * move,
+    size: piece.size * (1 + spread() * grow),
+  };
+}
 
 /** Count for a density given per design poster, scaled to the area. */
 function countFor(rect: EffectRect, perPoster: number): number {
@@ -72,15 +95,17 @@ function snow(rect: EffectRect, random: Random, colors: DecorationColors): strin
 function snowflakes(rect: EffectRect, random: Random, colors: DecorationColors): string {
   const { x, y, width, height } = rect;
   const flakes = [
-    [x + 18 * U, y + 18 * U, 34, 2.2],
-    [x + width - 16 * U, y + 26 * U, 26, 2],
-    [x + width - 38 * U, y + height * 0.75, 16, 1.4],
-    [x + 40 * U, y + height * 0.62, 12, 1.2],
-    [x + width / 2, y + 40 * U, 10, 1],
+    { x: x + 18 * U, y: y + 18 * U, size: 34 * U },
+    { x: x + width - 16 * U, y: y + 26 * U, size: 26 * U },
+    { x: x + width - 38 * U, y: y + height * 0.75, size: 16 * U },
+    { x: x + 40 * U, y: y + height * 0.62, size: 12 * U },
+    { x: x + width / 2, y: y + 40 * U, size: 10 * U },
   ];
   return (
-    flakes.map(([fx, fy, size, stroke]) => snowflake(fx, fy, size * U, stroke * U, colors.snow)).join("") +
-    dots(rect, random, 50, 1.1, colors.snow)
+    flakes
+      .map((flake) => shuffle(flake, random, 14 * U, 0.3))
+      .map((flake) => snowflake(flake.x, flake.y, flake.size, flake.size * FLAKE_STROKE, colors.snow))
+      .join("") + dots(rect, random, 50, 1.1, colors.snow)
   );
 }
 
@@ -115,9 +140,15 @@ function baubles(rect: EffectRect, random: Random, colors: DecorationColors): st
   const shades = [colors.accent, colors.ink];
   let out = "";
   spots.forEach((spot, index) => {
-    const at = x + spot * width;
-    const length = (28 + ((index * 37) % 5) * 14) * U;
-    const radius = (8 + (index % 3) * 3) * U;
+    // x: where the thread hangs, y: its length, size: the bauble's radius.
+    const piece = shuffle(
+      { x: x + spot * width, y: (28 + ((index * 37) % 5) * 14) * U, size: (8 + (index % 3) * 3) * U },
+      random,
+      10 * U,
+    );
+    const at = piece.x;
+    const length = Math.max(16 * U, piece.y);
+    const radius = piece.size;
     const capTop = y + length - U;
     const center = y + length + 3 * U + radius;
     out +=
@@ -130,18 +161,19 @@ function baubles(rect: EffectRect, random: Random, colors: DecorationColors): st
 }
 
 /** A string of colored bulbs hanging in swags across the top. */
-function lights(rect: EffectRect, _random: Random, colors: DecorationColors): string {
+function lights(rect: EffectRect, random: Random, colors: DecorationColors): string {
   const { x, y, width } = rect;
   const swags = Math.max(2, Math.round(width / (150 * U)));
   const span = width / swags;
-  const sag = 38 * U;
   let wire = "";
   let bulbs = "";
-  let bulbIndex = 0;
+  let bulbIndex = Math.floor(random() * BULB_COLORS.length);
   for (let swag = 0; swag < swags; swag += 1) {
     const x0 = x + swag * span;
     const x1 = x0 + span;
     const top = y + 4 * U;
+    // Each swag hangs a little lower or higher.
+    const sag = shuffle({ x: 0, y: 0, size: 38 * U }, random, 0, 0.25).size;
     const control = top + sag * 2;
     wire += `M${round(x0)},${round(top)}Q${round((x0 + x1) / 2)},${round(control)} ${round(x1)},${round(top)}`;
     const count = Math.max(6, Math.round(span / (14 * U)));
@@ -151,9 +183,10 @@ function lights(rect: EffectRect, _random: Random, colors: DecorationColors): st
       const by = (1 - t) ** 2 * top + 2 * (1 - t) * t * control + t * t * top + 5 * U;
       const color = BULB_COLORS[bulbIndex % BULB_COLORS.length];
       bulbIndex += 1;
+      const bulb = shuffle({ x: bx, y: by, size: 1 }, random, 1.5 * U, 0.2);
       bulbs +=
-        `<circle cx="${round(bx)}" cy="${round(by)}" r="${round(7 * U)}" fill="${color}" opacity="0.55" filter="url(#fx-glow)"/>` +
-        `<ellipse cx="${round(bx)}" cy="${round(by)}" rx="${round(2.6 * U)}" ry="${round(3.6 * U)}" fill="${color}"/>`;
+        `<circle cx="${round(bulb.x)}" cy="${round(bulb.y)}" r="${round(7 * U * bulb.size)}" fill="${color}" opacity="0.55" filter="url(#fx-glow)"/>` +
+        `<ellipse cx="${round(bulb.x)}" cy="${round(bulb.y)}" rx="${round(2.6 * U * bulb.size)}" ry="${round(3.6 * U * bulb.size)}" fill="${color}"/>`;
     }
   }
   return (
@@ -187,7 +220,10 @@ const DRAW: Record<Exclude<DecorationId, "none">, typeof snow> = {
   sparkles,
 };
 
-/** Fixed seed per decoration: it looks the same on every render. */
+/**
+ * Base seed per decoration. Added to the poster's shuffle seed, so the same
+ * seed always draws the same picture in the preview and every export.
+ */
 const SEEDS: Record<Exclude<DecorationId, "none">, number> = {
   snow: 97,
   snowflakes: 211,
@@ -199,15 +235,17 @@ const SEEDS: Record<Exclude<DecorationId, "none">, number> = {
 
 /**
  * Shapes for a decoration, in effect units, clipped to `rect` (the area
- * inside the border). "none" draws nothing.
+ * inside the border). "none" draws nothing. A new `seed` shuffles where the
+ * pieces sit and how big they are.
  */
 export function buildDecoration(
   id: DecorationId,
   rect: EffectRect,
   colors: DecorationColors,
+  seed = 0,
 ): string {
   if (id === "none" || !DRAW[id] || rect.width <= 0 || rect.height <= 0) return "";
-  const shapes = DRAW[id](rect, seededRandom(SEEDS[id]), colors);
+  const shapes = DRAW[id](rect, seededRandom(SEEDS[id] + seed), colors);
   return (
     `<clipPath id="fx-clip"><rect x="${round(rect.x)}" y="${round(rect.y)}" width="${round(rect.width)}" height="${round(rect.height)}"/></clipPath>` +
     `<g clip-path="url(#fx-clip)">${shapes}</g>`

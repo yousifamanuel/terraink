@@ -796,6 +796,7 @@
     "noCampaigns": "Ahora no hay temporadas.",
     "campaignSwitch": "Activar o desactivar {{name}}",
     "decoration": "Decoración",
+    "shuffle": "Mezclar",
     "decorations": {
       "none": "Ninguna",
       "snow": "Nieve",

@@ -794,6 +794,7 @@
     "noCampaigns": "Şu anda kampanya yok.",
     "campaignSwitch": "{{name}} aç veya kapat",
     "decoration": "Süsleme",
+    "shuffle": "Karıştır",
     "decorations": {
       "none": "Yok",
       "snow": "Kar",

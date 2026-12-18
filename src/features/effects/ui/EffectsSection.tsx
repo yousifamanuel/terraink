@@ -2,10 +2,13 @@ import { useTranslation } from "react-i18next";
 import { usePosterContext } from "@/features/poster/ui/PosterContext";
 import { useCampaignSwitch } from "@/features/campaigns/application/useCampaignSwitch";
 import SegmentedControl from "@/shared/ui/SegmentedControl";
+import { ShuffleIcon } from "@/shared/ui/Icons";
 import { BORDER_FILLS, DECORATIONS, type BorderFillId } from "../domain/types";
 
 /** Most swatches a campaign card shows. */
 const MAX_SWATCHES = 8;
+/** Shuffle seeds are picked from 1 to this number. */
+const MAX_SHUFFLE_SEED = 1_000_000;
 
 /** Campaigns to turn on or off, the decoration and the border pattern. */
 export default function EffectsSection() {
@@ -66,6 +69,20 @@ export default function EffectsSection() {
           }))}
           onChange={(value) => dispatch({ type: "SET_FIELD", name: "decoration", value })}
         />
+        <button
+          type="button"
+          className="segmented-control-btn effects-shuffle"
+          disabled={form.decoration === "none"}
+          onClick={() =>
+            dispatch({
+              type: "SET_FORM_FIELDS",
+              fields: { decorationSeed: 1 + Math.floor(Math.random() * MAX_SHUFFLE_SEED) },
+            })
+          }
+        >
+          <ShuffleIcon aria-hidden="true" />
+          {t("effects.shuffle")}
+        </button>
       </div>
 
       <div className="effects-group">

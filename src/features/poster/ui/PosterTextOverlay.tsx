@@ -24,6 +24,7 @@ import type { ResolvedTheme } from "@/features/theme/domain/types";
 import {
   borderFillSvg,
   decorationSvg,
+  posterEffectsInput,
 } from "@/features/effects/domain/posterEffects";
 import { svgDataUrl } from "@/features/effects/domain/effectSvg";
 
@@ -157,19 +158,12 @@ export default function PosterTextOverlay({
 
   // Same drawings as the exports, stretched over the poster.
   const effects = useMemo(() => {
-    const input = {
-      decoration: template.decoration,
-      borderFill: template.frame.fill ?? "plain",
-      inset: template.frame.type === "none" ? 0 : template.frame.inset,
-      aspect,
-      theme,
-      borderColors: { base: borderColor, pattern: borderLineColor },
-    };
+    const input = posterEffectsInput(template, aspect, theme);
     return {
       decoration: svgDataUrl(decorationSvg(input)),
       borderFill: svgDataUrl(borderFillSvg(input)),
     };
-  }, [template.decoration, template.frame, aspect, theme, borderColor, borderLineColor]);
+  }, [template, aspect, theme]);
 
   return (
     <div className="poster-text-overlay" style={{ color: textColor }}>

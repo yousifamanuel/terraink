@@ -792,6 +792,7 @@
     "noCampaigns": "現在キャンペーンはありません。",
     "campaignSwitch": "{{name}}のオン/オフ",
     "decoration": "デコレーション",
+    "shuffle": "シャッフル",
     "decorations": {
       "none": "なし",
       "snow": "雪",

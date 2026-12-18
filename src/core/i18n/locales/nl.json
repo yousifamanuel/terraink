@@ -794,6 +794,7 @@
     "noCampaigns": "Er zijn nu geen acties.",
     "campaignSwitch": "{{name}} aan- of uitzetten",
     "decoration": "Decoratie",
+    "shuffle": "Schudden",
     "decorations": {
       "none": "Geen",
       "snow": "Sneeuw",

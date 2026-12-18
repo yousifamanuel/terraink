@@ -794,6 +794,7 @@
     "noCampaigns": "Gerade gibt es keine Aktionen.",
     "campaignSwitch": "{{name}} ein- oder ausschalten",
     "decoration": "Dekoration",
+    "shuffle": "Mischen",
     "decorations": {
       "none": "Keine",
       "snow": "Schnee",

@@ -7,7 +7,7 @@ import { routeEndpointMarkerItems } from "@/features/routes/infrastructure/helpe
 import type { ExportOptions, CanvasSize } from "../../domain/types";
 import { buildPosterLayout } from "@/features/poster/domain/posterStyleTemplates";
 import { getThemeColorByPath } from "@/features/theme/domain/colorPaths";
-import { borderFillSvg, decorationSvg } from "@/features/effects/domain/posterEffects";
+import { borderFillSvg, decorationSvg, posterEffectsInput } from "@/features/effects/domain/posterEffects";
 import { drawEffectSvg } from "@/features/effects/infrastructure/drawEffectSvg";
 
 /**
@@ -109,15 +109,7 @@ export async function compositeExport(
   // 6. Decoration (inside the border), then the frame and its pattern
   const borderColor = getThemeColorByPath(theme, "ui.border");
   const borderLineColor = getThemeColorByPath(theme, "ui.borderLine");
-  const effects = {
-    decoration: template.decoration,
-    borderFill: template.frame.fill ?? "plain",
-    inset: template.frame.type === "none" ? 0 : template.frame.inset,
-    aspect: width / height,
-    theme,
-    borderColors: { base: borderColor, pattern: borderLineColor },
-    pixelSize: { width, height },
-  };
+  const effects = posterEffectsInput(template, width / height, theme, { width, height });
   await drawEffectSvg(ctx, decorationSvg(effects), width, height);
   drawTemplateFrame(ctx, width, height, borderLineColor, borderColor, template);
   await drawEffectSvg(ctx, borderFillSvg(effects), width, height);

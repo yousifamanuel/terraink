@@ -31,6 +31,15 @@ describe("poster effects", () => {
     expect(buildDecoration("none", rect, colors)).toBe("");
   });
 
+  test("a new shuffle seed moves every decoration, the same seed repeats it", () => {
+    const rect = innerRect(portrait, 0);
+    for (const id of DECORATIONS.filter((id) => id !== "none")) {
+      const shuffled = buildDecoration(id, rect, colors, 4242);
+      expect(shuffled).not.toBe(buildDecoration(id, rect, colors));
+      expect(buildDecoration(id, rect, colors, 4242)).toBe(shuffled);
+    }
+  });
+
   test("border patterns need a border and a pattern", () => {
     const fill = { base: "#FFFFFF", pattern: "#C8202F" };
     expect(buildBorderFill("plain", portrait, 0.04, fill)).toBe("");

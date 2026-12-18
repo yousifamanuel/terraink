@@ -792,6 +792,7 @@
     "noCampaigns": "目前没有活动。",
     "campaignSwitch": "开启或关闭{{name}}",
     "decoration": "装饰",
+    "shuffle": "随机排列",
     "decorations": {
       "none": "无",
       "snow": "雪花飘落",

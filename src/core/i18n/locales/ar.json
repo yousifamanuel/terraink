@@ -802,6 +802,7 @@
     "noCampaigns": "لا توجد مناسبات حالياً.",
     "campaignSwitch": "تشغيل {{name}} أو إيقافه",
     "decoration": "الزينة",
+    "shuffle": "خلط",
     "decorations": {
       "none": "بلا",
       "snow": "ثلج",

@@ -16,7 +16,7 @@ import {
 import { drawPosterText } from "@/features/poster/infrastructure/renderer/typography";
 import type { ResolvedTheme } from "@/features/theme/domain/types";
 import { getThemeColorByPath } from "@/features/theme/domain/colorPaths";
-import { borderFillSvg, decorationSvg } from "@/features/effects/domain/posterEffects";
+import { borderFillSvg, decorationSvg, posterEffectsInput } from "@/features/effects/domain/posterEffects";
 import { svgDataUrl } from "@/features/effects/domain/effectSvg";
 import {
   buildPosterLayout,
@@ -262,18 +262,10 @@ export async function createLayeredSvgBlobFromMap({
     }
 
     // Decoration and border pattern stay vector drawings in the SVG.
-    const effects = {
-      decoration: template.decoration,
-      borderFill: template.frame.fill ?? "plain",
-      inset: template.frame.type === "none" ? 0 : template.frame.inset,
-      aspect: exportWidth / exportHeight,
-      theme,
-      borderColors: {
-        base: getThemeColorByPath(theme, "ui.border"),
-        pattern: getThemeColorByPath(theme, "ui.borderLine"),
-      },
-      pixelSize: { width: exportWidth, height: exportHeight },
-    };
+    const effects = posterEffectsInput(template, exportWidth / exportHeight, theme, {
+      width: exportWidth,
+      height: exportHeight,
+    });
     const decorationUrl = svgDataUrl(decorationSvg(effects));
     if (decorationUrl) overlayLayers.push({ id: "decoration", dataUrl: decorationUrl });
 
