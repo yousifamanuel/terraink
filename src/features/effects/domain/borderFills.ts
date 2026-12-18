@@ -3,9 +3,8 @@ import type { BorderFillColors, BorderFillId } from "./types";
 
 /** Stripes repeat this often (effect units), whatever the border width. */
 const STRIPE_PERIOD = 50;
-/** Icing dots: radius as a share of the border width, and a smallest radius. */
-const ICING_RADIUS = 0.42;
-const MIN_ICING_RADIUS = 6;
+/** Icing dots: radius as a share of the border width (they fit in the band). */
+const ICING_RADIUS = 0.3;
 /** Gap between icing dots, as a share of their diameter. */
 const ICING_SPACING = 1.15;
 
@@ -33,14 +32,15 @@ function dotsAlong(from: number, to: number, step: number): number[] {
   return Array.from({ length: count + 1 }, (_, index) => from + ((to - from) * index) / count);
 }
 
-/** Piped icing: round dots along the inner edge of the band. */
+/** Piped icing: round dots running around the poster in the middle of the band. */
 function icing(width: number, height: number, inset: number, colors: BorderFillColors): string {
-  const radius = Math.max(inset * ICING_RADIUS, MIN_ICING_RADIUS);
+  const radius = inset * ICING_RADIUS;
   const step = radius * 2 * ICING_SPACING;
-  const left = inset;
-  const right = width - inset;
-  const top = inset;
-  const bottom = height - inset;
+  const middle = inset / 2;
+  const left = middle;
+  const right = width - middle;
+  const top = middle;
+  const bottom = height - middle;
   const dots: string[] = [];
   const dot = (x: number, y: number) =>
     dots.push(`<circle cx="${round(x)}" cy="${round(y)}" r="${round(radius)}"/>`);
