@@ -35,6 +35,12 @@ function shuffle<T extends Piece>(piece: T, random: Random, move: number, grow: 
   };
 }
 
+/** Top of each row when `rows` rows share the area evenly, first at the top edge. */
+function rowTops(rect: EffectRect, rows: number): number[] {
+  const count = Math.max(1, Math.round(rows));
+  return Array.from({ length: count }, (_, row) => rect.y + (rect.height * row) / count);
+}
+
 /** A count picked from the range, scaled from the design poster to this area. */
 function countFor(rect: EffectRect, perPoster: Range, random: Random): number {
   return Math.round((between(random, perPoster) * rect.width * rect.height) / DESIGN_AREA);
@@ -125,11 +131,31 @@ function snowCap(rect: EffectRect, random: Random, colors: DecorationColors): st
   );
 }
 
-/** Baubles on threads of different lengths from the top edge. */
+/** Rows of baubles on threads of different lengths, the first from the top edge. */
 function baubles(rect: EffectRect, random: Random, colors: DecorationColors): string {
   const spec = SET.baubles;
-  const { x, y, width } = rect;
+  const { x, width } = rect;
   const shades = [colors.accent, colors.ink];
+  let out = "";
+  for (const y of rowTops(rect, spec.rows)) {
+    if (y > rect.y) {
+      out += `<line x1="${round(x)}" y1="${round(y)}" x2="${round(x + width)}" y2="${round(y)}" stroke="${colors.ink}" stroke-width="${round(spec.garland.width * U)}" opacity="${spec.garland.opacity}"/>`;
+    }
+    out += baubleRow(x, y, width, random, colors, shades);
+  }
+  return out + dots(rect, random, spec.dots, colors);
+}
+
+/** One row of baubles hanging from the line at `y`. */
+function baubleRow(
+  x: number,
+  y: number,
+  width: number,
+  random: Random,
+  colors: DecorationColors,
+  shades: string[],
+): string {
+  const spec = SET.baubles;
   let out = "";
   spec.items.forEach((item, index) => {
     // x: where the thread hangs, y: its length, size: the bauble's radius.
@@ -150,20 +176,20 @@ function baubles(rect: EffectRect, random: Random, colors: DecorationColors): st
       `<circle cx="${round(at)}" cy="${round(center)}" r="${round(radius)}" fill="${shades[index % shades.length]}"/>` +
       `<circle cx="${round(at - radius * spec.shine.x)}" cy="${round(center - radius * spec.shine.y)}" r="${round(radius * spec.shine.size)}" fill="${SET.colors.shine}" opacity="${spec.shine.opacity}"/>`;
   });
-  return out + dots(rect, random, spec.dots, colors);
+  return out;
 }
 
-/** A string of colored bulbs hanging in swags across the top. */
+/** Strings of colored bulbs hanging in swags, in rows down the map. */
 function lights(rect: EffectRect, random: Random, colors: DecorationColors): string {
   const spec = SET.lights;
   const palette = SET.colors.bulbs;
-  const { x, y, width } = rect;
+  const { x, width } = rect;
   const swags = Math.max(spec.minSwags, Math.round(width / (spec.swagWidth * U)));
   const span = width / swags;
   let wire = "";
   let bulbs = "";
   let bulbIndex = Math.floor(random() * palette.length);
-  for (let swag = 0; swag < swags; swag += 1) {
+  for (const y of rowTops(rect, spec.rows)) for (let swag = 0; swag < swags; swag += 1) {
     const x0 = x + swag * span;
     const x1 = x0 + span;
     const top = y + spec.top * U;
@@ -190,7 +216,7 @@ function lights(rect: EffectRect, random: Random, colors: DecorationColors): str
   );
 }
 
-/** Twinkles scattered over the upper part of the map. */
+/** Twinkles scattered over the map (`area`: share of the height from the top). */
 function sparkles(rect: EffectRect, random: Random, colors: DecorationColors): string {
   const spec = SET.sparkles;
   let d = "";
