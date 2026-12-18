@@ -11,6 +11,8 @@ import {
   COORDS_FONT_BASE_PX,
   ATTRIBUTION_FONT_BASE_PX,
   ATTRIBUTION_FONT_FAMILY,
+  DIVIDER_BASE_PX,
+  dividerDash,
   TEXT_GLOW_BLURS,
   formatCityLabel,
   computeCityFontScale,
@@ -134,17 +136,12 @@ export function drawPosterText(
     ctx.fillText(cityLabel, anchorX, cityY);
 
     if (text.showDivider) {
-      const dividerWidth = 3 * dimScale * (text.dividerScale ?? 1);
+      const dividerWidth = DIVIDER_BASE_PX * dimScale * (text.dividerScale ?? 1);
       ctx.save();
       ctx.strokeStyle = textColor;
       ctx.lineWidth = dividerWidth;
-      if (text.dividerStyle === "dashed") {
-        ctx.setLineDash([dividerWidth * 3, dividerWidth * 2]);
-      } else if (text.dividerStyle === "dotted") {
-        // Round caps turn near-zero dashes into dots.
-        ctx.lineCap = "round";
-        ctx.setLineDash([0.01, dividerWidth * 2.2]);
-      }
+      if (text.dividerStyle === "dotted") ctx.lineCap = "round";
+      ctx.setLineDash(dividerDash(text.dividerStyle, dividerWidth));
       ctx.beginPath();
       ctx.moveTo(width * (text.dividerStart ?? 0.4), lineY);
       ctx.lineTo(width * (text.dividerEnd ?? 0.6), lineY);

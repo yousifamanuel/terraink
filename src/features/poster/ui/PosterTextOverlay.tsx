@@ -11,13 +11,16 @@ import {
   COORDS_FONT_BASE_PX,
   ATTRIBUTION_FONT_BASE_PX,
   ATTRIBUTION_FONT_FAMILY,
+  DIVIDER_BASE_PX,
+  dividerDash,
   formatCityLabel,
   textGlowShadow,
   computeCityFontScale,
   computeAttributionColor,
 } from "@/features/poster/domain/textLayout";
 import {
-  DOUBLE_LINE_GAP,
+  frameLineDash,
+  frameLineEdges,
   type PosterStyleTemplate,
 } from "@/features/poster/domain/posterStyleTemplates";
 import type { ResolvedTheme } from "@/features/theme/domain/types";
@@ -27,6 +30,7 @@ import {
   posterEffectsInput,
 } from "@/features/effects/domain/posterEffects";
 import { svgDataUrl } from "@/features/effects/domain/effectSvg";
+import PosterLines, { LINE_UNITS, posterLineBox } from "./PosterLines";
 
 /** Share of the text box the title may fill, so letters never touch its edge. */
 const TITLE_FIT = 0.98;
@@ -156,6 +160,13 @@ export default function PosterTextOverlay({
             textAlign: "left" as const,
           };
 
+  // Border line and divider in the units of PosterLines, as in the export.
+  const lineBox = posterLineBox(aspect);
+  const frameInset = template.frame.inset * LINE_UNITS;
+  const frameLine = (template.frame.thickness ?? 0.0025) * LINE_UNITS;
+  const dividerLine =
+    (DIVIDER_BASE_PX / TEXT_DIMENSION_REFERENCE_PX) * LINE_UNITS * (text.dividerScale ?? 1);
+
   // Same drawings as the exports, stretched over the poster.
   const effects = useMemo(() => {
     const input = posterEffectsInput(template, aspect, theme);
@@ -182,24 +193,24 @@ export default function PosterTextOverlay({
               }}
             />
           ) : null}
-          {/* One element per line; a double border adds a line outside the main one. */}
-          {(template.frame.line === "double" ? [0, -(1 + DOUBLE_LINE_GAP)] : [0]).map(
-            (offsetInLines) => {
-              const thickness = (template.frame.thickness ?? 0.0025) * 100;
+          <PosterLines aspect={aspect}>
+            {frameLineEdges(template.frame, frameInset, frameLine).map((edge) => {
+              const at = edge + frameLine / 2;
               return (
-                <div
-                  key={offsetInLines}
-                  className={`poster-template-frame poster-template-frame--${template.frame.type}`}
-                  style={{
-                    inset: `max(0px, calc(${template.frame.inset * 100}cqmin + ${offsetInLines * thickness}cqmin))`,
-                    borderColor: withAlpha(borderLineColor, template.frame.alpha),
-                    borderStyle: template.frame.dash === "dashed" ? "dashed" : "solid",
-                    borderWidth: `max(1px, ${thickness}cqmin)`,
-                  }}
+                <rect
+                  key={edge}
+                  x={at}
+                  y={at}
+                  width={lineBox.width - at * 2}
+                  height={lineBox.height - at * 2}
+                  fill="none"
+                  stroke={withAlpha(borderLineColor, template.frame.alpha)}
+                  strokeWidth={frameLine}
+                  strokeDasharray={frameLineDash(template.frame, frameLine).join(" ") || undefined}
                 />
               );
-            },
-          )}
+            })}
+          </PosterLines>
           {effects.borderFill ? (
             <img className="poster-effect-layer" src={effects.borderFill} alt="" aria-hidden="true" />
           ) : null}
@@ -237,17 +248,18 @@ export default function PosterTextOverlay({
           </p>
 
           {text.showDivider ? (
-            <hr
-              className="poster-divider"
-              style={{
-                borderColor: textColor,
-                borderTopStyle: text.dividerStyle ?? "solid",
-                borderTopWidth: `${2 * (text.dividerScale ?? 1)}px`,
-                top: `${(text.dividerY ?? text.countryY) * 100}%`,
-                left: `${(text.dividerStart ?? 0.4) * 100}%`,
-                right: `${(1 - (text.dividerEnd ?? 0.6)) * 100}%`,
-              }}
-            />
+            <PosterLines aspect={aspect} isText>
+              <line
+                x1={lineBox.width * (text.dividerStart ?? 0.4)}
+                x2={lineBox.width * (text.dividerEnd ?? 0.6)}
+                y1={lineBox.height * (text.dividerY ?? text.countryY)}
+                y2={lineBox.height * (text.dividerY ?? text.countryY)}
+                stroke={textColor}
+                strokeWidth={dividerLine}
+                strokeLinecap={text.dividerStyle === "dotted" ? "round" : "butt"}
+                strokeDasharray={dividerDash(text.dividerStyle, dividerLine).join(" ") || undefined}
+              />
+            </PosterLines>
           ) : null}
 
           <p

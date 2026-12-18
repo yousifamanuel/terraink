@@ -36,6 +36,22 @@ export interface PosterFrameSpec {
 /** Gap between the two lines of a double border, in line widths. */
 export const DOUBLE_LINE_GAP = 2;
 
+/**
+ * Outer edges of the border line(s) for a frame edge at `inset`. The main line
+ * is drawn inward from it; a double border adds a second line outside it, in
+ * the band (never past the poster edge).
+ */
+export function frameLineEdges(frame: PosterFrameSpec, inset: number, lineWidth: number): number[] {
+  return frame.line === "double"
+    ? [inset, Math.max(0, inset - lineWidth * (1 + DOUBLE_LINE_GAP))]
+    : [inset];
+}
+
+/** Dash pattern of the border line for its width. */
+export function frameLineDash(frame: PosterFrameSpec, lineWidth: number): number[] {
+  return frame.dash === "dashed" ? [lineWidth * 4, lineWidth * 3] : [];
+}
+
 export interface PosterTextPanelSpec {
   x: number;
   y: number;

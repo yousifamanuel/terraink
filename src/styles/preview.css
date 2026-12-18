@@ -177,15 +177,19 @@
   box-shadow: 0 0 0 1px hsl(from rgba(7, 16, 24, 0.68) calc(h + var(--app-hue-shift, 0)) calc(s * var(--app-sat, 1)) l / alpha);
 }
 
-.poster-template-frame {
+/* Border line and the line under the title (PosterLines). */
+.poster-lines {
   position: absolute;
-  pointer-events: none;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   z-index: 1;
-  border: 1px solid currentcolor;
+  pointer-events: none;
 }
 
-.poster-template-frame--mat {
-  border-width: max(1px, 0.25cqmin);
+/* Above the decoration, like the rest of the text. */
+.poster-lines--text {
+  z-index: 2;
 }
 
 /* Decoration over the map, and the patterned border band (SVG images). */
@@ -230,17 +234,6 @@
   z-index: 2;
 }
 
-.poster-divider {
-  position: absolute;
-  left: 40%;
-  right: 40%;
-  border: 0;
-  border-top: 2px solid currentcolor;
-  height: 0;
-  margin: 0;
-  transform: translateY(-50%);
-}
-
 .poster-country {
   position: absolute;
   right: auto;
@@ -272,6 +265,8 @@
   font-size: 0.85cqh;
   text-align: right;
   opacity: 0.55;
+  /* Above the decoration, like the rest of the text. */
+  z-index: 2;
 }
 
 .poster-credits {
@@ -281,6 +276,8 @@
   font-size: 0.85cqh;
   text-align: left;
   opacity: 0.55;
+  /* Above the decoration, like the rest of the text. */
+  z-index: 2;
 }
 
 @media (max-width: 980px) {

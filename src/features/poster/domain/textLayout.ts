@@ -3,6 +3,8 @@
  * preview overlay and the export canvas renderer.
  */
 import { parseHex } from "@/shared/utils/color";
+import type { DividerStyle } from "./posterStyleTemplates";
+
 export const TEXT_DIMENSION_REFERENCE_PX = 3600;
 
 export const TEXT_CITY_Y_RATIO = 0.845;
@@ -21,6 +23,17 @@ export const CITY_FONT_MIN_PX = 110;
 export const COUNTRY_FONT_BASE_PX = 92;
 export const COORDS_FONT_BASE_PX = 58;
 export const ATTRIBUTION_FONT_BASE_PX = 50;
+/** Line between title and subtitle at 100% thickness. */
+export const DIVIDER_BASE_PX = 3;
+
+/** Dash pattern of the divider for its line width; dots need round caps. */
+export function dividerDash(style: DividerStyle | undefined, lineWidth: number): number[] {
+  if (style === "dashed") return [lineWidth * 3, lineWidth * 2];
+  // Round caps turn near-zero dashes into dots.
+  if (style === "dotted") return [0.01, lineWidth * 2.2];
+  return [];
+}
+
 /**
  * Title glow at strength 1: two soft halos in the text's own color, as blur
  * radii in multiples of the font size (CSS em, canvas px of the font size).
