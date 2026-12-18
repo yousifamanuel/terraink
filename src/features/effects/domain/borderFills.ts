@@ -1,12 +1,6 @@
+import { BORDER_FILL_SETTINGS as SET } from "./effectSettings";
 import { EFFECT_UNITS, effectBox, round } from "./effectSvg";
 import type { BorderFillColors, BorderFillId } from "./types";
-
-/** Stripes repeat this often (effect units), whatever the border width. */
-const STRIPE_PERIOD = 50;
-/** Icing dots: radius as a share of the border width (they fit in the band). */
-const ICING_RADIUS = 0.3;
-/** Gap between icing dots, as a share of their diameter. */
-const ICING_SPACING = 1.15;
 
 /** The band between the poster edge and the border (even-odd ring). */
 function bandPath(width: number, height: number, inset: number): string {
@@ -17,9 +11,9 @@ function bandPath(width: number, height: number, inset: number): string {
 }
 
 function candyStripes(width: number, height: number, inset: number, colors: BorderFillColors): string {
-  const period = STRIPE_PERIOD;
+  const { period } = SET.candyStripes;
   return (
-    `<defs><pattern id="fx-stripes" width="${period}" height="${period}" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">` +
+    `<defs><pattern id="fx-stripes" width="${period}" height="${period}" patternUnits="userSpaceOnUse" patternTransform="rotate(${SET.candyStripes.angle})">` +
     `<rect width="${period}" height="${period}" fill="${colors.base}"/>` +
     `<rect width="${round(period / 2)}" height="${period}" fill="${colors.pattern}"/></pattern></defs>` +
     `<path d="${bandPath(width, height, inset)}" fill="url(#fx-stripes)" fill-rule="evenodd"/>`
@@ -34,8 +28,8 @@ function dotsAlong(from: number, to: number, step: number): number[] {
 
 /** Piped icing: round dots running around the poster in the middle of the band. */
 function icing(width: number, height: number, inset: number, colors: BorderFillColors): string {
-  const radius = inset * ICING_RADIUS;
-  const step = radius * 2 * ICING_SPACING;
+  const radius = inset * SET.icing.radius;
+  const step = radius * 2 * SET.icing.spacing;
   const middle = inset / 2;
   const left = middle;
   const right = width - middle;
