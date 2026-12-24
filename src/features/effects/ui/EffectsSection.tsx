@@ -5,6 +5,7 @@ import SegmentedControl from "@/shared/ui/SegmentedControl";
 import SliderField from "@/shared/ui/SliderField";
 import RangeSliderField from "@/shared/ui/RangeSliderField";
 import { ShuffleIcon } from "@/shared/ui/Icons";
+import { pieceSizeInPixels } from "../application/pieceSize";
 import { hasDecorationControls } from "../domain/decorations";
 import { DECORATION_CONTROLS } from "../domain/effectSettings";
 import { BORDER_FILLS, DECORATIONS, type BorderFillId } from "../domain/types";
@@ -21,6 +22,7 @@ export default function EffectsSection() {
   const { state, dispatch } = usePosterContext();
   const { campaigns, active, setOn } = useCampaignSwitch();
   const { form } = state;
+  const sizeInPixels = pieceSizeInPixels(form);
 
   const setBorderFill = (fill: BorderFillId) =>
     dispatch({
@@ -110,7 +112,8 @@ export default function EffectsSection() {
               min={size.min}
               max={size.max}
               step={size.step}
-              unit="%"
+              unit=" px"
+              display={sizeInPixels}
               defaultValue={size.default}
               onChange={([low, high]) =>
                 dispatch({

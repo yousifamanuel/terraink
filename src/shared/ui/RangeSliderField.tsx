@@ -12,8 +12,10 @@ interface RangeSliderFieldProps {
   min: number;
   max: number;
   step?: number;
-  /** Shown after the numbers, e.g. "%". */
+  /** Shown after the numbers, e.g. "px". */
   unit?: string;
+  /** Number shown for a slider value, when they differ. */
+  display?: (value: number) => number;
   defaultValue: Range;
   onChange: (value: Range) => void;
 }
@@ -28,6 +30,7 @@ export default function RangeSliderField({
   max,
   step = 1,
   unit = "",
+  display = (shown) => shown,
   defaultValue,
   onChange,
 }: RangeSliderFieldProps) {
@@ -39,7 +42,7 @@ export default function RangeSliderField({
       <span className="slider-field-head">
         <span>{label}</span>
         <span className="slider-field-value">
-          {low}–{high}
+          {display(low)}–{display(high)}
           {unit}
         </span>
       </span>
@@ -55,6 +58,7 @@ export default function RangeSliderField({
             // On top in the upper half, or it is stuck below the other dot at the end.
             className={`distance-slider range-slider-input${share(low) > 50 ? " is-front" : ""}`}
             aria-label={`${label}: ${lowLabel}`}
+            aria-valuetext={`${display(low)}${unit}`}
             value={low}
             onChange={(event) => onChange([Math.min(Number(event.target.value), high), high])}
           />
@@ -62,6 +66,7 @@ export default function RangeSliderField({
             {...shared}
             className="distance-slider range-slider-input"
             aria-label={`${label}: ${highLabel}`}
+            aria-valuetext={`${display(high)}${unit}`}
             value={high}
             onChange={(event) => onChange([low, Math.max(Number(event.target.value), low)])}
           />

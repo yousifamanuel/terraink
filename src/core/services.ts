@@ -44,7 +44,7 @@ export const ensureFont =
 
 /* ── Poster compositing ── */
 
-export { compositeExport } from "@/features/poster/infrastructure/renderer";
+export { compositeExport, resolveCanvasSize } from "@/features/poster/infrastructure/renderer";
 
 /* ── Export helpers ── */
 

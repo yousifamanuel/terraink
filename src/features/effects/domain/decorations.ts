@@ -410,6 +410,19 @@ export function hasDecorationControls(id: DecorationId): boolean {
   return DECORATION_CONTROLS.decorations.includes(id);
 }
 
+/** Radius of a decoration's main pieces at 100%, in design units. */
+const PIECE_SIZE: Partial<Record<DecorationId, number>> = {
+  snow: SET.snow.dots.size,
+  snowflakes: SET.snowflakes.flakes.size,
+  baubles: SET.baubles.size,
+  sparkles: SET.sparkles.pieces.size,
+};
+
+/** Width of a main piece at 100%, as a share of the poster's shorter side. */
+export function pieceDiameter(id: DecorationId): number {
+  return ((PIECE_SIZE[id] ?? 0) * 2) / SET.designWidth;
+}
+
 /** Slider values in percent as factors; unreadable ones fall back to the default. */
 export function decorationLook(density: number, sizeMin: number, sizeMax: number): DecorationLook {
   const factor = (value: number, limits: { min: number; max: number }, fallback: number) =>
