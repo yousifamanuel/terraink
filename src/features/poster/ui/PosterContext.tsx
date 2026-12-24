@@ -180,11 +180,9 @@ function applyLastPlaceToForm(form: PosterForm): PosterForm {
 function buildInitialState(): PosterState {
   const userDefaults = loadUserDefaults();
   return {
-    // A running campaign opens on its main theme, unless one was saved.
+    // An active campaign opens on its own theme, also over a saved one.
     form: applyCampaignStart(
       applyLastPlaceToForm(applyUserDefaultsToForm(DEFAULT_FORM, userDefaults)),
-      Boolean(userDefaults.theme),
-      userDefaults.fontFamily !== undefined,
     ),
     customColors: {},
     savedThemes: [],

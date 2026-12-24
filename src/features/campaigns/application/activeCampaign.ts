@@ -287,26 +287,24 @@ export function campaignFieldsForTheme(
   return { ...restore, ...target };
 }
 
-/** The theme in use before the campaign's themes were entered, if any. */
+/**
+ * The theme in use before the campaign's themes were entered, if any. Null
+ * when that was a campaign theme too (e.g. saved as the default).
+ */
 export function themeBeforeCampaign(): string | null {
-  return entered?.theme ?? null;
+  const theme = entered?.theme;
+  if (!theme || campaigns.some((campaign) => campaign.themeIds.includes(theme))) return null;
+  return theme;
 }
 
 /**
- * The start form: visitors without a saved default theme open on the
- * active campaign's main theme with its settings (a saved font stays).
+ * The start form: while a campaign is on, the poster opens on its main theme
+ * with its settings, also over saved defaults. Those come back when the
+ * campaign is turned off. A saved theme of the campaign itself is kept.
  */
-export function applyCampaignStart(
-  form: PosterForm,
-  hasSavedTheme: boolean,
-  hasSavedFont: boolean,
-): PosterForm {
+export function applyCampaignStart(form: PosterForm): PosterForm {
   const campaign = getCampaign();
-  if (!campaign || hasSavedTheme) return form;
-  const fields = campaignFieldsForTheme(form, campaign.defaultThemeId, form.theme);
-  if (hasSavedFont && entered) {
-    delete fields.fontFamily;
-    delete entered.applied.fontFamily;
-  }
-  return { ...form, theme: campaign.defaultThemeId, ...fields };
+  if (!campaign) return form;
+  const theme = isCampaignTheme(form.theme) ? form.theme : campaign.defaultThemeId;
+  return { ...form, theme, ...campaignFieldsForTheme(form, theme, form.theme) };
 }
