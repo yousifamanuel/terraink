@@ -45,12 +45,27 @@ export interface DecorationSettings {
   };
   snowCap: {
     seed: number;
+    /** Distance between the mounds, and how deep the snow lies. */
     wave: number;
-    depth: number;
-    dip: Range;
-    curve: number;
+    depth: Range;
     edge: { width: number; opacity: number };
-    drops: { perPoster: number; min: number; margin: number; y: Range; width: number; length: Range };
+    icicles: {
+      perPoster: number;
+      min: number;
+      /** How far an icicle may leave its even spot (share of the spacing). */
+      jitter: number;
+      length: Range;
+      width: Range;
+      /** Above 1: more short icicles than long ones. */
+      shortBias: number;
+      /** Where it starts inside the snow (share of the depth). */
+      root: number;
+      /** Side curve: how far down it bends, and how wide it still is there. */
+      belly: number;
+      taper: number;
+      /** Darkness of the side away from the light. */
+      shade: number;
+    };
     dots: DotSettings;
   };
   baubles: {

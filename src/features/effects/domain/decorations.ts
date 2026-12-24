@@ -99,29 +99,55 @@ function snowflakes(rect: EffectRect, random: Random, colors: DecorationColors):
   );
 }
 
-/** A wavy band of snow along the top with a few drops hanging from it. */
+/** A layer of snow along the top edge with pointed icicles hanging from it. */
 function snowCap(rect: EffectRect, random: Random, colors: DecorationColors): string {
   const spec = SET.snowCap;
   const { x, y, width } = rect;
-  const step = spec.wave * U;
-  let d = `M${round(x)},${round(y)}H${round(x + width)}V${round(y + spec.depth * U)}`;
-  for (let at = x + width; at > x; at -= step) {
-    const next = Math.max(x, at - step);
-    const dip = y + between(random, spec.dip) * U;
-    d += `Q${round((at + next) / 2)},${round(dip + spec.curve * U)} ${round(next)},${round(dip)}`;
+  // Soft, low mounds: a curve through the middles between uneven points.
+  const steps = Math.max(2, Math.round(width / (spec.wave * U)));
+  const edge = Array.from({ length: steps + 1 }, (_, index) => [
+    x + width - (width * index) / steps,
+    y + between(random, spec.depth) * U,
+  ]);
+  let snowLayer = `M${round(x)},${round(y)}H${round(x + width)}V${round(edge[0][1])}`;
+  for (let index = 1; index < steps; index += 1) {
+    const [px, py] = edge[index];
+    const [nx, ny] = edge[index + 1];
+    const last = index === steps - 1;
+    snowLayer += `Q${round(px)},${round(py)} ${round(last ? nx : (px + nx) / 2)},${round(last ? ny : (py + ny) / 2)}`;
   }
-  const drop = spec.drops;
-  let drops = "";
-  const dropCount = Math.max(drop.min, Math.round((drop.perPoster * width) / (SET.designWidth * U)));
-  for (let index = 0; index < dropCount; index += 1) {
-    const dropX = x + drop.margin * U + random() * (width - 2 * drop.margin * U);
-    drops += `<ellipse cx="${round(dropX)}" cy="${round(y + between(random, drop.y) * U)}" rx="${round(drop.width * U)}" ry="${round(between(random, drop.length) * U)}" fill="${SET.colors.shine}"/>`;
+  snowLayer += "Z";
+
+  const ice = spec.icicles;
+  const count = Math.max(ice.min, Math.round((ice.perPoster * width) / (SET.designWidth * U)));
+  const slot = width / count;
+  // Icicles start inside the snow, so none hangs free below it.
+  const root = y + spec.depth[0] * ice.root * U;
+  let icicles = "";
+  let shade = "";
+  for (let index = 0; index < count; index += 1) {
+    const at = x + slot * (index + 0.5 + (random() - 0.5) * ice.jitter);
+    // Mostly short ones with a few long ones in between.
+    const length = between(() => random() ** ice.shortBias, ice.length) * U;
+    const half = (between(random, ice.width) * U) / 2;
+    const bottom = y + spec.depth[1] * U + length;
+    const belly = round(root + (bottom - root) * ice.belly);
+    const tip = `${round(at)},${round(bottom)}`;
+    const left = `${round(at - half * ice.taper)},${belly}`;
+    const right = `${round(at + half * ice.taper)},${belly}`;
+    const topRight = `${round(at + half)},${round(root)}`;
+    icicles += `M${topRight}Q${right} ${tip}Q${left} ${round(at - half)},${round(root)}Z`;
+    // A thin dark side, widest in the middle.
+    shade += `M${topRight}Q${right} ${tip}Q${round(at)},${belly} ${topRight}Z`;
   }
   // Always the shine color, with a faint edge so it also shows on a light map.
+  const { shine } = SET.colors;
   return (
-    `<path d="${d}Z" fill="${SET.colors.shine}" stroke="${colors.ink}" stroke-opacity="${spec.edge.opacity}" stroke-width="${round(spec.edge.width * U)}"/>` +
-    drops +
-    dots(rect, random, spec.dots, colors)
+    dots(rect, random, spec.dots, colors) +
+    `<path d="${snowLayer}${icicles}" fill="none" stroke="${colors.ink}" stroke-opacity="${spec.edge.opacity}" stroke-width="${round(spec.edge.width * U)}" stroke-linejoin="round"/>` +
+    `<path d="${icicles}" fill="${shine}"/>` +
+    `<path d="${shade}" fill="${colors.ink}" opacity="${ice.shade}"/>` +
+    `<path d="${snowLayer}" fill="${shine}"/>`
   );
 }
 
