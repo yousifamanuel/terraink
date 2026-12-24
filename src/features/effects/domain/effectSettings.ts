@@ -4,6 +4,9 @@ import type { DecorationColors } from "./types";
 /** Smallest and largest value; a number is picked in between. */
 export type Range = [min: number, max: number];
 
+/** Light strings hang along the top edge or run around the whole map. */
+export type LightPlace = "top" | "around";
+
 /** Round dots at random spots. Count per design poster, radius in design units. */
 export interface DotSettings {
   count: Range;
@@ -64,12 +67,10 @@ export interface DecorationSettings {
   };
   lights: {
     seed: number;
-    /** Light strings down the map, evenly spaced from the top edge. */
-    rows: number;
-    swagWidth: number;
-    minSwags: number;
-    top: number;
-    sag: number;
+    /** Where the string hangs; `strings` holds the shape for each place. */
+    place: LightPlace;
+    /** Swag length and depth, and how far the wire sits from the edge. */
+    strings: Record<LightPlace, { swagWidth: number; minSwags: number; sag: number; edge: number }>;
     sagGrow: number;
     bulbSpacing: number;
     minBulbs: number;

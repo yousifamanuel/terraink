@@ -210,16 +210,26 @@
     },
     "lights": {
       "seed": 503,
-      "rows": 4,
-      "swagWidth": 150,
-      "minSwags": 2,
-      "top": 4,
-      "sag": 38,
+      "place": "around",
+      "strings": {
+        "top": {
+          "swagWidth": 150,
+          "minSwags": 2,
+          "sag": 38,
+          "edge": 4
+        },
+        "around": {
+          "swagWidth": 60,
+          "minSwags": 3,
+          "sag": 3.5,
+          "edge": 1.5
+        }
+      },
       "sagGrow": 0.25,
       "bulbSpacing": 14,
       "minBulbs": 6,
-      "bulbDrop": 5,
-      "move": 1.5,
+      "bulbDrop": 1.5,
+      "move": 0.6,
       "grow": 0.2,
       "bulb": {
         "width": 2.6,

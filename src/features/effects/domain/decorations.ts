@@ -1,5 +1,5 @@
 import { EFFECT_UNITS, round, seededRandom } from "./effectSvg";
-import { DECORATION_SETTINGS as SET, type DotSettings, type Range } from "./effectSettings";
+import { DECORATION_SETTINGS as SET, type DotSettings, type LightPlace, type Range } from "./effectSettings";
 import type { DecorationColors, DecorationId, EffectRect } from "./types";
 
 /** One design unit (see effectSettings) in effect units. */
@@ -33,12 +33,6 @@ function shuffle<T extends Piece>(piece: T, random: Random, move: number, grow: 
     y: piece.y + spread() * move,
     size: piece.size * (1 + spread() * grow),
   };
-}
-
-/** Top of each row when `rows` rows share the area evenly, first at the top edge. */
-function rowTops(rect: EffectRect, rows: number): number[] {
-  const count = Math.max(1, Math.round(rows));
-  return Array.from({ length: count }, (_, row) => rect.y + (rect.height * row) / count);
 }
 
 /** A count picked from the range, scaled from the design poster to this area. */
@@ -159,35 +153,64 @@ function baubles(rect: EffectRect, random: Random, colors: DecorationColors): st
   return out;
 }
 
-/** Strings of colored bulbs hanging in swags, in rows down the map. */
+/** One side a light string runs along, and the direction its swags hang in. */
+interface LightSide {
+  from: [number, number];
+  to: [number, number];
+  hang: [number, number];
+}
+
+/** The top edge, or all four sides with the swags hanging inward. */
+function lightSides({ x, y, width, height }: EffectRect, edge: number, place: LightPlace): LightSide[] {
+  const [left, right, top, bottom] = [x + edge, x + width - edge, y + edge, y + height - edge];
+  if (place === "top") return [{ from: [x, top], to: [x + width, top], hang: [0, 1] }];
+  return [
+    { from: [left, top], to: [right, top], hang: [0, 1] },
+    { from: [right, top], to: [right, bottom], hang: [-1, 0] },
+    { from: [right, bottom], to: [left, bottom], hang: [0, -1] },
+    { from: [left, bottom], to: [left, top], hang: [1, 0] },
+  ];
+}
+
+/** A string of colored bulbs in swags, along the top or around the map. */
 function lights(rect: EffectRect, random: Random, colors: DecorationColors): string {
   const spec = SET.lights;
+  const { swagWidth, minSwags, sag: baseSag, edge } = spec.strings[spec.place];
   const palette = SET.colors.bulbs;
-  const { x, width } = rect;
-  const swags = Math.max(spec.minSwags, Math.round(width / (spec.swagWidth * U)));
-  const span = width / swags;
   let wire = "";
   let bulbs = "";
   let bulbIndex = Math.floor(random() * palette.length);
-  for (const y of rowTops(rect, spec.rows)) for (let swag = 0; swag < swags; swag += 1) {
-    const x0 = x + swag * span;
-    const x1 = x0 + span;
-    const top = y + spec.top * U;
-    // Each swag hangs a little lower or higher.
-    const sag = shuffle({ x: 0, y: 0, size: spec.sag * U }, random, 0, spec.sagGrow).size;
-    const control = top + sag * 2;
-    wire += `M${round(x0)},${round(top)}Q${round((x0 + x1) / 2)},${round(control)} ${round(x1)},${round(top)}`;
-    const count = Math.max(spec.minBulbs, Math.round(span / (spec.bulbSpacing * U)));
-    for (let index = 1; index < count; index += 1) {
-      const t = index / count;
-      const bx = (1 - t) ** 2 * x0 + 2 * (1 - t) * t * ((x0 + x1) / 2) + t * t * x1;
-      const by = (1 - t) ** 2 * top + 2 * (1 - t) * t * control + t * t * top + spec.bulbDrop * U;
-      const color = palette[bulbIndex % palette.length];
-      bulbIndex += 1;
-      const bulb = shuffle({ x: bx, y: by, size: U }, random, spec.move * U, spec.grow);
-      bulbs +=
-        `<circle cx="${round(bulb.x)}" cy="${round(bulb.y)}" r="${round(spec.glow.radius * bulb.size)}" fill="${color}" opacity="${spec.glow.opacity}" filter="url(#fx-glow)"/>` +
-        `<ellipse cx="${round(bulb.x)}" cy="${round(bulb.y)}" rx="${round(spec.bulb.width * bulb.size)}" ry="${round(spec.bulb.height * bulb.size)}" fill="${color}"/>`;
+  for (const { from, to, hang } of lightSides(rect, edge * U, spec.place)) {
+    const length = Math.hypot(to[0] - from[0], to[1] - from[1]);
+    const swags = Math.max(minSwags, Math.round(length / (swagWidth * U)));
+    const span = length / swags;
+    const along = [(to[0] - from[0]) / length, (to[1] - from[1]) / length];
+    /** The spot `distance` along the side and `depth` away from it. */
+    const spot = (distance: number, depth: number) => [
+      from[0] + along[0] * distance + hang[0] * depth,
+      from[1] + along[1] * distance + hang[1] * depth,
+    ];
+    for (let swag = 0; swag < swags; swag += 1) {
+      const start = swag * span;
+      // Each swag hangs a little lower or higher.
+      const sag = shuffle({ x: 0, y: 0, size: baseSag * U }, random, 0, spec.sagGrow).size;
+      const [x0, y0] = spot(start, 0).map(round);
+      const [cx, cy] = spot(start + span / 2, sag * 2).map(round);
+      const [x1, y1] = spot(start + span, 0).map(round);
+      wire += `M${x0},${y0}Q${cx},${cy} ${x1},${y1}`;
+      const count = Math.max(spec.minBulbs, Math.round(span / (spec.bulbSpacing * U)));
+      for (let index = 0; index < count; index += 1) {
+        const t = (index + 0.5) / count;
+        const [bx, by] = spot(start + span * t, 4 * t * (1 - t) * sag + spec.bulbDrop * U);
+        const color = palette[bulbIndex % palette.length];
+        bulbIndex += 1;
+        const bulb = shuffle({ x: bx, y: by, size: U }, random, spec.move * U, spec.grow);
+        // Bulbs point away from the wire.
+        const [rx, ry] = hang[0] === 0 ? [spec.bulb.width, spec.bulb.height] : [spec.bulb.height, spec.bulb.width];
+        bulbs +=
+          `<circle cx="${round(bulb.x)}" cy="${round(bulb.y)}" r="${round(spec.glow.radius * bulb.size)}" fill="${color}" opacity="${spec.glow.opacity}" filter="url(#fx-glow)"/>` +
+          `<ellipse cx="${round(bulb.x)}" cy="${round(bulb.y)}" rx="${round(rx * bulb.size)}" ry="${round(ry * bulb.size)}" fill="${color}"/>`;
+      }
     }
   }
   return (
