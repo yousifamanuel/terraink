@@ -152,7 +152,6 @@
     },
     "baubles": {
       "seed": 401,
-      "rows": 3,
       "move": 10,
       "grow": 0.25,
       "minThread": 16,
@@ -207,26 +206,7 @@
           "thread": 56,
           "radius": 8
         }
-      ],
-      "dots": {
-        "count": [
-          25,
-          55
-        ],
-        "radius": [
-          0.5,
-          1.5
-        ],
-        "opacity": [
-          0.45,
-          0.95
-        ],
-        "color": "snow"
-      },
-      "garland": {
-        "width": 0.8,
-        "opacity": 0.5
-      }
+      ]
     },
     "lights": {
       "seed": 503,

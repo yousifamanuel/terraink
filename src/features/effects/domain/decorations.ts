@@ -131,31 +131,11 @@ function snowCap(rect: EffectRect, random: Random, colors: DecorationColors): st
   );
 }
 
-/** Rows of baubles on threads of different lengths, the first from the top edge. */
+/** Baubles on threads of different lengths, hanging from the top edge. */
 function baubles(rect: EffectRect, random: Random, colors: DecorationColors): string {
   const spec = SET.baubles;
-  const { x, width } = rect;
+  const { x, y, width } = rect;
   const shades = [colors.accent, colors.ink];
-  let out = "";
-  for (const y of rowTops(rect, spec.rows)) {
-    if (y > rect.y) {
-      out += `<line x1="${round(x)}" y1="${round(y)}" x2="${round(x + width)}" y2="${round(y)}" stroke="${colors.ink}" stroke-width="${round(spec.garland.width * U)}" opacity="${spec.garland.opacity}"/>`;
-    }
-    out += baubleRow(x, y, width, random, colors, shades);
-  }
-  return out + dots(rect, random, spec.dots, colors);
-}
-
-/** One row of baubles hanging from the line at `y`. */
-function baubleRow(
-  x: number,
-  y: number,
-  width: number,
-  random: Random,
-  colors: DecorationColors,
-  shades: string[],
-): string {
-  const spec = SET.baubles;
   let out = "";
   spec.items.forEach((item, index) => {
     // x: where the thread hangs, y: its length, size: the bauble's radius.

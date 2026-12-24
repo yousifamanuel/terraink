@@ -52,20 +52,15 @@ export interface DecorationSettings {
   };
   baubles: {
     seed: number;
-    /** Rows of baubles down the map; the first hangs from the top edge. */
-    rows: number;
     move: number;
     grow: number;
     minThread: number;
     thread: { width: number; opacity: number };
-    /** Line each lower row hangs from. */
-    garland: { width: number; opacity: number };
     cap: { width: number; height: number; gap: number };
     /** Highlight: offset and size as shares of the radius. */
     shine: { x: number; y: number; size: number; opacity: number };
     /** `at`: share of the width; thread length and radius in design units. */
     items: { at: number; thread: number; radius: number }[];
-    dots: DotSettings;
   };
   lights: {
     seed: number;
