@@ -5,6 +5,7 @@ import {
   type AreaSettings,
   type DotSettings,
   type LightPlace,
+  type LightStringSettings,
   type Range,
   type ScatterSettings,
 } from "./effectSettings";
@@ -303,15 +304,23 @@ function lightSides({ x, y, width, height }: EffectRect, edge: number, place: Li
   ];
 }
 
-/** A string of colored bulbs in swags, along the top or around the map. */
-function lights(rect: EffectRect, random: Random, colors: DecorationColors): string {
+/**
+ * A string of colored bulbs in swags, `edge` units away from the sides of
+ * `rect`: along the top or all the way around.
+ */
+function lightString(
+  rect: EffectRect,
+  random: Random,
+  colors: DecorationColors,
+  { swagWidth, minSwags, sag: baseSag }: LightStringSettings,
+  edge: number,
+): string {
   const spec = SET.lights;
-  const { swagWidth, minSwags, sag: baseSag, edge } = spec.strings[spec.place];
   const palette = SET.colors.bulbs;
   let wire = "";
   let bulbs = "";
   let bulbIndex = Math.floor(random() * palette.length);
-  for (const { from, to, hang } of lightSides(rect, edge * U, spec.place)) {
+  for (const { from, to, hang } of lightSides(rect, edge, spec.place)) {
     const length = Math.hypot(to[0] - from[0], to[1] - from[1]);
     const swags = Math.max(minSwags, Math.round(length / (swagWidth * U)));
     const span = length / swags;
@@ -348,6 +357,30 @@ function lights(rect: EffectRect, random: Random, colors: DecorationColors): str
     `<defs><filter id="fx-glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="${round(spec.glow.blur * U)}"/></filter></defs>` +
     `<path d="${wire}" stroke="${colors.ink}" stroke-width="${round(spec.wire.width * U)}" fill="none" opacity="${spec.wire.opacity}"/>${bulbs}`
   );
+}
+
+const lights: Draw = (rect, random, colors) => {
+  const string = SET.lights.strings[SET.lights.place];
+  return lightString(rect, random, colors, string, string.edge * U);
+};
+
+/** Whether the lights run along the border itself instead of inside it. */
+export function lightsOnBorder(id: DecorationId, inset: number): boolean {
+  return id === "lights" && SET.lights.place === "around" && inset > 0;
+}
+
+/** The light string in the middle of the border band, drawn on top of it. */
+export function buildBorderLights(
+  aspect: number,
+  inset: number,
+  colors: DecorationColors,
+  seed: number,
+): string {
+  const spec = SET.lights;
+  const string = spec.strings.around;
+  const middle = (inset * EFFECT_UNITS) / 2;
+  const edge = middle - (spec.bulbDrop + string.sag / 2) * U;
+  return lightString({ x: 0, y: 0, ...effectBox(aspect) }, seededRandom(spec.seed + seed), colors, string, edge);
 }
 
 /** Twinkles spread over the map, some of them faint. */

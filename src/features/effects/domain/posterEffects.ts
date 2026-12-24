@@ -2,7 +2,7 @@ import type { PosterStyleTemplate } from "@/features/poster/domain/posterStyleTe
 import { getThemeColorByPath } from "@/features/theme/domain/colorPaths";
 import type { ResolvedTheme } from "@/features/theme/domain/types";
 import { buildBorderFill } from "./borderFills";
-import { buildDecoration, creditSpots } from "./decorations";
+import { buildBorderLights, buildDecoration, creditSpots, lightsOnBorder } from "./decorations";
 import { effectSvgDocument, innerRect } from "./effectSvg";
 import {
   decorationColors,
@@ -67,8 +67,9 @@ export function posterEffectsInput(
   };
 }
 
-/** The decoration over the map, inside the border ("" when off). */
+/** The decoration over the map, inside the border ("" when off or on the border). */
 export function decorationSvg(input: PosterEffectsInput): string {
+  if (lightsOnBorder(input.decoration, input.inset)) return "";
   const { aspect, inset, credits } = input;
   const body = buildDecoration(
     input.decoration,
@@ -80,8 +81,12 @@ export function decorationSvg(input: PosterEffectsInput): string {
   return effectSvgDocument(body, input.aspect, input.pixelSize);
 }
 
-/** The patterned border band ("" for a plain border or no border). */
+/** What lies on the border: its pattern and the light string ("" without either). */
 export function borderFillSvg(input: PosterEffectsInput): string {
-  const body = buildBorderFill(input.borderFill, input.aspect, input.inset, input.borderColors);
+  const pattern = buildBorderFill(input.borderFill, input.aspect, input.inset, input.borderColors);
+  const lights = lightsOnBorder(input.decoration, input.inset)
+    ? buildBorderLights(input.aspect, input.inset, decorationColors(input.theme), input.seed)
+    : "";
+  const body = pattern + lights;
   return effectSvgDocument(body, input.aspect, input.pixelSize);
 }

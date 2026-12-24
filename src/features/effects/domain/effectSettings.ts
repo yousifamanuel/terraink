@@ -7,6 +7,14 @@ export type Range = [min: number, max: number];
 /** Light strings hang along the top edge or run around the whole map. */
 export type LightPlace = "top" | "around";
 
+export interface LightStringSettings {
+  swagWidth: number;
+  minSwags: number;
+  sag: number;
+  /** Distance from the edge; on a border the string sits in its middle. */
+  edge: number;
+}
+
 /** Where pieces may sit: anywhere, or only near the top or near the edges. */
 export interface AreaSettings {
   place: "all" | "top" | "around";
@@ -107,8 +115,7 @@ export interface DecorationSettings {
     seed: number;
     /** Where the string hangs; `strings` holds the shape for each place. */
     place: LightPlace;
-    /** Swag length and depth, and how far the wire sits from the edge. */
-    strings: Record<LightPlace, { swagWidth: number; minSwags: number; sag: number; edge: number }>;
+    strings: Record<LightPlace, LightStringSettings>;
     /** How far a swag may hang lower or higher. */
     sagGrow: number;
     bulbSpacing: number;

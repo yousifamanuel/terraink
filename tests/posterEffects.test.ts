@@ -1,6 +1,12 @@
 import { describe, expect, test } from "bun:test";
 import { buildBorderFill } from "@/features/effects/domain/borderFills";
-import { buildDecoration, creditSpots, decorationLook } from "@/features/effects/domain/decorations";
+import {
+  buildBorderLights,
+  buildDecoration,
+  creditSpots,
+  decorationLook,
+  lightsOnBorder,
+} from "@/features/effects/domain/decorations";
 import { effectBox, effectSvgDocument, innerRect } from "@/features/effects/domain/effectSvg";
 import { borderFillColors } from "@/features/effects/domain/posterEffects";
 import type { ResolvedTheme } from "@/features/theme/domain/types";
@@ -122,6 +128,20 @@ describe("poster effects", () => {
       base: "#D0121F",
       pattern: "#FFFFFF",
     });
+  });
+
+  test("with a border the lights hang in the middle of its band", () => {
+    expect(lightsOnBorder("lights", 0)).toBe(false);
+    expect(lightsOnBorder("snow", 0.05)).toBe(false);
+    expect(lightsOnBorder("lights", 0.05)).toBe(true);
+    const height = effectBox(portrait).height;
+    for (const [, x, y] of buildBorderLights(portrait, 0.05, colors, 0).matchAll(
+      /<ellipse cx="([\d.]+)" cy="([\d.]+)"/g,
+    )) {
+      const toEdge = Math.min(Number(x), 1000 - Number(x), Number(y), height - Number(y));
+      expect(toEdge).toBeGreaterThan(5);
+      expect(toEdge).toBeLessThan(45);
+    }
   });
 
   test("an export document carries its pixel size", () => {
