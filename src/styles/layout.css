@@ -631,6 +631,8 @@ button.install-prompt-dismiss:hover {
   box-shadow: 0 18px 36px rgba(0, 0, 0, 0.48);
   padding: 12px;
   display: grid;
+  /* Never wider than the card, however long a place name is. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
   opacity: 0;
   transform: translateY(8px);
@@ -783,7 +785,7 @@ button.install-prompt-dismiss:hover {
 .startup-location-action--continue {
   justify-content: space-between;
   gap: 10px;
-  padding: 0 14px;
+  padding: 6px 14px;
   background: linear-gradient(135deg, rgba(24, 58, 45, 0.98), rgba(38, 86, 66, 0.98));
   background: linear-gradient(135deg, hsl(from rgba(24, 58, 45, 0.98) var(--app-accent-hue, h) var(--app-accent-s, s) l / alpha), hsl(from rgba(38, 86, 66, 0.98) var(--app-accent-hue, h) var(--app-accent-s, s) l / alpha));
   border-color: rgba(143, 215, 175, 0.6);
@@ -816,10 +818,8 @@ button.install-prompt-dismiss:hover {
 
 .startup-location-continue-text {
   flex: 1;
+  min-width: 0;
   text-align: left;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .startup-location-continue-pin,
@@ -893,8 +893,15 @@ button.install-prompt-dismiss:hover {
 }
 
 
-/* The place name stands out from the uppercase button text. */
+/* The place name stands out from the uppercase button text. A long one moves
+   to its own line and is shortened only when it doesn't fit there either. */
 .startup-location-place {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
   font-family: "Space Grotesk", sans-serif;
   font-size: 1.02rem;
   font-weight: 700;
