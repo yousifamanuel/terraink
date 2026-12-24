@@ -2,18 +2,28 @@ import type { PosterStyleTemplate } from "@/features/poster/domain/posterStyleTe
 import { getThemeColorByPath } from "@/features/theme/domain/colorPaths";
 import type { ResolvedTheme } from "@/features/theme/domain/types";
 import { buildBorderFill } from "./borderFills";
-import { buildDecoration } from "./decorations";
+import { buildDecoration, creditSpots } from "./decorations";
 import { effectSvgDocument, innerRect } from "./effectSvg";
-import { decorationColors, type BorderFillColors, type BorderFillId, type DecorationId } from "./types";
+import {
+  decorationColors,
+  type BorderFillColors,
+  type BorderFillId,
+  type DecorationId,
+  type DecorationLook,
+} from "./types";
 
 /** What a poster needs to draw its effects; shared by preview and exports. */
 export interface PosterEffectsInput {
   decoration: DecorationId;
   /** Shuffle seed for the decoration. */
   seed: number;
+  /** Density and size range of its pieces. */
+  look: DecorationLook;
   borderFill: BorderFillId;
   /** Border width as a share of the shorter side; 0 without a border. */
   inset: number;
+  /** Distance of the credits from the edges (shares of width and height). */
+  credits: { marginX: number; marginY: number };
   /** Poster width ÷ height. */
   aspect: number;
   theme: ResolvedTheme;
@@ -43,8 +53,13 @@ export function posterEffectsInput(
   return {
     decoration: template.decoration,
     seed: template.decorationSeed,
+    look: template.decorationLook,
     borderFill: template.frame.fill ?? "plain",
     inset: template.frame.type === "none" ? 0 : template.frame.inset,
+    credits: {
+      marginX: template.attribution.margin,
+      marginY: template.attribution.marginY ?? template.attribution.margin,
+    },
     aspect,
     theme,
     borderColors: borderFillColors(theme),
@@ -54,11 +69,13 @@ export function posterEffectsInput(
 
 /** The decoration over the map, inside the border ("" when off). */
 export function decorationSvg(input: PosterEffectsInput): string {
+  const { aspect, inset, credits } = input;
   const body = buildDecoration(
     input.decoration,
-    innerRect(input.aspect, input.inset),
+    { ...innerRect(aspect, inset), keepFree: creditSpots(aspect, credits.marginX, credits.marginY) },
     decorationColors(input.theme),
     input.seed,
+    input.look,
   );
   return effectSvgDocument(body, input.aspect, input.pixelSize);
 }

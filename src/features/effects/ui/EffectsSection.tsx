@@ -2,13 +2,18 @@ import { useTranslation } from "react-i18next";
 import { usePosterContext } from "@/features/poster/ui/PosterContext";
 import { useCampaignSwitch } from "@/features/campaigns/application/useCampaignSwitch";
 import SegmentedControl from "@/shared/ui/SegmentedControl";
+import SliderField from "@/shared/ui/SliderField";
+import RangeSliderField from "@/shared/ui/RangeSliderField";
 import { ShuffleIcon } from "@/shared/ui/Icons";
+import { hasDecorationControls } from "../domain/decorations";
+import { DECORATION_CONTROLS } from "../domain/effectSettings";
 import { BORDER_FILLS, DECORATIONS, type BorderFillId } from "../domain/types";
 
 /** Most swatches a campaign card shows. */
 const MAX_SWATCHES = 8;
 /** Shuffle seeds are picked from 1 to this number. */
 const MAX_SHUFFLE_SEED = 1_000_000;
+const { density, size } = DECORATION_CONTROLS;
 
 /** Campaigns to turn on or off, the decoration and the border pattern. */
 export default function EffectsSection() {
@@ -83,6 +88,39 @@ export default function EffectsSection() {
           <ShuffleIcon aria-hidden="true" />
           {t("effects.shuffle")}
         </button>
+        {hasDecorationControls(form.decoration) ? (
+          <div className="effects-sliders">
+            <SliderField
+              label={t("effects.density")}
+              value={Number(form.decorationDensity)}
+              min={density.min}
+              max={density.max}
+              step={density.step}
+              unit="%"
+              defaultValue={density.default}
+              onChange={(value) =>
+                dispatch({ type: "SET_FORM_FIELDS", fields: { decorationDensity: String(value) } })
+              }
+            />
+            <RangeSliderField
+              label={t("effects.size")}
+              lowLabel={t("effects.smallest")}
+              highLabel={t("effects.largest")}
+              value={[Number(form.decorationSizeMin), Number(form.decorationSizeMax)]}
+              min={size.min}
+              max={size.max}
+              step={size.step}
+              unit="%"
+              defaultValue={size.default}
+              onChange={([low, high]) =>
+                dispatch({
+                  type: "SET_FORM_FIELDS",
+                  fields: { decorationSizeMin: String(low), decorationSizeMax: String(high) },
+                })
+              }
+            />
+          </div>
+        ) : null}
       </div>
 
       <div className="effects-group">

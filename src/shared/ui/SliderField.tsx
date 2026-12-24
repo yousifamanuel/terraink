@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type React from "react";
-import { useTranslation } from "react-i18next";
-import { ResetIcon } from "./Icons";
+import SliderResetButton from "./SliderResetButton";
 
 interface SliderFieldProps {
   label: string;
@@ -36,7 +35,6 @@ export default function SliderField({
   commitDelayMs,
   onChange,
 }: SliderFieldProps) {
-  const { t } = useTranslation();
   const decimals = String(step).split(".")[1]?.length ?? 0;
   // The position while dragging; follows the real value whenever it changes.
   const [draft, setDraft] = useState(value);
@@ -93,21 +91,15 @@ export default function SliderField({
           onBlur={flush}
         />
         {defaultValue !== undefined ? (
-          <button
-            type="button"
-            className="slider-field-reset"
-            title={t("shell.common.resetDefault")}
-            aria-label={`${label}: ${t("shell.common.resetDefault")}`}
-            onClick={(event) => {
-              event.preventDefault();
+          <SliderResetButton
+            label={label}
+            onReset={() => {
               window.clearTimeout(timerRef.current);
               timerRef.current = undefined;
               setDraft(defaultValue);
               onChange(defaultValue);
             }}
-          >
-            <ResetIcon aria-hidden="true" />
-          </button>
+          />
         ) : null}
       </span>
     </label>

@@ -192,6 +192,9 @@ export type CampaignText = Pick<
   | "textGlow"
   | "roadGlow"
   | "decoration"
+  | "decorationDensity"
+  | "decorationSizeMin"
+  | "decorationSizeMax"
   | "showBorder"
   | "borderWidth"
   | "borderFill"
@@ -204,6 +207,9 @@ const CAMPAIGN_FIELDS: (keyof CampaignText)[] = [
   "textGlow",
   "roadGlow",
   "decoration",
+  "decorationDensity",
+  "decorationSizeMin",
+  "decorationSizeMax",
   "showBorder",
   "borderWidth",
   "borderFill",

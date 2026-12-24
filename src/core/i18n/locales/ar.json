@@ -803,6 +803,10 @@
     "campaignSwitch": "تشغيل {{name}} أو إيقافه",
     "decoration": "الزينة",
     "shuffle": "خلط",
+    "density": "الكثافة",
+    "size": "الحجم",
+    "smallest": "الأصغر",
+    "largest": "الأكبر",
     "decorations": {
       "none": "بلا",
       "snow": "ثلج",

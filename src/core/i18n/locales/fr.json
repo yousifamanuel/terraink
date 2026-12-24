@@ -797,6 +797,10 @@
     "campaignSwitch": "Activer ou désactiver {{name}}",
     "decoration": "Décoration",
     "shuffle": "Mélanger",
+    "density": "Densité",
+    "size": "Taille",
+    "smallest": "minimum",
+    "largest": "maximum",
     "decorations": {
       "none": "Aucune",
       "snow": "Neige",

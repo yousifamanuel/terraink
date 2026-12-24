@@ -793,6 +793,10 @@
     "campaignSwitch": "{{name}}のオン/オフ",
     "decoration": "デコレーション",
     "shuffle": "シャッフル",
+    "density": "密度",
+    "size": "サイズ",
+    "smallest": "最小",
+    "largest": "最大",
     "decorations": {
       "none": "なし",
       "snow": "雪",

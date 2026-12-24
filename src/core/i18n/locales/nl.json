@@ -795,6 +795,10 @@
     "campaignSwitch": "{{name}} aan- of uitzetten",
     "decoration": "Decoratie",
     "shuffle": "Schudden",
+    "density": "Dichtheid",
+    "size": "Grootte",
+    "smallest": "kleinste",
+    "largest": "grootste",
     "decorations": {
       "none": "Geen",
       "snow": "Sneeuw",

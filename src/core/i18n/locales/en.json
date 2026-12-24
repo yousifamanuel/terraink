@@ -795,6 +795,10 @@
     "campaignSwitch": "Turn {{name}} on or off",
     "decoration": "Decoration",
     "shuffle": "Shuffle",
+    "density": "Density",
+    "size": "Size",
+    "smallest": "smallest",
+    "largest": "largest",
     "decorations": {
       "none": "None",
       "snow": "Snow",

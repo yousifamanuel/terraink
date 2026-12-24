@@ -1,5 +1,5 @@
 import settings from "@/data/effects.json";
-import type { DecorationColors } from "./types";
+import type { DecorationColors, DecorationId } from "./types";
 
 /** Smallest and largest value; a number is picked in between. */
 export type Range = [min: number, max: number];
@@ -7,40 +7,61 @@ export type Range = [min: number, max: number];
 /** Light strings hang along the top edge or run around the whole map. */
 export type LightPlace = "top" | "around";
 
-/** Round dots at random spots. Count per design poster, radius in design units. */
-export interface DotSettings {
+/** Where pieces may sit: anywhere, or only near the top or near the edges. */
+export interface AreaSettings {
+  place: "all" | "top" | "around";
+  /** How far "top" and "around" reach in (share of the shorter side). */
+  depth: number;
+}
+
+/** Pieces spread over an area: how many per design poster, and their size. */
+export interface ScatterSettings {
   count: Range;
-  radius: Range;
+  /** Size at 100% in design units; the size slider sets the range around it. */
+  size: number;
+  area: AreaSettings;
+}
+
+export interface DotSettings extends ScatterSettings {
   opacity: Range;
   color: keyof DecorationColors;
 }
 
-/** Where a piece sits (shares of the inner area) and its size in design units. */
-export interface PlacedPiece {
-  x: number;
-  y: number;
-  size: number;
+/** Limits and start value of a slider, in percent. */
+interface SliderSettings<T> {
+  min: number;
+  max: number;
+  step: number;
+  default: T;
+}
+
+/** The sliders for a decoration, and the decorations that have them. */
+export interface DecorationControlSettings {
+  decorations: DecorationId[];
+  density: SliderSettings<number>;
+  size: SliderSettings<Range>;
 }
 
 /**
  * Every number the decorations are drawn with. Sizes are in design units
- * (the decorations were designed on a designWidth × designHeight poster);
- * `move` and `grow` set how far the shuffle may change a piece.
+ * (the decorations were designed on a designWidth × designHeight poster).
  */
 export interface DecorationSettings {
   designWidth: number;
   designHeight: number;
   colors: { shine: string; bulbs: string[] };
+  /** Spots tried per piece; the one farthest from its neighbors wins. */
+  spreadTries: number;
+  /** Space for one credit line in a bottom corner that loose pieces stay out of. */
+  credits: { keepFree: boolean; width: number; height: number; gap: number };
   snow: { seed: number; dots: DotSettings };
   snowflakes: {
     seed: number;
-    move: number;
-    grow: number;
     /** Line width as a share of the flake's size. */
     stroke: number;
     /** Side branches: where on the arm, how long, and their angle (radians). */
     branch: { at: number; length: number; turn: number };
-    flakes: PlacedPiece[];
+    flakes: ScatterSettings;
     dots: DotSettings;
   };
   snowCap: {
@@ -70,15 +91,17 @@ export interface DecorationSettings {
   };
   baubles: {
     seed: number;
-    move: number;
-    grow: number;
-    minThread: number;
+    /** Baubles per design poster width, and their radius at 100%. */
+    count: Range;
+    size: number;
+    /** Thread length. */
+    length: Range;
+    /** How far a bauble may leave its even spot (share of the spacing). */
+    jitter: number;
     thread: { width: number; opacity: number };
     cap: { width: number; height: number; gap: number };
     /** Highlight: offset and size as shares of the radius. */
     shine: { x: number; y: number; size: number; opacity: number };
-    /** `at`: share of the width; thread length and radius in design units. */
-    items: { at: number; thread: number; radius: number }[];
   };
   lights: {
     seed: number;
@@ -86,10 +109,12 @@ export interface DecorationSettings {
     place: LightPlace;
     /** Swag length and depth, and how far the wire sits from the edge. */
     strings: Record<LightPlace, { swagWidth: number; minSwags: number; sag: number; edge: number }>;
+    /** How far a swag may hang lower or higher. */
     sagGrow: number;
     bulbSpacing: number;
     minBulbs: number;
     bulbDrop: number;
+    /** How far the shuffle may move and resize a bulb. */
     move: number;
     grow: number;
     bulb: { width: number; height: number };
@@ -98,10 +123,7 @@ export interface DecorationSettings {
   };
   sparkles: {
     seed: number;
-    count: Range;
-    /** Share of the map height (from the top) the sparkles may use. */
-    area: number;
-    size: Range;
+    pieces: ScatterSettings;
     faintShare: number;
     faintOpacity: number;
   };
@@ -118,5 +140,6 @@ export interface BorderFillSettings {
   icing: { radius: number; rim: number; overlap: number; spacing: number };
 }
 
+export const DECORATION_CONTROLS = settings.controls as DecorationControlSettings;
 export const DECORATION_SETTINGS = settings.decorations as DecorationSettings;
 export const BORDER_FILL_SETTINGS = settings.borderFills as BorderFillSettings;

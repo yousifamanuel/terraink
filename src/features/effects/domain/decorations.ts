@@ -1,6 +1,20 @@
-import { EFFECT_UNITS, round, seededRandom } from "./effectSvg";
-import { DECORATION_SETTINGS as SET, type DotSettings, type LightPlace, type Range } from "./effectSettings";
-import type { DecorationColors, DecorationId, EffectRect } from "./types";
+import { EFFECT_UNITS, effectBox, round, seededRandom } from "./effectSvg";
+import {
+  DECORATION_CONTROLS,
+  DECORATION_SETTINGS as SET,
+  type AreaSettings,
+  type DotSettings,
+  type LightPlace,
+  type Range,
+  type ScatterSettings,
+} from "./effectSettings";
+import type {
+  DecorationArea,
+  DecorationColors,
+  DecorationId,
+  DecorationLook,
+  EffectRect,
+} from "./types";
 
 /** One design unit (see effectSettings) in effect units. */
 const U = EFFECT_UNITS / SET.designWidth;
@@ -21,9 +35,14 @@ function between(random: Random, [min, max]: Range): number {
   return min + random() * (max - min);
 }
 
+/** A generator of its own, so one layer's length never changes the next. */
+function branch(random: Random): Random {
+  return seededRandom(1 + Math.floor(random() * 2147483645));
+}
+
 /**
- * The one shuffle every decoration uses: moves a piece by up to `move` in
- * each direction and grows or shrinks it by up to `grow`, then hands it back.
+ * Moves a piece by up to `move` in each direction and grows or shrinks it by
+ * up to `grow`, then hands it back.
  */
 function shuffle<T extends Piece>(piece: T, random: Random, move: number, grow: number): T {
   const spread = () => random() * 2 - 1;
@@ -35,38 +54,113 @@ function shuffle<T extends Piece>(piece: T, random: Random, move: number, grow: 
   };
 }
 
-/** A count picked from the range, scaled from the design poster to this area. */
-function countFor(rect: EffectRect, perPoster: Range, random: Random): number {
-  return Math.round((between(random, perPoster) * rect.width * rect.height) / DESIGN_AREA);
+/** The rectangles that make up an area. */
+function areaRects(rect: EffectRect, { place, depth }: AreaSettings): EffectRect[] {
+  const { x, y, width, height } = rect;
+  const reach = Math.min(width, height) * depth;
+  if (place === "top") return [{ x, y, width, height: Math.min(height, reach) }];
+  const edge = Math.min(reach, width / 2, height / 2);
+  if (place === "all" || edge * 2 >= Math.min(width, height)) return [rect];
+  return [
+    { x, y, width, height: edge },
+    { x, y: y + height - edge, width, height: edge },
+    { x, y: y + edge, width: edge, height: height - edge * 2 },
+    { x: x + width - edge, y: y + edge, width: edge, height: height - edge * 2 },
+  ];
 }
 
-/** Round dots at random spots (snow, frost). */
-function dots(rect: EffectRect, random: Random, spec: DotSettings, colors: DecorationColors): string {
-  let out = "";
-  const count = countFor(rect, spec.count, random);
+const sizeOf = (rect: EffectRect) => rect.width * rect.height;
+
+/** Space between two pieces, edge to edge (negative when they overlap). */
+function gap(a: Piece, b: Piece): number {
+  return Math.hypot(a.x - b.x, a.y - b.y) - a.size - b.size;
+}
+
+/** Whether a piece reaches into a rectangle. */
+function touches({ x, y, size }: Piece, rect: EffectRect): boolean {
+  const dx = Math.max(rect.x - x, 0, x - rect.x - rect.width);
+  const dy = Math.max(rect.y - y, 0, y - rect.y - rect.height);
+  return Math.hypot(dx, dy) < size;
+}
+
+/**
+ * The one way loose pieces are placed. Each piece takes, out of a few random
+ * spots, the one farthest from the pieces before it, so they never bunch up:
+ * more pieces simply sit closer together. A higher density only adds pieces
+ * and a new size range only resizes them; one that would touch another piece
+ * (or one in `taken`) or a spot that stays free is left out.
+ */
+function scatter(
+  rect: DecorationArea,
+  random: Random,
+  spec: ScatterSettings,
+  look: DecorationLook,
+  taken: Piece[] = [],
+): Piece[] {
+  const rects = areaRects(rect, spec.area);
+  const area = rects.reduce((sum, part) => sum + sizeOf(part), 0);
+  const count = Math.round((between(random, spec.count) * look.density * area) / DESIGN_AREA);
+  // Distances wrap around the edges, or pieces would collect there.
+  const wrap = (distance: number, length: number) => Math.min(distance, length - distance);
+  const spots: { x: number; y: number }[] = [];
+  const pieces: Piece[] = [];
   for (let index = 0; index < count; index += 1) {
-    const x = rect.x + random() * rect.width;
-    const y = rect.y + random() * rect.height;
-    const radius = between(random, spec.radius) * U;
-    const alpha = between(random, spec.opacity);
-    out += `<circle cx="${round(x)}" cy="${round(y)}" r="${round(radius)}" fill="${colors[spec.color]}" opacity="${round(alpha * 100) / 100}"/>`;
+    let best = { x: rect.x, y: rect.y };
+    let bestDistance = -1;
+    for (let attempt = 0; attempt < SET.spreadTries; attempt += 1) {
+      let at = random() * area;
+      const part = rects.find((candidate) => (at -= sizeOf(candidate)) < 0) ?? rects[0];
+      const x = part.x + random() * part.width;
+      const y = part.y + random() * part.height;
+      let nearest = Infinity;
+      for (const spot of spots) {
+        const dx = wrap(Math.abs(spot.x - x), rect.width);
+        const dy = wrap(Math.abs(spot.y - y), rect.height);
+        nearest = Math.min(nearest, dx * dx + dy * dy);
+      }
+      if (nearest > bestDistance) [best, bestDistance] = [{ x, y }, nearest];
+    }
+    spots.push(best);
+    const piece = { ...best, size: spec.size * U * between(random, look.size) };
+    const fits =
+      [...taken, ...pieces].every((other) => gap(piece, other) >= 0) &&
+      !rect.keepFree?.some((spot) => touches(piece, spot));
+    if (fits) pieces.push(piece);
   }
-  return out;
+  return pieces;
+}
+
+/** Round dots spread over an area (snow, frost). */
+function dots(
+  rect: DecorationArea,
+  random: Random,
+  spec: DotSettings,
+  colors: DecorationColors,
+  look: DecorationLook,
+  taken?: Piece[],
+): string {
+  const shade = branch(random);
+  return scatter(rect, random, spec, look, taken)
+    .map(({ x, y, size }) => {
+      const alpha = Math.round(between(shade, spec.opacity) * 100) / 100;
+      return `<circle cx="${round(x)}" cy="${round(y)}" r="${round(size)}" fill="${colors[spec.color]}" opacity="${alpha}"/>`;
+    })
+    .join("");
 }
 
 /** Six arms with two small branches each. Size in effect units. */
 function snowflake(x: number, y: number, size: number, stroke: number, color: string): string {
-  const branch = SET.snowflakes.branch;
+  const twig = SET.snowflakes.branch;
   let d = "";
   for (let arm = 0; arm < 6; arm += 1) {
     const angle = (arm * Math.PI) / 3;
     const endX = x + Math.cos(angle) * size;
     const endY = y + Math.sin(angle) * size;
-    const midX = x + Math.cos(angle) * size * branch.at;
-    const midY = y + Math.sin(angle) * size * branch.at;
+    const midX = x + Math.cos(angle) * size * twig.at;
+    const midY = y + Math.sin(angle) * size * twig.at;
     d += `M${round(x)},${round(y)}L${round(endX)},${round(endY)}`;
-    for (const turn of [branch.turn, -branch.turn]) {
-      const length = size * branch.length;
+    for (const turn of [twig.turn, -twig.turn]) {
+      const length = size * twig.length;
       d += `M${round(midX)},${round(midY)}L${round(midX + Math.cos(angle + turn) * length)},${round(midY + Math.sin(angle + turn) * length)}`;
     }
   }
@@ -80,27 +174,28 @@ function sparkle(x: number, y: number, size: number): string {
   return `M${cx},${t}Q${cx},${cy} ${r},${cy}Q${cx},${cy} ${cx},${b}Q${cx},${cy} ${l},${cy}Q${cx},${cy} ${cx},${t}Z`;
 }
 
-function snow(rect: EffectRect, random: Random, colors: DecorationColors): string {
-  return dots(rect, random, SET.snow.dots, colors);
-}
+type Draw = (rect: DecorationArea, random: Random, colors: DecorationColors, look: DecorationLook) => string;
 
-function snowflakes(rect: EffectRect, random: Random, colors: DecorationColors): string {
+const snow: Draw = (rect, random, colors, look) => dots(rect, random, SET.snow.dots, colors, look);
+
+const snowflakes: Draw = (rect, random, colors, look) => {
   const spec = SET.snowflakes;
+  const [flakeRandom, dotRandom] = [branch(random), branch(random)];
+  const flakes = scatter(rect, flakeRandom, spec.flakes, look);
   return (
-    spec.flakes
-      .map((flake) => ({
-        x: rect.x + flake.x * rect.width,
-        y: rect.y + flake.y * rect.height,
-        size: flake.size * U,
-      }))
-      .map((flake) => shuffle(flake, random, spec.move * U, spec.grow))
-      .map((flake) => snowflake(flake.x, flake.y, flake.size, flake.size * spec.stroke, colors.snow))
-      .join("") + dots(rect, random, spec.dots, colors)
+    flakes
+      .map(({ x, y, size }) => snowflake(x, y, size, size * spec.stroke, colors.snow))
+      .join("") + dots(rect, dotRandom, spec.dots, colors, look, flakes)
   );
-}
+};
 
 /** A layer of snow along the top edge with pointed icicles hanging from it. */
-function snowCap(rect: EffectRect, random: Random, colors: DecorationColors): string {
+function snowCap(
+  rect: DecorationArea,
+  random: Random,
+  colors: DecorationColors,
+  look: DecorationLook,
+): string {
   const spec = SET.snowCap;
   const { x, y, width } = rect;
   // Soft, low mounds: a curve through the middles between uneven points.
@@ -143,7 +238,7 @@ function snowCap(rect: EffectRect, random: Random, colors: DecorationColors): st
   // Always the shine color, with a faint edge so it also shows on a light map.
   const { shine } = SET.colors;
   return (
-    dots(rect, random, spec.dots, colors) +
+    dots(rect, random, spec.dots, colors, look) +
     `<path d="${snowLayer}${icicles}" fill="none" stroke="${colors.ink}" stroke-opacity="${spec.edge.opacity}" stroke-width="${round(spec.edge.width * U)}" stroke-linejoin="round"/>` +
     `<path d="${icicles}" fill="${shine}"/>` +
     `<path d="${shade}" fill="${colors.ink}" opacity="${ice.shade}"/>` +
@@ -152,32 +247,42 @@ function snowCap(rect: EffectRect, random: Random, colors: DecorationColors): st
 }
 
 /** Baubles on threads of different lengths, hanging from the top edge. */
-function baubles(rect: EffectRect, random: Random, colors: DecorationColors): string {
+const baubles: Draw = (rect, random, colors, look) => {
   const spec = SET.baubles;
   const { x, y, width } = rect;
   const shades = [colors.accent, colors.ink];
-  let out = "";
-  spec.items.forEach((item, index) => {
-    // x: where the thread hangs, y: its length, size: the bauble's radius.
-    const piece = shuffle(
-      { x: x + item.at * width, y: item.thread * U, size: item.radius * U },
-      random,
-      spec.move * U,
-      spec.grow,
-    );
-    const at = piece.x;
-    const length = Math.max(spec.minThread * U, piece.y);
-    const radius = piece.size;
-    const capTop = y + length - U;
-    const center = y + length + spec.cap.gap * U + radius;
-    out +=
-      `<line x1="${round(at)}" y1="${round(y)}" x2="${round(at)}" y2="${round(y + length)}" stroke="${colors.ink}" stroke-width="${round(spec.thread.width * U)}" opacity="${spec.thread.opacity}"/>` +
-      `<rect x="${round(at - (spec.cap.width / 2) * U)}" y="${round(capTop)}" width="${round(spec.cap.width * U)}" height="${round(spec.cap.height * U)}" fill="${colors.ink}"/>` +
-      `<circle cx="${round(at)}" cy="${round(center)}" r="${round(radius)}" fill="${shades[index % shades.length]}"/>` +
-      `<circle cx="${round(at - radius * spec.shine.x)}" cy="${round(center - radius * spec.shine.y)}" r="${round(radius * spec.shine.size)}" fill="${SET.colors.shine}" opacity="${spec.shine.opacity}"/>`;
-  });
-  return out;
-}
+  const perWidth = (between(random, spec.count) * width) / (SET.designWidth * U);
+  const count = Math.max(1, Math.round(perWidth * look.density));
+  const slot = width / count;
+  const drop = SET.baubles.cap.gap * U;
+  const placed: (Piece & { color: string })[] = [];
+  for (let index = 0; index < count; index += 1) {
+    const at = x + slot * (index + 0.5 + (random() - 0.5) * spec.jitter);
+    const size = spec.size * U * between(random, look.size);
+    // Of a few thread lengths, the one that keeps most distance.
+    let best: Piece | null = null;
+    let bestGap = -Infinity;
+    for (let attempt = 0; attempt < SET.spreadTries; attempt += 1) {
+      const piece = { x: at, y: y + between(random, spec.length) * U + drop + size, size };
+      const nearest = Math.min(...placed.slice(-SET.spreadTries).map((other) => gap(piece, other)), width);
+      if (nearest > bestGap) [best, bestGap] = [piece, nearest];
+    }
+    if (best && bestGap >= 0) placed.push({ ...best, color: shades[index % shades.length] });
+  }
+  // Longest thread first, so no thread crosses a bauble in front of it.
+  return placed
+    .sort((a, b) => b.y - a.y)
+    .map(({ x: at, y: center, size, color }) => {
+      const end = center - size - drop;
+      return (
+        `<line x1="${round(at)}" y1="${round(y)}" x2="${round(at)}" y2="${round(end)}" stroke="${colors.ink}" stroke-width="${round(spec.thread.width * U)}" opacity="${spec.thread.opacity}"/>` +
+        `<rect x="${round(at - (spec.cap.width / 2) * U)}" y="${round(end - U)}" width="${round(spec.cap.width * U)}" height="${round(spec.cap.height * U)}" fill="${colors.ink}"/>` +
+        `<circle cx="${round(at)}" cy="${round(center)}" r="${round(size)}" fill="${color}"/>` +
+        `<circle cx="${round(at - size * spec.shine.x)}" cy="${round(center - size * spec.shine.y)}" r="${round(size * spec.shine.size)}" fill="${SET.colors.shine}" opacity="${spec.shine.opacity}"/>`
+      );
+    })
+    .join("");
+};
 
 /** One side a light string runs along, and the direction its swags hang in. */
 interface LightSide {
@@ -245,25 +350,20 @@ function lights(rect: EffectRect, random: Random, colors: DecorationColors): str
   );
 }
 
-/** Twinkles scattered over the map (`area`: share of the height from the top). */
-function sparkles(rect: EffectRect, random: Random, colors: DecorationColors): string {
+/** Twinkles spread over the map, some of them faint. */
+const sparkles: Draw = (rect, random, colors, look) => {
   const spec = SET.sparkles;
+  const faintRandom = branch(random);
   let d = "";
   let faint = "";
-  const count = countFor(rect, spec.count, random);
-  for (let index = 0; index < count; index += 1) {
-    const shape = sparkle(
-      rect.x + random() * rect.width,
-      rect.y + random() * rect.height * spec.area,
-      between(random, spec.size) * U,
-    );
-    if (random() < spec.faintShare) faint += shape;
-    else d += shape;
+  for (const { x, y, size } of scatter(rect, random, spec.pieces, look)) {
+    if (faintRandom() < spec.faintShare) faint += sparkle(x, y, size);
+    else d += sparkle(x, y, size);
   }
   return `<path d="${d}" fill="${colors.ink}"/><path d="${faint}" fill="${colors.ink}" opacity="${spec.faintOpacity}"/>`;
-}
+};
 
-const DRAW: Record<Exclude<DecorationId, "none">, typeof snow> = {
+const DRAW: Record<Exclude<DecorationId, "none">, Draw> = {
   snow,
   snowflakes,
   snowCap,
@@ -272,19 +372,64 @@ const DRAW: Record<Exclude<DecorationId, "none">, typeof snow> = {
   sparkles,
 };
 
+/** Whether the density and size sliders change this decoration. */
+export function hasDecorationControls(id: DecorationId): boolean {
+  return DECORATION_CONTROLS.decorations.includes(id);
+}
+
+/** Slider values in percent as factors; unreadable ones fall back to the default. */
+export function decorationLook(density: number, sizeMin: number, sizeMax: number): DecorationLook {
+  const factor = (value: number, limits: { min: number; max: number }, fallback: number) =>
+    Math.min(limits.max, Math.max(limits.min, Number.isFinite(value) ? value : fallback)) / 100;
+  const { density: d, size: s } = DECORATION_CONTROLS;
+  const small = factor(sizeMin, s, s.default[0]);
+  return {
+    density: factor(density, d, d.default),
+    size: [small, Math.max(small, factor(sizeMax, s, s.default[1]))],
+  };
+}
+
+/**
+ * The corners the credits sit in, `marginX` and `marginY` (shares of the width
+ * and height) away from the poster edges; none when the setting is off.
+ */
+export function creditSpots(aspect: number, marginX: number, marginY: number): EffectRect[] {
+  const { keepFree, width, height, gap: space } = SET.credits;
+  if (!keepFree) return [];
+  const box = effectBox(aspect);
+  const spot = { width: (width + space * 2) * U, height: (height + space * 2) * U };
+  const y = box.height * (1 - marginY) - (height + space) * U;
+  return [
+    { x: box.width * marginX - space * U, y, ...spot },
+    { x: box.width * (1 - marginX) - (width + space) * U, y, ...spot },
+  ];
+}
+
+const DEFAULT_LOOK = decorationLook(
+  DECORATION_CONTROLS.density.default,
+  ...DECORATION_CONTROLS.size.default,
+);
+
 /**
  * Shapes for a decoration, in effect units, clipped to `rect` (the area
  * inside the border). "none" draws nothing. A new `seed` shuffles where the
  * pieces sit and how big they are; each decoration adds its own base seed.
+ * `look` holds the density and the size range where the decoration has them.
  */
 export function buildDecoration(
   id: DecorationId,
-  rect: EffectRect,
+  rect: DecorationArea,
   colors: DecorationColors,
   seed = 0,
+  look = DEFAULT_LOOK,
 ): string {
   if (id === "none" || !DRAW[id] || rect.width <= 0 || rect.height <= 0) return "";
-  const shapes = DRAW[id](rect, seededRandom(SET[id].seed + seed), colors);
+  const shapes = DRAW[id](
+    rect,
+    seededRandom(SET[id].seed + seed),
+    colors,
+    hasDecorationControls(id) ? look : DEFAULT_LOOK,
+  );
   return (
     `<clipPath id="fx-clip"><rect x="${round(rect.x)}" y="${round(rect.y)}" width="${round(rect.width)}" height="${round(rect.height)}"/></clipPath>` +
     `<g clip-path="url(#fx-clip)">${shapes}</g>`

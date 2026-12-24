@@ -75,6 +75,10 @@ export interface PosterForm {
   decoration: DecorationId;
   /** Shuffle seed for the decoration. */
   decorationSeed: number;
+  /** Number of pieces, and their smallest and largest size, in % of the normal. */
+  decorationDensity: string;
+  decorationSizeMin: string;
+  decorationSizeMax: string;
   /** Title / subtitle size in % of default, text block offset in % of height. */
   titleSize: string;
   subtitleSize: string;

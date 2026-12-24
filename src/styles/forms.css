@@ -5190,6 +5190,80 @@ button.theme-category-tab.has-color::before {
   margin-bottom: 14px;
 }
 
+/* Slider with two dots: two inputs share one track, only the dots take clicks. */
+.range-slider {
+  --slider-track: rgba(146, 176, 200, 0.22);
+  --slider-blue: #3d9cc4;
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 20px;
+}
+
+@supports (color: hsl(from red h s l)) {
+  .range-slider {
+    --slider-track: hsl(from rgba(146, 176, 200, 0.22) var(--app-text-hue, calc(h + var(--app-hue-shift, 0))) var(--app-text-s, calc(s * var(--app-sat, 1))) l / alpha);
+    --slider-blue: hsl(from #3d9cc4 calc(h + var(--app-hue-shift, 0)) calc(s * var(--app-sat, 1)) l / alpha);
+  }
+}
+
+.range-slider::before {
+  content: "";
+  position: absolute;
+  inset: 8px 0;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--slider-track) var(--range-low),
+    var(--slider-blue) var(--range-low),
+    var(--slider-blue) var(--range-high),
+    var(--slider-track) var(--range-high)
+  );
+}
+
+.range-slider-input {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.range-slider-input.is-front {
+  z-index: 1;
+}
+
+.range-slider-input::-webkit-slider-runnable-track {
+  background: none;
+}
+
+.range-slider-input::-moz-range-track,
+.range-slider-input::-moz-range-progress {
+  background: none;
+}
+
+.range-slider-input::-webkit-slider-thumb {
+  pointer-events: auto;
+}
+
+.range-slider-input::-moz-range-thumb {
+  pointer-events: auto;
+}
+
+.range-slider-input:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--slider-blue);
+  outline-offset: 2px;
+}
+
+.range-slider-input:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--slider-blue);
+  outline-offset: 2px;
+}
+
+.effects-sliders {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+
 /* New spots and sizes for the decoration's pieces. */
 button.effects-shuffle {
   display: flex;

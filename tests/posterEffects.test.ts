@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { buildBorderFill } from "@/features/effects/domain/borderFills";
-import { buildDecoration } from "@/features/effects/domain/decorations";
+import { buildDecoration, creditSpots, decorationLook } from "@/features/effects/domain/decorations";
 import { effectBox, effectSvgDocument, innerRect } from "@/features/effects/domain/effectSvg";
 import { borderFillColors } from "@/features/effects/domain/posterEffects";
 import type { ResolvedTheme } from "@/features/theme/domain/types";
@@ -40,6 +40,66 @@ describe("poster effects", () => {
       expect(shuffled).not.toBe(buildDecoration(id, rect, colors));
       expect(buildDecoration(id, rect, colors, 4242)).toBe(shuffled);
     }
+  });
+
+  const circles = (svg: string) =>
+    [...svg.matchAll(/<circle cx="([\d.]+)" cy="([\d.]+)" r="([\d.]+)"/g)].map((match) =>
+      match.slice(1).map(Number),
+    );
+
+  test("density adds pieces, the size range sets how big they are", () => {
+    const rect = innerRect(portrait, 0);
+    const snow = (density: number, min: number, max: number) =>
+      circles(buildDecoration("snow", rect, colors, 0, decorationLook(density, min, max)));
+    const few = snow(50, 50, 50);
+    const many = snow(200, 50, 50);
+    expect(many.length).toBeGreaterThan(few.length * 3);
+    // The pieces already there stay where they are.
+    expect(many.slice(0, 5)).toEqual(few.slice(0, 5));
+    expect(new Set(few.map(([, , r]) => r)).size).toBe(1);
+    const sizes = snow(100, 50, 200).map(([, , r]) => r);
+    expect(Math.max(...sizes)).toBeGreaterThan(Math.min(...sizes) * 2);
+  });
+
+  test("pieces never overlap, even many large ones", () => {
+    const dots = circles(
+      buildDecoration("snow", innerRect(portrait, 0), colors, 7, decorationLook(300, 300, 300)),
+    );
+    for (const [index, [x, y, r]] of dots.entries()) {
+      for (const [ox, oy, or] of dots.slice(index + 1)) {
+        expect(Math.hypot(x - ox, y - oy)).toBeGreaterThan(r + or - 0.3);
+      }
+    }
+  });
+
+  test("loose pieces stay off the credits", () => {
+    const keepFree = creditSpots(portrait, 0.032, 0.032);
+    expect(keepFree.length).toBe(2);
+    const draw = (free: typeof keepFree) =>
+      circles(
+        buildDecoration(
+          "snow",
+          { ...innerRect(portrait, 0), keepFree: free },
+          colors,
+          7,
+          decorationLook(300, 100, 300),
+        ),
+      );
+    const covers = ([x, y, r]: number[]) =>
+      keepFree.some(
+        (spot) =>
+          x + r > spot.x + 1 && x - r < spot.x + spot.width - 1 &&
+          y > spot.y && y < spot.y + spot.height,
+      );
+    expect(draw([]).some(covers)).toBe(true);
+    expect(draw(keepFree).some(covers)).toBe(false);
+  });
+
+  test("slider values outside the limits are pulled back in", () => {
+    expect(decorationLook(NaN, NaN, NaN)).toEqual(decorationLook(100, 50, 150));
+    const look = decorationLook(9999, 200, 100);
+    expect(look.density).toBe(3);
+    expect(look.size).toEqual([2, 2]);
   });
 
   test("border patterns need a border and a pattern", () => {

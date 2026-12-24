@@ -12,6 +12,9 @@ export interface CampaignPosterSettings {
   textGlow?: boolean;
   roadGlow?: boolean;
   decoration?: DecorationId;
+  decorationDensity?: number;
+  decorationSizeMin?: number;
+  decorationSizeMax?: number;
   showBorder?: boolean;
   borderWidth?: number;
   borderFill?: BorderFillId;
@@ -85,6 +88,9 @@ function parsePosterSettings(raw: unknown): CampaignPosterSettings {
     textGlow: asOptionalBoolean(data.textGlow),
     roadGlow: asOptionalBoolean(data.roadGlow),
     decoration: isDecorationId(data.decoration) ? data.decoration : undefined,
+    decorationDensity: asOptionalPercent(data.decorationDensity),
+    decorationSizeMin: asOptionalPercent(data.decorationSizeMin),
+    decorationSizeMax: asOptionalPercent(data.decorationSizeMax),
     showBorder: asOptionalBoolean(data.showBorder),
     borderWidth: asOptionalPercent(data.borderWidth),
     borderFill: isBorderFillId(data.borderFill) ? data.borderFill : undefined,

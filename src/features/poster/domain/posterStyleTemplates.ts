@@ -1,8 +1,11 @@
+import { decorationLook } from "@/features/effects/domain/decorations";
+import { DECORATION_CONTROLS } from "@/features/effects/domain/effectSettings";
 import {
   isBorderFillId,
   isDecorationId,
   type BorderFillId,
   type DecorationId,
+  type DecorationLook,
 } from "@/features/effects/domain/types";
 
 export type PosterTextAlign = "left" | "center" | "right";
@@ -100,6 +103,8 @@ export interface PosterStyleTemplate {
   decoration: DecorationId;
   /** Shuffle seed for the decoration. */
   decorationSeed: number;
+  /** Density and size range of the decoration's pieces. */
+  decorationLook: DecorationLook;
 }
 
 /** Where the title block sits on the poster. */
@@ -125,6 +130,11 @@ export interface PosterLayoutOptions {
   decoration: DecorationId;
   /** Shuffle seed: a new number moves and resizes the decoration's pieces. */
   decorationSeed: number;
+  /** How many pieces the decoration has, in % of the default. */
+  decorationDensity: number;
+  /** Smallest and largest piece, in % of the normal size. */
+  decorationSizeMin: number;
+  decorationSizeMax: number;
   /** Title and subtitle size in % of the default. */
   titleSize: number;
   subtitleSize: number;
@@ -152,6 +162,9 @@ export const DEFAULT_POSTER_LAYOUT: PosterLayoutOptions = {
   borderFill: "plain",
   decoration: "none",
   decorationSeed: 0,
+  decorationDensity: DECORATION_CONTROLS.density.default,
+  decorationSizeMin: DECORATION_CONTROLS.size.default[0],
+  decorationSizeMax: DECORATION_CONTROLS.size.default[1],
   titleSize: 100,
   subtitleSize: 100,
   textOffset: 0,
@@ -322,6 +335,9 @@ export function buildPosterLayout(
     borderFill,
     decoration,
     decorationSeed,
+    decorationDensity,
+    decorationSizeMin,
+    decorationSizeMax,
     titleSize,
     subtitleSize,
     textOffset,
@@ -408,5 +424,6 @@ export function buildPosterLayout(
     attribution: { margin: marginX, marginY, side: "split" },
     decoration: isDecorationId(decoration) ? decoration : "none",
     decorationSeed: Number.isFinite(decorationSeed) ? decorationSeed : 0,
+    decorationLook: decorationLook(decorationDensity, decorationSizeMin, decorationSizeMax),
   };
 }

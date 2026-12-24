@@ -1,4 +1,27 @@
 {
+  "controls": {
+    "decorations": [
+      "snow",
+      "snowflakes",
+      "baubles",
+      "sparkles"
+    ],
+    "density": {
+      "min": 20,
+      "max": 300,
+      "step": 10,
+      "default": 100
+    },
+    "size": {
+      "min": 20,
+      "max": 300,
+      "step": 10,
+      "default": [
+        50,
+        150
+      ]
+    }
+  },
   "decorations": {
     "designWidth": 300,
     "designHeight": 400,
@@ -11,17 +34,25 @@
         "#5AA8FF"
       ]
     },
+    "spreadTries": 8,
+    "credits": {
+      "keepFree": true,
+      "width": 40,
+      "height": 5,
+      "gap": 2
+    },
     "snow": {
       "seed": 97,
       "dots": {
         "count": [
-          130,
-          210
+          90,
+          130
         ],
-        "radius": [
-          0.5,
-          2.4
-        ],
+        "size": 1.4,
+        "area": {
+          "place": "all",
+          "depth": 1
+        },
         "opacity": [
           0.45,
           0.95
@@ -30,76 +61,34 @@
       }
     },
     "snowflakes": {
-      "seed": 211,
-      "move": 14,
-      "grow": 0.3,
+      "seed": 808,
       "stroke": 0.075,
       "branch": {
         "at": 0.55,
         "length": 0.3,
         "turn": 0.5
       },
-      "flakes": [
-        {
-          "x": 0.06,
-          "y": 0.045,
-          "size": 34
-        },
-        {
-          "x": 0.947,
-          "y": 0.065,
-          "size": 26
-        },
-        {
-          "x": 0.5,
-          "y": 0.1,
-          "size": 10
-        },
-        {
-          "x": 0.2,
-          "y": 0.28,
-          "size": 14
-        },
-        {
-          "x": 0.78,
-          "y": 0.34,
-          "size": 18
-        },
-        {
-          "x": 0.46,
-          "y": 0.5,
-          "size": 12
-        },
-        {
-          "x": 0.133,
-          "y": 0.62,
-          "size": 12
-        },
-        {
-          "x": 0.873,
-          "y": 0.75,
-          "size": 16
-        },
-        {
-          "x": 0.3,
-          "y": 0.88,
-          "size": 14
-        },
-        {
-          "x": 0.68,
-          "y": 0.93,
-          "size": 10
+      "flakes": {
+        "count": [
+          14,
+          20
+        ],
+        "size": 9,
+        "area": {
+          "place": "all",
+          "depth": 1
         }
-      ],
+      },
       "dots": {
         "count": [
           30,
-          70
+          50
         ],
-        "radius": [
-          0.5,
-          1.6
-        ],
+        "size": 1,
+        "area": {
+          "place": "all",
+          "depth": 1
+        },
         "opacity": [
           0.45,
           0.95
@@ -139,12 +128,13 @@
       "dots": {
         "count": [
           40,
-          80
+          60
         ],
-        "radius": [
-          0.5,
-          1.8
-        ],
+        "size": 1.1,
+        "area": {
+          "place": "all",
+          "depth": 1
+        },
         "opacity": [
           0.25,
           0.5
@@ -154,9 +144,16 @@
     },
     "baubles": {
       "seed": 401,
-      "move": 10,
-      "grow": 0.25,
-      "minThread": 16,
+      "count": [
+        6,
+        8
+      ],
+      "size": 11,
+      "length": [
+        24,
+        84
+      ],
+      "jitter": 0.5,
       "thread": {
         "width": 0.8,
         "opacity": 0.8
@@ -171,44 +168,7 @@
         "y": 0.4,
         "size": 0.28,
         "opacity": 0.55
-      },
-      "items": [
-        {
-          "at": 0.07,
-          "thread": 28,
-          "radius": 8
-        },
-        {
-          "at": 0.19,
-          "thread": 56,
-          "radius": 11
-        },
-        {
-          "at": 0.33,
-          "thread": 84,
-          "radius": 14
-        },
-        {
-          "at": 0.5,
-          "thread": 42,
-          "radius": 8
-        },
-        {
-          "at": 0.65,
-          "thread": 70,
-          "radius": 11
-        },
-        {
-          "at": 0.8,
-          "thread": 28,
-          "radius": 14
-        },
-        {
-          "at": 0.93,
-          "thread": 56,
-          "radius": 8
-        }
-      ]
+      }
     },
     "lights": {
       "seed": 503,
@@ -249,15 +209,17 @@
     },
     "sparkles": {
       "seed": 601,
-      "count": [
-        18,
-        36
-      ],
-      "area": 1,
-      "size": [
-        2,
-        8
-      ],
+      "pieces": {
+        "count": [
+          20,
+          30
+        ],
+        "size": 5,
+        "area": {
+          "place": "all",
+          "depth": 1
+        }
+      },
       "faintShare": 0.4,
       "faintOpacity": 0.55
     }

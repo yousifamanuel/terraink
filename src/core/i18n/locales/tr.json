@@ -795,6 +795,10 @@
     "campaignSwitch": "{{name}} aç veya kapat",
     "decoration": "Süsleme",
     "shuffle": "Karıştır",
+    "density": "Yoğunluk",
+    "size": "Boyut",
+    "smallest": "en küçük",
+    "largest": "en büyük",
     "decorations": {
       "none": "Yok",
       "snow": "Kar",

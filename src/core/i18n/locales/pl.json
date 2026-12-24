@@ -799,6 +799,10 @@
     "campaignSwitch": "Włącz lub wyłącz {{name}}",
     "decoration": "Dekoracja",
     "shuffle": "Losuj",
+    "density": "Gęstość",
+    "size": "Rozmiar",
+    "smallest": "najmniejszy",
+    "largest": "największy",
     "decorations": {
       "none": "Brak",
       "snow": "Śnieg",

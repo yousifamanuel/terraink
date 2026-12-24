@@ -34,6 +34,13 @@ export interface DecorationColors {
   accent: string;
 }
 
+/** What the density and size sliders set, as factors (1 = 100%). */
+export interface DecorationLook {
+  density: number;
+  /** Every piece gets a random size between these two. */
+  size: [min: number, max: number];
+}
+
 /** Border colors a pattern is painted in. */
 export interface BorderFillColors {
   /** The band's own color. */
@@ -48,6 +55,11 @@ export interface EffectRect {
   y: number;
   width: number;
   height: number;
+}
+
+/** Where a decoration is drawn, and the spots in it that stay free. */
+export interface DecorationArea extends EffectRect {
+  keepFree?: EffectRect[];
 }
 
 /** Relative brightness 0–1 of a #rgb / #rrggbb color (0.5 if unreadable). */
