@@ -2,6 +2,8 @@ import { describe, expect, test } from "bun:test";
 import { buildBorderFill } from "@/features/effects/domain/borderFills";
 import { buildDecoration } from "@/features/effects/domain/decorations";
 import { effectBox, effectSvgDocument, innerRect } from "@/features/effects/domain/effectSvg";
+import { borderFillColors } from "@/features/effects/domain/posterEffects";
+import type { ResolvedTheme } from "@/features/theme/domain/types";
 import { DECORATIONS } from "@/features/effects/domain/types";
 
 const colors = { snow: "#FFFFFF", ink: "#F2F6FB", accent: "#C8202F" };
@@ -50,6 +52,16 @@ describe("poster effects", () => {
       buildBorderFill("candyStripes", portrait, inset, fill).split("</defs>")[0];
     expect(pattern(0.12)).toBe(pattern(0.04));
     expect(buildBorderFill("icing", portrait, 0.04, fill)).toContain("<circle");
+  });
+
+  test("a pattern stays visible when border and line have one color", () => {
+    const theme = (border: string, borderLine: string) =>
+      ({ ui: { bg: "#FFFFFF", text: "#000000", border, borderLine } }) as ResolvedTheme;
+    expect(borderFillColors(theme("#FFFFFF", "#D0121F")).pattern).toBe("#D0121F");
+    expect(borderFillColors(theme("#D0121F", "#d0121f"))).toEqual({
+      base: "#D0121F",
+      pattern: "#FFFFFF",
+    });
   });
 
   test("an export document carries its pixel size", () => {

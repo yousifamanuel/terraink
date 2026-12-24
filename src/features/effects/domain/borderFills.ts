@@ -26,30 +26,39 @@ function dotsAlong(from: number, to: number, step: number): number[] {
   return Array.from({ length: count + 1 }, (_, index) => from + ((to - from) * index) / count);
 }
 
-/** Piped icing: round dots running around the poster in the middle of the band. */
+/**
+ * Icing on a cookie: solid from the map outward, ending in a wavy edge of
+ * round bumps with the band's own color showing outside of it.
+ */
 function icing(width: number, height: number, inset: number, colors: BorderFillColors): string {
   const radius = inset * SET.icing.radius;
   const step = radius * 2 * SET.icing.spacing;
-  const middle = inset / 2;
-  const left = middle;
-  const right = width - middle;
-  const top = middle;
-  const bottom = height - middle;
-  const dots: string[] = [];
-  const dot = (x: number, y: number) =>
-    dots.push(`<circle cx="${round(x)}" cy="${round(y)}" r="${round(radius)}"/>`);
-  for (const x of dotsAlong(left, right, step)) {
-    dot(x, top);
-    dot(x, bottom);
+  // Centers of the bumps; everything inside this line is filled.
+  const line = inset * SET.icing.rim + radius;
+  const right = width - line;
+  const bottom = height - line;
+  const bumps: string[] = [];
+  const bump = (x: number, y: number) =>
+    bumps.push(`<circle cx="${round(x)}" cy="${round(y)}" r="${round(radius)}"/>`);
+  for (const x of dotsAlong(line, right, step)) {
+    bump(x, line);
+    bump(x, bottom);
   }
   // Corners are already drawn by the top and bottom rows.
-  for (const y of dotsAlong(top, bottom, step).slice(1, -1)) {
-    dot(left, y);
-    dot(right, y);
+  for (const y of dotsAlong(line, bottom, step).slice(1, -1)) {
+    bump(line, y);
+    bump(right, y);
   }
+  const [l, r, t, b] = [line, right, line, bottom].map(round);
+  // A little past the band, so the icing and the border line become one.
+  const inner = inset * (1 + SET.icing.overlap);
+  const i = round(inner);
   return (
     `<path d="${bandPath(width, height, inset)}" fill="${colors.base}" fill-rule="evenodd"/>` +
-    `<g fill="${colors.pattern}">${dots.join("")}</g>`
+    `<clipPath id="fx-band"><path d="${bandPath(width, height, inner)}" clip-rule="evenodd"/></clipPath>` +
+    `<g fill="${colors.pattern}" clip-path="url(#fx-band)">` +
+    `<path d="M${l},${t}H${r}V${b}H${l}Z M${i},${i}V${round(height - inner)}H${round(width - inner)}V${i}Z" fill-rule="evenodd"/>` +
+    `${bumps.join("")}</g>`
   );
 }
 

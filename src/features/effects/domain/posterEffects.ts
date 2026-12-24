@@ -22,6 +22,17 @@ export interface PosterEffectsInput {
   pixelSize?: { width: number; height: number };
 }
 
+/**
+ * The pattern has the color of the border line. On a border of that same
+ * color it would not show, so it takes the background color there.
+ */
+export function borderFillColors(theme: ResolvedTheme): BorderFillColors {
+  const base = getThemeColorByPath(theme, "ui.border");
+  const line = getThemeColorByPath(theme, "ui.borderLine");
+  const isSame = base.toLowerCase() === line.toLowerCase();
+  return { base, pattern: isSame ? getThemeColorByPath(theme, "ui.bg") : line };
+}
+
 /** Effects input for a poster template; the preview and exports share it. */
 export function posterEffectsInput(
   template: PosterStyleTemplate,
@@ -36,10 +47,7 @@ export function posterEffectsInput(
     inset: template.frame.type === "none" ? 0 : template.frame.inset,
     aspect,
     theme,
-    borderColors: {
-      base: getThemeColorByPath(theme, "ui.border"),
-      pattern: getThemeColorByPath(theme, "ui.borderLine"),
-    },
+    borderColors: borderFillColors(theme),
     pixelSize,
   };
 }

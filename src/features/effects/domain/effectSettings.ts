@@ -110,8 +110,12 @@ export interface DecorationSettings {
 export interface BorderFillSettings {
   /** Stripe repeat in effect units, whatever the border width, and the angle in degrees. */
   candyStripes: { period: number; angle: number };
-  /** Dot radius as a share of the border width, and the gap as a share of the diameter. */
-  icing: { radius: number; spacing: number };
+  /**
+   * Bump radius, the uncovered outer rim and how far the icing reaches past
+   * the band as shares of the border width; the distance between bumps as a
+   * share of their diameter.
+   */
+  icing: { radius: number; rim: number; overlap: number; spacing: number };
 }
 
 export const DECORATION_SETTINGS = settings.decorations as DecorationSettings;

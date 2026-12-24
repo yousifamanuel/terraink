@@ -269,7 +269,9 @@
     },
     "icing": {
       "radius": 0.3,
-      "spacing": 1.15
+      "rim": 0.14,
+      "overlap": 0.06,
+      "spacing": 0.9
     }
   }
 }
