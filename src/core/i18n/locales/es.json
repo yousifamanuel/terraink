@@ -613,6 +613,8 @@
       "language": "Idioma",
       "startupWindow": "Ventana de lugar",
       "startupWindowHint": "Pedir un lugar cada vez que se abre la app.",
+      "layoutAnimation": "Animación de formato",
+      "layoutAnimationHint": "Animar el póster al cambiar de formato.",
       "note": "Estos son los valores que se usan al cargar la app. Toca <strong>Guardar ajustes</strong> para guardar tu póster actual (tema, formato, fuente) como valores predeterminados. Se guardan localmente en este dispositivo.",
       "defaultFont": "Por defecto (Space Grotesk)",
       "savedThemeLabel": "{{name}} (guardado)",

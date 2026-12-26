@@ -611,6 +611,8 @@
       "language": "Dil",
       "startupWindow": "Konum penceresi",
       "startupWindowHint": "Uygulama her açıldığında bir yer sor.",
+      "layoutAnimation": "Düzen animasyonu",
+      "layoutAnimationHint": "Düzen değişince posteri canlandır.",
       "note": "Bunlar uygulama açılırken kullanılan değerlerdir. Mevcut poster düzeninizi (tema, düzen, yazı tipi) varsayılan olarak almak için <strong>Ayarları kaydet</strong> düğmesine dokunun. Bu cihazda yerel olarak saklanır.",
       "defaultFont": "Varsayılan (Space Grotesk)",
       "savedThemeLabel": "{{name}} (kayıtlı)",

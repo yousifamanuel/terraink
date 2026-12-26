@@ -613,6 +613,8 @@
       "language": "Langue",
       "startupWindow": "Fenêtre de lieu",
       "startupWindowHint": "Demander un lieu à chaque ouverture de l'app.",
+      "layoutAnimation": "Animation du format",
+      "layoutAnimationHint": "Animer le poster quand le format change.",
       "note": "Ces valeurs sont utilisées au chargement de l’app. Touchez <strong>Enregistrer les réglages</strong> pour définir votre affiche actuelle (thème, format, police) comme valeurs par défaut. Enregistré localement sur cet appareil.",
       "defaultFont": "Par défaut (Space Grotesk)",
       "savedThemeLabel": "{{name}} (enregistré)",

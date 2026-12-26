@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, type RefObject } from "react";
 import { POSTER_FORMAT_TRANSITION_MS } from "@/core/config";
+import { loadLayoutAnimationEnabled } from "@/core/services";
 
 interface Size {
   width: number;
@@ -65,7 +66,8 @@ export function usePosterFrameSize(
     const isSameSize =
       !from ||
       (Math.abs(from.width - to.width) < 1 && Math.abs(from.height - to.height) < 1);
-    if (isSameSize || !stage || !to.width || !to.height || prefersReducedMotion()) return;
+    if (isSameSize || !stage || !to.width || !to.height) return;
+    if (!loadLayoutAnimationEnabled() || prefersReducedMotion()) return;
 
     // The map fills the frame inside its border.
     const borderX = frame.offsetWidth - frame.clientWidth;

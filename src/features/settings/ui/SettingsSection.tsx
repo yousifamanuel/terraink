@@ -12,6 +12,7 @@ import i18n, { changeLanguage } from "@/core/i18n";
 import { Trans, useTranslation } from "react-i18next";
 import { SUPPORTED_LANGUAGES } from "@/core/i18n/languages";
 import { useStartupWindowPref } from "@/features/location/application/useStartupWindowPref";
+import { useLayoutAnimationPref } from "@/features/poster/application/useLayoutAnimationPref";
 import FileNameSetting from "@/features/export/ui/FileNameSetting";
 
 function findFontLabel(fontFamily: string | undefined): string {
@@ -29,6 +30,8 @@ export default function SettingsSection() {
   const [confirmOpen, setConfirmOpen] = useState<"save" | "reset" | null>(null);
   const { hidden: startupWindowHidden, setHidden: setStartupWindowHidden } =
     useStartupWindowPref();
+  const { enabled: layoutAnimation, setEnabled: setLayoutAnimation } =
+    useLayoutAnimationPref();
 
   const { userDefaults, savedThemes, form } = state;
 
@@ -131,6 +134,24 @@ export default function SettingsSection() {
               type="checkbox"
               checked={!startupWindowHidden}
               onChange={(event) => setStartupWindowHidden(!event.target.checked)}
+            />
+            <span className="theme-switch-track" aria-hidden="true" />
+          </span>
+        </label>
+        <label className="settings-default-row settings-toggle-row">
+          <span className="settings-toggle-text">
+            <span className="settings-default-label">
+              {t("settings.section.layoutAnimation")}
+            </span>
+            <span className="settings-toggle-hint">
+              {t("settings.section.layoutAnimationHint")}
+            </span>
+          </span>
+          <span className="theme-switch">
+            <input
+              type="checkbox"
+              checked={layoutAnimation}
+              onChange={(event) => setLayoutAnimation(event.target.checked)}
             />
             <span className="theme-switch-track" aria-hidden="true" />
           </span>

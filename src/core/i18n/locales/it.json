@@ -613,6 +613,8 @@
       "language": "Lingua",
       "startupWindow": "Finestra luogo",
       "startupWindowHint": "Chiedi un luogo a ogni apertura dell'app.",
+      "layoutAnimation": "Animazione formato",
+      "layoutAnimationHint": "Anima il poster quando cambia il formato.",
       "note": "Questi sono i valori usati all'avvio dell'app. Tocca <strong>Salva</strong> per usare come predefiniti la configurazione attuale del poster (tema, formato, carattere). Salvato in locale su questo dispositivo.",
       "defaultFont": "Predefinito (Space Grotesk)",
       "savedThemeLabel": "{{name}} (salvato)",

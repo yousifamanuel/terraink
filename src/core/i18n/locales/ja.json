@@ -609,6 +609,8 @@
       "language": "言語",
       "startupWindow": "場所ウィンドウ",
       "startupWindowHint": "アプリを開くたびに場所を尋ねます。",
+      "layoutAnimation": "レイアウトのアニメーション",
+      "layoutAnimationHint": "レイアウトの変更時にポスターを動かします。",
       "note": "アプリの起動時に使われる値です。<strong>設定を保存</strong>をタップすると、現在のポスター設定（テーマ、レイアウト、フォント）が標準として保存されます。この端末内に保存されます。",
       "defaultFont": "標準（Space Grotesk）",
       "savedThemeLabel": "{{name}}（保存済み）",

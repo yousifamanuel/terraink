@@ -67,6 +67,10 @@ export {
   saveStartupWindowHidden,
 } from "@/features/location/infrastructure/startupWindowStorage";
 export {
+  loadLayoutAnimationEnabled,
+  saveLayoutAnimationEnabled,
+} from "@/features/poster/infrastructure/layoutAnimationStorage";
+export {
   loadFileNameParts,
   saveFileNameParts,
 } from "@/features/export/infrastructure/fileNamePartsStorage";

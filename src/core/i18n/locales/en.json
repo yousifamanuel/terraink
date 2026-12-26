@@ -611,6 +611,8 @@
       "language": "Language",
       "startupWindow": "Location window",
       "startupWindowHint": "Ask for a place each time the app opens.",
+      "layoutAnimation": "Layout animation",
+      "layoutAnimationHint": "Animate the poster when the layout changes.",
       "note": "These are the values used when the app loads. Tap <strong>Save Settings</strong> to capture your current poster setup (theme, layout, font) as your defaults. Saved locally on this device.",
       "defaultFont": "Default (Space Grotesk)",
       "savedThemeLabel": "{{name}} (saved)",

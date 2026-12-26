@@ -609,6 +609,8 @@
       "language": "语言",
       "startupWindow": "地点窗口",
       "startupWindowHint": "每次打开应用时询问地点。",
+      "layoutAnimation": "布局动画",
+      "layoutAnimationHint": "切换布局时为海报添加动画。",
       "note": "这些是应用启动时使用的值。点按<strong>保存设置</strong>，即可将当前海报设置（主题、布局、字体）保存为默认值。仅保存在此设备本地。",
       "defaultFont": "默认 (Space Grotesk)",
       "savedThemeLabel": "{{name}}（已保存）",
