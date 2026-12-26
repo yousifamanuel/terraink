@@ -47,6 +47,7 @@ import {
 } from "@/features/layout/infrastructure/layoutRepository";
 import { buildPosterLayout } from "@/features/poster/domain/posterStyleTemplates";
 import { getPosterLayoutOptions } from "@/features/poster/application/posterLayoutOptions";
+import { usePosterFrameSize } from "@/features/poster/application/usePosterFrameSize";
 import { resolvePosterNames } from "@/features/poster/domain/posterNames";
 import { getThemeColorByPath } from "@/features/theme/domain/colorPaths";
 
@@ -100,18 +101,6 @@ export default function PreviewPanel() {
       mediaQuery.removeEventListener("change", syncViewport);
     };
   }, []);
-
-  useEffect(() => {
-    const element = frameRef.current;
-    if (!element) return;
-
-    const observer = new ResizeObserver(([entry]) => {
-      setContainerWidth(entry.contentRect.width);
-    });
-
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, [setContainerWidth]);
 
   useEffect(() => {
     const family = form.fontFamily.trim();
@@ -173,6 +162,7 @@ export default function PreviewPanel() {
   const widthCm = Number(form.width) || DEFAULT_POSTER_WIDTH_CM;
   const heightCm = Number(form.height) || DEFAULT_POSTER_HEIGHT_CM;
   const aspect = widthCm / heightCm;
+  usePosterFrameSize(frameRef, aspect, setContainerWidth);
   const posterLayout = buildPosterLayout(getPosterLayoutOptions(form), aspect);
   const formLat = Number(form.latitude) || 0;
   const formLon = Number(form.longitude) || 0;

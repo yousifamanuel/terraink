@@ -289,7 +289,9 @@ export default function MapPreview({
 
   return (
     <div className="map-container" style={{ ...containerStyle, overflow: "hidden" }}>
-      <div ref={containerRef} style={innerStyle} />
+      <div className="map-stage">
+        <div ref={containerRef} style={innerStyle} />
+      </div>
     </div>
   );
 }

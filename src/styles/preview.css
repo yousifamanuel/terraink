@@ -71,6 +71,29 @@
   overflow: hidden;
 }
 
+/* Holds the map; keeps its final size while the poster changes format */
+.map-stage {
+  width: 100%;
+  height: 100%;
+  transform-origin: top left;
+}
+
+/* Placed by map position, so they wait until the new format is reached */
+.poster-marker-overlay,
+.poster-route-overlay,
+.poster-route-endpoints {
+  transition: opacity 160ms ease;
+}
+
+.poster-frame[data-changing-format] :is(
+  .poster-marker-overlay,
+  .poster-route-overlay,
+  .poster-route-endpoints
+) {
+  opacity: 0;
+  transition: none;
+}
+
 /* hide MapLibre's default attribution & logo */
 .map-container .maplibregl-control-container {
   display: none;

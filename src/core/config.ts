@@ -33,6 +33,9 @@ export const DEFAULT_CONTAINER_PX = 600;
 /** Duration (ms) for flyTo animation when selecting a location. */
 export const FLY_TO_DURATION_MS = 1800;
 
+/** How long the poster takes to change to another format. */
+export const POSTER_FORMAT_TRANSITION_MS = 350;
+
 /** Hanover, Germany — default fallback when geolocation is denied. */
 export const DEFAULT_LAT = 52.3759;
 export const DEFAULT_LON = 9.732;
