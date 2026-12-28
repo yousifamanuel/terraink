@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import ListAd from "@/features/ads/ui/ListAd";
 import { createCustomLayoutOption } from "@/features/layout/infrastructure/layoutRepository";
 import {
   DISPLAY_PALETTE_KEYS,
@@ -695,6 +696,7 @@ export default function MapSettingsSection({
                     />
                   ))}
                 </div>
+                <ListAd />
               </section>
             ))}
           </div>

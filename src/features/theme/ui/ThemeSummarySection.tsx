@@ -21,6 +21,8 @@ import {
   type ThemeCategoryId,
 } from "../domain/themeCategories";
 import { useFavoriteThemes } from "../application/useFavoriteThemes";
+import ListAd from "@/features/ads/ui/ListAd";
+import { LIST_AD_ORDER, orderAroundAd } from "@/features/ads/domain/listAd";
 import AppThemeFollowSwitch from "@/features/appTheme/ui/AppThemeFollowSwitch";
 
 /** An extra filter group (e.g. a campaign's themes), selected first. */
@@ -116,7 +118,7 @@ export default function ThemeSummarySection({
   const selectTheme = (id: string) =>
     savedIds.has(id) ? onApplySavedTheme(id) : onThemeSelect(id);
 
-  const renderCard = (option: ThemeOption, extra?: { onDelete?: () => void; deleteAriaLabel?: string }) => (
+  const renderCard = (option: ThemeOption, extra?: { onDelete?: () => void; deleteAriaLabel?: string; order?: number }) => (
     <ThemeCard
       key={option.id}
       themeOption={option}
@@ -128,9 +130,11 @@ export default function ThemeSummarySection({
     />
   );
 
-  const savedCards = () =>
-    savedThemes.map((saved) =>
+  // `inList`: the cards are the list with an ad between them.
+  const savedCards = (inList = false) =>
+    savedThemes.map((saved, index) =>
       renderCard(savedThemeToOption(saved), {
+        order: inList ? orderAroundAd(index) : undefined,
         onDelete: () => onDeleteSavedTheme(saved.id),
         deleteAriaLabel: t("theme.summary.deleteSavedAria", { name: saved.name }),
       }),
@@ -181,10 +185,14 @@ export default function ThemeSummarySection({
             : t(`theme.categories.${category}`);
   const listCards: ReactNode[] =
     category === "favorites"
-      ? favoriteOptions.map((option) => renderCard(option))
+      ? favoriteOptions.map((option, index) =>
+          renderCard(option, { order: orderAroundAd(index) }),
+        )
       : category === "saved"
-        ? savedCards()
-        : visibleThemes.map((option) => renderCard(option));
+        ? savedCards(true)
+        : visibleThemes.map((option, index) =>
+            renderCard(option, { order: orderAroundAd(index) }),
+          );
 
   return (
     <div className="theme-summary-view">
@@ -274,7 +282,7 @@ export default function ThemeSummarySection({
       <section className="theme-section theme-section--builtin">
         <h3 className="theme-section-heading">{listTitle}</h3>
         <div
-          className="theme-card-list card-scroll-list"
+          className="theme-card-list card-scroll-list theme-card-list--with-ad"
           role="list"
           aria-label={t("theme.summary.themeOptionsAria")}
           ref={listRef}
@@ -287,6 +295,9 @@ export default function ThemeSummarySection({
                 ...listCards,
               ]
             : [rowLabel("list-title", listTitle), ...listCards]}
+          {/* Last in the page and placed between the cards by its order, so
+              another filter only changes the cards and never this ad. */}
+          <ListAd order={LIST_AD_ORDER} />
         </div>
       </section>
     </div>

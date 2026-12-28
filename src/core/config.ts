@@ -60,6 +60,7 @@ export const ADS_MAP_MOBILE_ENABLED = isOn(
 export const ADS_LOCATION_MOBILE_ENABLED = isOn(
   import.meta.env.VITE_ADS_LOCATION_MOBILE_ENABLED,
 );
+export const ADS_LIST_ENABLED = isOn(import.meta.env.VITE_ADS_LIST_ENABLED);
 
 export const ADSENSE_AD_CLIENT = import.meta.env.VITE_ADSENSE_AD_CLIENT ?? "";
 export const AD_SLOT_SIDEBAR = import.meta.env.VITE_AD_SLOT_SIDEBAR ?? "";
@@ -69,6 +70,17 @@ export const AD_SLOT_MAP_MOBILE =
   import.meta.env.VITE_AD_SLOT_MAP_MOBILE ?? "";
 export const AD_SLOT_LOCATION_MOBILE =
   import.meta.env.VITE_AD_SLOT_LOCATION_MOBILE ?? "";
+
+/** Units for the theme and layout lists: in-feed or display on desktop, only a
+    display one on phones, where an in-feed ad could get taller than the cards. */
+export const AD_LIST_UNITS_DESKTOP = {
+  infeed: {
+    slot: import.meta.env.VITE_AD_SLOT_INFEED_DESKTOP ?? "",
+    layoutKey: import.meta.env.VITE_AD_LAYOUT_KEY_INFEED_DESKTOP ?? "",
+  },
+  feed: { slot: import.meta.env.VITE_AD_SLOT_FEED_DESKTOP ?? "" },
+};
+export const AD_SLOT_FEED_MOBILE = import.meta.env.VITE_AD_SLOT_FEED_MOBILE ?? "";
 
 export const REPO_URL = import.meta.env.VITE_REPO_URL ?? "";
 export const REPO_API_URL = import.meta.env.VITE_REPO_API_URL ?? "";

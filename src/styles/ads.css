@@ -101,7 +101,37 @@
   box-sizing: border-box;
 }
 
+/* ── Between the themes and layouts ── */
+
+.theme-card-list--with-ad {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Keeps a distance to the cards around it, against taps by mistake. */
+.list-ad {
+  padding-bottom: 12px;
+}
+
+/* Switched off or without an ad to show: takes no space. */
+.list-ad:empty {
+  display: none;
+}
+
 @media (max-width: 768px), (hover: none) and (pointer: coarse) {
+  .theme-card-list--with-ad {
+    flex-direction: row;
+  }
+
+  /* As wide as the visible part of the row. */
+  .list-ad {
+    flex: 0 0 100%;
+    box-sizing: border-box;
+    padding: 0 8px;
+    white-space: normal;
+    scroll-snap-align: start;
+  }
+
   /* With an ad below the search, suggestions push it down instead of
      covering it. */
   .mobile-location-row-wrap:has(+ .ad-unit) .dsk-loc-bar .location-suggestions {

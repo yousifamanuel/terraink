@@ -4,6 +4,8 @@ import { pickPreviewColors } from "../domain/previewColors";
 import { StarIcon, StarOutlineIcon, TrashIcon } from "@/shared/ui/Icons";
 
 interface ThemeCardProps {
+  /** Place in a flex list, when it differs from the place in the page. */
+  order?: number;
   themeOption: ThemeOption | null;
   onClick?: () => void;
   isSelected?: boolean;
@@ -16,6 +18,7 @@ interface ThemeCardProps {
 }
 
 export default function ThemeCard({
+  order,
   themeOption,
   onClick,
   isSelected = false,
@@ -44,10 +47,12 @@ export default function ThemeCard({
     .filter(Boolean)
     .join(" ");
 
+  const isWrapped = Boolean(onDelete || onToggleFavorite);
   const cardButton = (
     <button
       type="button"
       className={className}
+      style={isWrapped ? undefined : { order }}
       onClick={onClick}
       aria-pressed={isSelected}
       aria-label={themeOption.name}
@@ -75,10 +80,10 @@ export default function ThemeCard({
     </button>
   );
 
-  if (!onDelete && !onToggleFavorite) return cardButton;
+  if (!isWrapped) return cardButton;
 
   return (
-    <div className="theme-card-wrap">
+    <div className="theme-card-wrap" style={{ order }}>
       {cardButton}
       {onToggleFavorite ? (
         <button
