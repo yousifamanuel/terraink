@@ -54,9 +54,21 @@ const isOn = (value: unknown): boolean =>
 export const ADS_SIDEBAR_ENABLED = isOn(
   import.meta.env.VITE_ADS_SIDEBAR_ENABLED,
 );
+export const ADS_MAP_MOBILE_ENABLED = isOn(
+  import.meta.env.VITE_ADS_MAP_MOBILE_ENABLED,
+);
+export const ADS_LOCATION_MOBILE_ENABLED = isOn(
+  import.meta.env.VITE_ADS_LOCATION_MOBILE_ENABLED,
+);
 
 export const ADSENSE_AD_CLIENT = import.meta.env.VITE_ADSENSE_AD_CLIENT ?? "";
 export const AD_SLOT_SIDEBAR = import.meta.env.VITE_AD_SLOT_SIDEBAR ?? "";
+export const AD_SLOT_SIDEBAR_SECOND =
+  import.meta.env.VITE_AD_SLOT_SIDEBAR_SECOND ?? "";
+export const AD_SLOT_MAP_MOBILE =
+  import.meta.env.VITE_AD_SLOT_MAP_MOBILE ?? "";
+export const AD_SLOT_LOCATION_MOBILE =
+  import.meta.env.VITE_AD_SLOT_LOCATION_MOBILE ?? "";
 
 export const REPO_URL = import.meta.env.VITE_REPO_URL ?? "";
 export const REPO_API_URL = import.meta.env.VITE_REPO_API_URL ?? "";

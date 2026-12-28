@@ -963,10 +963,18 @@
        so it still clears that if an ad lands inside the info card, whose
        12px padding would otherwise leave only 296px. */
     width: 344px;
+    /* Ends 24px above the download button, so an ad never reaches it. */
+    bottom: 120px;
     z-index: 16;
     display: flex;
     flex-direction: column;
     gap: 10px;
+    pointer-events: none;
+  }
+
+  .app-shell > .preview-panel .desktop-right-panel > .settings-info-card,
+  .app-shell > .preview-panel .sidebar-ad {
+    pointer-events: auto;
   }
 
   /* Desktop settings info summary card on right side */

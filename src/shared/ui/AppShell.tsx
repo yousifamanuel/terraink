@@ -32,6 +32,8 @@ import InstallPrompt from "@/features/install/ui/InstallPrompt";
 import { useSwipeDown } from "@/shared/hooks/useSwipeDown";
 import StartupLocationModal from "@/features/location/ui/StartupLocationModal";
 import { loadAds } from "@/core/services";
+import LocationMobileAd from "@/features/ads/ui/LocationMobileAd";
+import { useIsDesktopLayout } from "@/shared/hooks/useIsDesktopLayout";
 import { CheckIcon } from "@/shared/ui/Icons";
 import SupportModal from "@/features/export/ui/SupportModal";
 import {
@@ -110,6 +112,7 @@ export default function AppShell() {
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   const [mobileLocationRowVisible, setMobileLocationRowVisible] =
     useState(true);
+  const isDesktopLayout = useIsDesktopLayout();
   const [isMobileViewport, setIsMobileViewport] = useState(false);
 
   // Desktop state
@@ -296,6 +299,7 @@ export default function AppShell() {
           <DesktopLocationBar />
         </Suspense>
       </div>
+      {isDesktopLayout ? null : <LocationMobileAd />}
       {isMobileViewport && isMarkerEditorActive && activeMarker ? (
         <div
           className="mobile-marker-size-bar"

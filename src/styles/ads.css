@@ -30,8 +30,8 @@
   justify-content: center;
   gap: 4px;
   box-sizing: border-box;
+  width: 100%;
   max-width: 100%;
-  min-height: 100px;
   padding: 8px;
   border: 1px dashed rgba(150, 185, 210, 0.6);
   border-radius: 6px;
@@ -40,10 +40,6 @@
   text-align: center;
   white-space: normal;
   color: rgba(195, 220, 240, 0.8);
-}
-
-.ad-unit-slot > .ad-placeholder:not([style]) {
-  width: 100%;
 }
 
 /* ── Ad unit slot ── */
@@ -56,10 +52,26 @@
   width: 100%;
 }
 
-/* ── Right sidebar slot (desktop right panel) ── */
+/* ── Right sidebar (desktop right panel) ── */
 
+/* Fills the panel below the settings card; its height decides which ads fit. */
+.sidebar-ads {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: hidden;
+}
+
+.sidebar-ad {
+  flex: none;
+}
+
+/* Frame and label together are SIDEBAR_AD_FRAME_PX tall (features/ads). */
 .ad-unit-slot.sidebar-ad-slot {
-  padding: 12px;
+  box-sizing: border-box;
+  padding: 10px;
   background: rgba(10, 20, 31, 0.72);
   background: hsl(from rgba(10, 20, 31, 0.72) calc(h + var(--app-hue-shift, 0)) calc(s * var(--app-sat, 1)) l / alpha);
   backdrop-filter: blur(10px);
@@ -67,5 +79,33 @@
   border: 1px solid rgba(146, 176, 200, 0.2);
   border: 1px solid hsl(from rgba(146, 176, 200, 0.2) var(--app-text-hue, calc(h + var(--app-hue-shift, 0))) var(--app-text-s, calc(s * var(--app-sat, 1))) l / alpha);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
-  border-radius: inherit;
+  border-radius: 10px;
+}
+
+.sidebar-ad-slot .panel-ad-label {
+  height: 14px;
+  line-height: 14px;
+}
+
+/* ── Phones ── */
+
+/* Large ad below the map; the space keeps it apart from the map's buttons. */
+.ad-unit-slot.map-mobile-ad-slot {
+  padding: 16px 12px;
+  box-sizing: border-box;
+}
+
+/* Small ad between the location search and the map. */
+.ad-unit-slot.location-mobile-ad-slot {
+  padding: 14px 8px 8px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px), (hover: none) and (pointer: coarse) {
+  /* With an ad below the search, suggestions push it down instead of
+     covering it. */
+  .mobile-location-row-wrap:has(+ .ad-unit) .dsk-loc-bar .location-suggestions {
+    position: static;
+    margin-top: 4px;
+  }
 }

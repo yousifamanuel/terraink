@@ -1425,7 +1425,7 @@
   }
 
   .poster-viewport {
-    min-height: calc(100vh - 64px - 126px);
+    min-height: 0;
     border: none;
     border-radius: 0;
     margin: 0;

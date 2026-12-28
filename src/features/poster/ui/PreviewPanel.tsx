@@ -8,8 +8,9 @@ import {
 import { useTranslation } from "react-i18next";
 import { formatCoordinates } from "@/shared/geo/posterBounds";
 import { usePosterContext } from "./PosterContext";
-import AdUnit from "@/shared/ui/AdUnit";
-import { AD_SLOT_SIDEBAR, ADS_SIDEBAR_ENABLED } from "@/core/config";
+import MapMobileAd from "@/features/ads/ui/MapMobileAd";
+import SidebarAds from "@/features/ads/ui/SidebarAds";
+import { useIsDesktopLayout } from "@/shared/hooks/useIsDesktopLayout";
 import { useMapSync } from "@/features/map/application/useMapSync";
 import MapPreview from "@/features/map/ui/MapPreview";
 import MarkerOverlay from "@/features/markers/ui/MarkerOverlay";
@@ -86,6 +87,7 @@ export default function PreviewPanel() {
   const [mapBearing, setMapBearing] = useState(0);
   const [isRotationEnabled, setIsRotationEnabled] = useState(false);
   const [isMobileViewport, setIsMobileViewport] = useState(false);
+  const isDesktopLayout = useIsDesktopLayout();
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -620,6 +622,7 @@ export default function PreviewPanel() {
       </div>
 
       <div className="desktop-right-panel">
+        {isDesktopLayout ? null : <MapMobileAd />}
         <SettingsInfo
           location={infoLocationLabel}
           theme={effectiveTheme.name}
@@ -628,12 +631,7 @@ export default function PreviewPanel() {
           markers={markersLabel}
           coordinates={coordinatesLabel}
         />
-        <AdUnit
-          name="Sidebar Desktop"
-          slot={AD_SLOT_SIDEBAR}
-          enabled={ADS_SIDEBAR_ENABLED}
-          className="sidebar-ad-slot"
-        />
+        {isDesktopLayout ? <SidebarAds /> : null}
       </div>
     </section>
   );
