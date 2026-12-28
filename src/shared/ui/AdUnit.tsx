@@ -1,57 +1,65 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ADSENSE_AD_CLIENT } from "@/core/config";
+import { ADSENSE_AD_CLIENT, IS_DEV_SERVER } from "@/core/config";
+
+export interface AdSize {
+  width: number;
+  height: number;
+}
 
 interface AdUnitProps {
+  /** Shown on the dev server's placeholder. */
+  name: string;
   slot: string;
   /** Whether this ad type is enabled (driven by its VITE_ADS_*_ENABLED flag). */
   enabled?: boolean;
-  format?: "auto" | "rectangle" | "horizontal" | "vertical" | "fluid";
-  /** Required for in-feed ("fluid") units — the data-ad-layout-key from AdSense. */
+  /** A fixed size; without it the ad network picks one. */
+  size?: AdSize;
+  /** The layout key of an in-feed unit; makes this one an in-feed ad. */
   layoutKey?: string;
-  label?: string;
   className?: string;
 }
 
+/**
+ * One ad. The dev server always shows a placeholder and never a real ad;
+ * builds show the real ad, or nothing when it is off, not set up or unfilled.
+ */
 export default function AdUnit({
+  name,
   slot,
   enabled = true,
-  format = "auto",
+  size,
   layoutKey,
-  label,
   className,
 }: AdUnitProps) {
   const { t } = useTranslation();
-  const slotRef = useRef<HTMLDivElement>(null);
+  const wrapRef = useRef<HTMLDivElement>(null);
   const insRef = useRef<HTMLModElement>(null);
   const pushed = useRef(false);
   const [ready, setReady] = useState(false);
   const [hidden, setHidden] = useState(false);
 
-  const isFluid = format === "fluid";
+  const isActive = IS_DEV_SERVER || (enabled && Boolean(ADSENSE_AD_CLIENT && slot));
 
-  // Watch the slot's width; only mount the <ins> once it has a real
-  // (non-zero) width, so a positional adsbygoogle.push() can't burn it with
-  // an "availableWidth=0" error. Google still decides the actual ad size.
+  // Request the ad only once its place is on screen: a hidden panel has no
+  // width, and an ad nobody sees should not count as shown.
   useEffect(() => {
-    if (!enabled || !slot || !ADSENSE_AD_CLIENT) return;
-    const el = slotRef.current;
-    if (!el) return;
-
-    const check = () => {
-      if (el.offsetWidth > 0) setReady(true);
-    };
-    check();
-    const resizeObserver = new ResizeObserver(check);
-    resizeObserver.observe(el);
-    return () => resizeObserver.disconnect();
-  }, [enabled, slot]);
+    const el = wrapRef.current;
+    if (!isActive || !el) return;
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting) && el.offsetWidth > 0) {
+        setReady(true);
+        observer.disconnect();
+      }
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [isActive]);
 
   // Push exactly once, only after the <ins> is mounted with a real width.
   useEffect(() => {
-    if (!ready || pushed.current) return;
     const ins = insRef.current;
-    if (!ins) return;
+    if (!ready || pushed.current || !ins) return;
     pushed.current = true;
 
     try {
@@ -71,31 +79,47 @@ export default function AdUnit({
     return () => statusObserver.disconnect();
   }, [ready]);
 
-  if (!enabled || !ADSENSE_AD_CLIENT || !slot || hidden) return null;
-  // An in-feed unit can't render without its layout key.
-  if (isFluid && !String(layoutKey ?? "").trim()) return null;
+  if (!isActive || hidden) return null;
 
-  // Fluid (in-feed) and display units need different attributes.
-  const insProps = isFluid
-    ? { "data-ad-layout-key": layoutKey }
-    : { "data-full-width-responsive": "true" };
+  const renderAd = () => {
+    if (IS_DEV_SERVER) {
+      return (
+        <div className="ad-placeholder" style={size}>
+          <strong>{name}</strong>
+          <span>{size ? `${size.width} × ${size.height}` : "flexible size"}</span>
+        </div>
+      );
+    }
+    // In-feed, fixed-size and flexible units need different attributes.
+    const formatProps = layoutKey
+      ? { "data-ad-format": "fluid", "data-ad-layout-key": layoutKey }
+      : size
+        ? {}
+        : { "data-ad-format": "auto", "data-full-width-responsive": "true" };
+    return (
+      <ins
+        ref={insRef}
+        className="adsbygoogle"
+        style={
+          size
+            ? { display: "inline-block", ...size }
+            : { display: "block", width: "100%" }
+        }
+        data-ad-client={ADSENSE_AD_CLIENT}
+        data-ad-slot={slot}
+        {...formatProps}
+      />
+    );
+  };
 
-  // The measuring wrapper always renders (zero height when empty) so we can
-  // read the available width before committing an <ins> to the DOM.
+  // The wrapper always renders (empty at first), so it can be watched before
+  // the ad itself is in the page.
   return (
-    <div ref={slotRef} className="ad-unit-measure">
+    <div ref={wrapRef} className="ad-unit">
       {ready && (
         <div className={`ad-unit-slot${className ? ` ${className}` : ""}`}>
-          <p className="panel-ad-label">{label ?? t("shell.ad.label")}</p>
-          <ins
-            ref={insRef}
-            className="adsbygoogle"
-            style={{ display: "block", width: "100%" }}
-            data-ad-client={ADSENSE_AD_CLIENT}
-            data-ad-slot={slot}
-            data-ad-format={format}
-            {...insProps}
-          />
+          <p className="panel-ad-label">{t("shell.ad.label")}</p>
+          {renderAd()}
         </div>
       )}
     </div>

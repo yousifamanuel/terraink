@@ -629,6 +629,7 @@ export default function PreviewPanel() {
           coordinates={coordinatesLabel}
         />
         <AdUnit
+          name="Sidebar Desktop"
           slot={AD_SLOT_SIDEBAR}
           enabled={ADS_SIDEBAR_ENABLED}
           className="sidebar-ad-slot"

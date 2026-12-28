@@ -15,9 +15,34 @@
   text-align: center;
 }
 
-/* Zero-height measuring wrapper — lets AdUnit read the available width
-   before committing an <ins> to the DOM (avoids 0-width ad requests). */
-.ad-unit-measure {
+/* Always in the page, empty at first: the ad loads once this is on screen.
+   The 1px keeps it visible to the check in a scrolled list. */
+.ad-unit {
+  width: 100%;
+  min-height: 1px;
+}
+
+/* Dev server only: marks the place of an ad, in its real size. */
+.ad-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: 100px;
+  padding: 8px;
+  border: 1px dashed rgba(150, 185, 210, 0.6);
+  border-radius: 6px;
+  font-family: "Spline Sans Mono", monospace;
+  font-size: 0.72rem;
+  text-align: center;
+  white-space: normal;
+  color: rgba(195, 220, 240, 0.8);
+}
+
+.ad-unit-slot > .ad-placeholder:not([style]) {
   width: 100%;
 }
 

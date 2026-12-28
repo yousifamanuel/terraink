@@ -42,14 +42,18 @@ export const DEFAULT_LON = 9.732;
 export const DEFAULT_CITY = "Hanover";
 export const DEFAULT_COUNTRY = "Germany";
 
-/**
- * The sidebar ad in the poster preview panel is OFF unless
- * VITE_ADS_SIDEBAR_ENABLED is explicitly set to "true".
- */
-export const ADS_SIDEBAR_ENABLED =
-  String(import.meta.env.VITE_ADS_SIDEBAR_ENABLED ?? "")
+/** True only while the dev server runs; false in every build. */
+export const IS_DEV_SERVER: boolean = import.meta.env.DEV === true;
+
+const isOn = (value: unknown): boolean =>
+  String(value ?? "")
     .trim()
     .toLowerCase() === "true";
+
+/** Every ad is OFF unless its VITE_ADS_*_ENABLED is set to "true". */
+export const ADS_SIDEBAR_ENABLED = isOn(
+  import.meta.env.VITE_ADS_SIDEBAR_ENABLED,
+);
 
 export const ADSENSE_AD_CLIENT = import.meta.env.VITE_ADSENSE_AD_CLIENT ?? "";
 export const AD_SLOT_SIDEBAR = import.meta.env.VITE_AD_SLOT_SIDEBAR ?? "";
