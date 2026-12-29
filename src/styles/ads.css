@@ -54,7 +54,7 @@
 
 /* ── Right sidebar (desktop right panel) ── */
 
-/* Fills the panel below the settings card; its height decides which ads fit. */
+/* Fills the right panel; its height decides which ads fit. */
 .sidebar-ads {
   flex: 1 1 0;
   min-height: 0;

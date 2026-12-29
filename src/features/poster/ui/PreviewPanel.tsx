@@ -19,6 +19,7 @@ import RouteEndpointsOverlay from "@/features/routes/ui/RouteEndpointsOverlay";
 import GradientFades from "./GradientFades";
 import PosterTextOverlay from "./PosterTextOverlay";
 import SettingsInfo from "./SettingsInfo";
+import SettingsCard from "./SettingsCard";
 import MapPrimaryControls from "./MapPrimaryControls";
 import {
   PlusIcon,
@@ -621,18 +622,31 @@ export default function PreviewPanel() {
         </div>
       </div>
 
-      <div className="desktop-right-panel">
-        {isDesktopLayout ? null : <MapMobileAd />}
-        <SettingsInfo
-          location={infoLocationLabel}
-          theme={effectiveTheme.name}
-          layout={infoLayoutLabel}
-          posterSize={posterSizeLabel}
-          markers={markersLabel}
-          coordinates={coordinatesLabel}
-        />
-        {isDesktopLayout ? <SidebarAds /> : null}
-      </div>
+      {isDesktopLayout ? (
+        <>
+          <SettingsCard
+            theme={effectiveTheme.name}
+            layout={infoLayoutLabel}
+            posterSize={posterSizeLabel}
+            markers={markersLabel}
+          />
+          <div className="desktop-right-panel">
+            <SidebarAds />
+          </div>
+        </>
+      ) : (
+        <>
+          <MapMobileAd />
+          <SettingsInfo
+            location={infoLocationLabel}
+            theme={effectiveTheme.name}
+            layout={infoLayoutLabel}
+            posterSize={posterSizeLabel}
+            markers={markersLabel}
+            coordinates={coordinatesLabel}
+          />
+        </>
+      )}
     </section>
   );
 }

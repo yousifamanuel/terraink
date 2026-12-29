@@ -65,6 +65,15 @@
     grid-template-areas:
       "dheader dheader"
       "dnav    dmap";
+
+    /* Left column: the open tab, and below it the current settings. */
+    --left-panel-top: 124px;
+    --settings-card-height: 46px;
+    --settings-card-bottom: 52px;
+    --left-panel-max-height: calc(
+      100vh - var(--left-panel-top) - var(--settings-card-height) -
+        var(--settings-card-bottom) - 10px
+    );
   }
 
   /* ── Desktop left panel ── */
@@ -412,12 +421,12 @@
   .desktop-left-panel {
     display: block;
     position: fixed;
-    top: 124px;
+    top: var(--left-panel-top);
     left: 82px; /* 64px nav + 18px gap */
     width: 356px;
     z-index: 45;
     pointer-events: auto;
-    max-height: calc(100vh - 196px);
+    max-height: var(--left-panel-max-height);
   }
 
   .desktop-location-row-wrap {
@@ -725,7 +734,7 @@
   .desktop-settings-slide {
     display: none;
     height: auto;
-    max-height: calc(100vh - 196px);
+    max-height: var(--left-panel-max-height);
     overflow-y: auto;
     overflow-x: hidden;
     pointer-events: auto;
@@ -954,48 +963,79 @@
     margin: 0;
   }
 
-  /* Desktop right panel — wraps settings card + sidebar ad */
+  /* Desktop right panel — holds the sidebar ads */
   .app-shell > .preview-panel .desktop-right-panel {
     position: absolute;
     top: 14px;
     right: 14px;
-    /* Ad networks require a 300px sidebar container excluding padding. Sized
-       so it still clears that if an ad lands inside the info card, whose
-       12px padding would otherwise leave only 296px. */
+    /* Room for a 320px ad plus the padding and border of its frame. */
     width: 344px;
     /* Ends 24px above the download button, so an ad never reaches it. */
     bottom: 120px;
     z-index: 16;
     display: flex;
     flex-direction: column;
-    gap: 10px;
     pointer-events: none;
   }
 
-  .app-shell > .preview-panel .desktop-right-panel > .settings-info-card,
   .app-shell > .preview-panel .sidebar-ad {
     pointer-events: auto;
   }
 
-  /* Desktop settings info summary card on right side */
-  .app-shell > .preview-panel .settings-info-card {
-    display: grid;
-    position: static;
-    width: auto;
-    margin: 0;
-    background: rgba(10, 20, 31, 0.72);
-    background: hsl(from rgba(10, 20, 31, 0.72) calc(h + var(--app-hue-shift, 0)) calc(s * var(--app-sat, 1)) l / alpha);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(146, 176, 200, 0.2);
-    border: 1px solid hsl(from rgba(146, 176, 200, 0.2) var(--app-text-hue, calc(h + var(--app-hue-shift, 0))) var(--app-text-s, calc(s * var(--app-sat, 1))) l / alpha);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+  /* ── Current settings: bottom left, below the open tab ── */
+
+  .settings-card {
+    position: absolute;
+    left: 18px;
+    bottom: var(--settings-card-bottom);
+    width: 356px;
+    height: var(--settings-card-height);
+    box-sizing: border-box;
+    padding: 6px 7px;
+    z-index: 15;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid rgba(146, 176, 200, 0.14);
+    border: 1px solid hsl(from rgba(146, 176, 200, 0.14) var(--app-text-hue, calc(h + var(--app-hue-shift, 0))) var(--app-text-s, calc(s * var(--app-sat, 1))) l / alpha);
+    border-radius: 14px;
+    background: var(--sheet-bg);
   }
 
-  .app-shell > .preview-panel .settings-info-card .settings-info-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: repeat(3, auto);
-    gap: 8px 12px;
+  .settings-card-item {
+    min-width: 0;
+    padding: 2px 5px;
+  }
+
+  /* Long names: the markers are cut off first. */
+  .settings-card-item:last-child {
+    flex-shrink: 10000;
+  }
+
+  .settings-card-label {
+    display: block;
+    font-family: "Spline Sans Mono", monospace;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.56rem;
+    line-height: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: rgba(156, 195, 218, 0.72);
+    color: hsl(from rgba(156, 195, 218, 0.72) var(--app-text-hue, calc(h + var(--app-hue-shift, 0))) var(--app-text-s, calc(s * var(--app-sat, 1))) l / alpha);
+  }
+
+  .settings-card-value {
+    display: block;
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.72rem;
+    line-height: 16px;
+    color: #e1eff9;
+    color: hsl(from #e1eff9 var(--app-text-hue, calc(h + var(--app-hue-shift, 0))) var(--app-text-s, calc(s * var(--app-sat, 1))) l / alpha);
   }
 
   /* ── Layout name label in top-left of map area ── */
@@ -1587,4 +1627,22 @@
 /* Layout label hidden on mobile */
 .desktop-layout-label {
   display: none;
+}
+
+/* Narrow windows: the settings card ends before the buttons below the poster,
+   and the least important settings leave first. */
+@media (max-width: 1060px) {
+  .settings-card {
+    width: calc(50vw - 176px);
+  }
+
+  .settings-card-item:last-child {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .settings-card-item:nth-child(3) {
+    display: none;
+  }
 }

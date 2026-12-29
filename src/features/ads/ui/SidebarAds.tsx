@@ -15,7 +15,7 @@ import {
 } from "../domain/adSizes";
 
 /**
- * The ads below the settings card on desktop. Once the first one has loaded,
+ * The ads beside the poster on desktop. Once the first one has loaded,
  * the height it left decides about a second one. A loaded ad stays as long as
  * it fits; in a window that got too small for it, a smaller one replaces it,
  * so no ad reaches the download button.
