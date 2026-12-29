@@ -20,18 +20,20 @@ const SIDEBAR_AD_HEIGHTS_PX = [
   SMALL_AD_HEIGHT_PX,
 ];
 
-const fits = (adHeight: number, room: number) =>
-  adHeight + SIDEBAR_AD_FRAME_PX <= room;
+/** A set height, or "dynamic": the ad network picks one. */
+export type SidebarAdSize = number | "dynamic";
 
-/** The tallest common ad height that fits, or none. */
-export function pickSidebarAd(room: number): number | null {
-  return SIDEBAR_AD_HEIGHTS_PX.find((height) => fits(height, room)) ?? null;
+/** Whether an ad of this height and its frame fit into the free height. */
+export function fitsSidebar(adHeight: number, room: number): boolean {
+  return adHeight + SIDEBAR_AD_FRAME_PX <= room;
 }
 
-/**
- * The first sidebar ad: "dynamic" (the ad network picks the size) when even a
- * tall one fits, else the tallest common height.
- */
-export function pickFirstSidebarAd(room: number): number | "dynamic" | null {
-  return fits(TALL_AD_HEIGHT_PX, room) ? "dynamic" : pickSidebarAd(room);
+/** The tallest common ad height that fits, or none. */
+export function pickSidebarAdHeight(room: number): number | null {
+  return SIDEBAR_AD_HEIGHTS_PX.find((height) => fitsSidebar(height, room)) ?? null;
+}
+
+/** "dynamic" when even a tall ad fits, else the tallest common height. */
+export function pickSidebarAd(room: number): SidebarAdSize | null {
+  return fitsSidebar(TALL_AD_HEIGHT_PX, room) ? "dynamic" : pickSidebarAdHeight(room);
 }
