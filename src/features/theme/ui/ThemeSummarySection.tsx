@@ -1,7 +1,6 @@
 import {
   useEffect,
   useState,
-  type CSSProperties,
   type ReactNode,
   type RefObject,
 } from "react";
@@ -9,7 +8,8 @@ import { useTranslation } from "react-i18next";
 import { getThemeDescription } from "@/features/theme/application/themeDescription";
 import ThemeCard from "./ThemeCard";
 import ThemeListSection from "./ThemeListSection";
-import { EditIcon } from "@/shared/ui/Icons";
+import { BookmarkIcon, EditIcon, StarIcon } from "@/shared/ui/Icons";
+import SelectMenu, { type SelectMenuOption } from "@/shared/ui/SelectMenu";
 import {
   DISPLAY_PALETTE_KEYS,
   type SavedTheme,
@@ -25,6 +25,9 @@ import { useFavoriteThemes } from "../application/useFavoriteThemes";
 import ListAd from "@/features/ads/ui/ListAd";
 import { LIST_AD_ORDER, orderAroundAd } from "@/features/ads/domain/listAd";
 import AppThemeFollowSwitch from "@/features/appTheme/ui/AppThemeFollowSwitch";
+
+/** The mark of "All": every category's color. */
+const ALL_CATEGORIES_COLOR = `linear-gradient(${THEME_CATEGORIES.map(({ color }) => color).join(", ")})`;
 
 /** An extra filter group (e.g. a campaign's themes), selected first. */
 export interface ThemeFilterGroup {
@@ -106,6 +109,20 @@ export default function ThemeSummarySection({
 
   const selectTheme = (id: string) =>
     savedIds.has(id) ? onApplySavedTheme(id) : onThemeSelect(id);
+
+  const filterOptions: SelectMenuOption[] = [
+    { id: "all", label: t("theme.categories.all"), color: ALL_CATEGORIES_COLOR, wide: true },
+    { id: "favorites", label: t("theme.categories.favorites"), icon: <StarIcon /> },
+    { id: "saved", label: t("theme.categories.saved"), icon: <BookmarkIcon /> },
+    ...(extraGroup
+      ? [{ id: extraGroup.id, label: extraGroup.label, color: extraGroup.color, wide: true }]
+      : []),
+    ...THEME_CATEGORIES.map(({ id, color }) => ({
+      id,
+      color,
+      label: t(`theme.categories.${id}`),
+    })),
+  ];
 
   const renderCard = (option: ThemeOption, extra?: { onDelete?: () => void; deleteAriaLabel?: string; order?: number }) => (
     <ThemeCard
@@ -204,31 +221,12 @@ export default function ThemeSummarySection({
         </button>
       </div>
 
-      <div className="theme-category-tabs" role="tablist" aria-label={t("theme.categories.label")}>
-        {[
-          { id: "favorites", color: "", label: t("theme.categories.favorites") },
-          { id: "saved", color: "", label: t("theme.categories.saved") },
-          { id: "all", color: "", label: t("theme.categories.all") },
-          ...(extraGroup ? [extraGroup] : []),
-          ...THEME_CATEGORIES.map(({ id, color }) => ({
-            id,
-            color,
-            label: t(`theme.categories.${id}`),
-          })),
-        ].map(({ id, color, label }) => (
-          <button
-            key={id}
-            type="button"
-            role="tab"
-            aria-selected={category === id}
-            className={`theme-category-tab${category === id ? " is-active" : ""}${color ? " has-color" : ""}`}
-            style={color ? ({ "--category-color": color } as CSSProperties) : undefined}
-            onClick={() => setCategory(id)}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
+      <SelectMenu
+        label={t("theme.categories.label")}
+        value={category}
+        options={filterOptions}
+        onChange={setCategory}
+      />
 
       {/* Desktop: with "All", favorites and saved themes get their own
           sections; on mobile they lead the card row below instead. */}

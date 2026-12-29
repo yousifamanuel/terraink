@@ -2992,6 +2992,13 @@ button.location-clear-btn:focus-visible {
     display: none;
   }
 
+  /* The phone's card row is low: the open list pushes it down instead of
+     covering it. */
+  .select-menu-list {
+    position: static;
+    margin-top: 4px;
+  }
+
   .theme-list-empty {
     flex: 1 0 calc(100% - 32px);
     box-sizing: border-box;
@@ -4995,36 +5002,119 @@ button.theme-card-favorite.is-active {
   right: 42px;
 }
 
-/* Category tabs above the built-in themes. */
-.theme-category-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+/* ── Dropdown with color marks (SelectMenu) ── */
+
+.select-menu {
+  position: relative;
   margin: 0 0 10px;
 }
 
-button.theme-category-tab {
+button.select-menu-trigger,
+button.select-menu-option {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
   margin: 0;
-  padding: 5px 10px;
+  padding: 6px 12px;
   border: 1px solid rgba(151, 183, 207, 0.28);
   border: 1px solid hsl(from rgba(151, 183, 207, 0.28) var(--app-text-hue, calc(h + var(--app-hue-shift, 0))) var(--app-text-s, calc(s * var(--app-sat, 1))) l / alpha);
-  border-radius: 999px;
-  background: rgba(11, 21, 30, 0.86);
-  background: hsl(from rgba(11, 21, 30, 0.86) calc(h + var(--app-hue-shift, 0)) calc(s * var(--app-sat, 1)) l / alpha);
-  color: #b9cfdf;
-  color: hsl(from #b9cfdf var(--app-text-hue, calc(h + var(--app-hue-shift, 0))) var(--app-text-s, calc(s * var(--app-sat, 1))) l / alpha);
-  font-size: 0.72rem;
+  border-radius: 10px;
+  background: #0b151e;
+  background: hsl(from #0b151e calc(h + var(--app-hue-shift, 0)) calc(s * var(--app-sat, 1)) l / alpha);
+  color: #d3e3ef;
+  color: hsl(from #d3e3ef var(--app-text-hue, calc(h + var(--app-hue-shift, 0))) var(--app-text-s, calc(s * var(--app-sat, 1))) l / alpha);
+  font-size: 0.84rem;
   font-weight: 600;
+  text-align: left;
   cursor: pointer;
 }
 
-button.theme-category-tab:hover,
-button.theme-category-tab:focus-visible {
+button.select-menu-trigger:hover,
+button.select-menu-trigger:focus-visible,
+button.select-menu-option:hover,
+button.select-menu-option:focus-visible {
+  transform: none;
+  filter: none;
   border-color: rgba(143, 215, 175, 0.6);
   border-color: hsl(from rgba(143, 215, 175, 0.6) var(--app-accent-hue, h) var(--app-accent-s, s) l / alpha);
 }
 
-button.theme-category-tab.is-active {
+/* The color fills the left end, like a cap. */
+button.select-menu-trigger.has-color,
+button.select-menu-option.has-color {
+  padding-left: 32px;
+}
+
+button.select-menu-trigger.has-color::before,
+button.select-menu-option.has-color::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 20px;
+  background: var(--mark-color);
+}
+
+/* An icon takes the place of the color. */
+button.select-menu-trigger.has-icon,
+button.select-menu-option.has-icon {
+  gap: 13px;
+  padding-left: 5px;
+}
+
+button.select-menu-trigger.has-icon > svg:first-child,
+button.select-menu-option.has-icon > svg:first-child {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+
+.select-menu-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.select-menu-chevron {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  transition: transform 0.15s ease;
+}
+
+.select-menu-chevron.is-open {
+  transform: rotate(180deg);
+}
+
+.select-menu-list {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid rgba(151, 183, 207, 0.34);
+  border: 1px solid hsl(from rgba(151, 183, 207, 0.34) var(--app-text-hue, calc(h + var(--app-hue-shift, 0))) var(--app-text-s, calc(s * var(--app-sat, 1))) l / alpha);
+  border-radius: 12px;
+  background: #0a141f;
+  background: hsl(from #0a141f calc(h + var(--app-hue-shift, 0)) calc(s * var(--app-sat, 1)) l / alpha);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+}
+
+button.select-menu-option.is-wide {
+  grid-column: 1 / -1;
+}
+
+button.select-menu-option.is-selected {
   border-color: rgba(143, 215, 175, 0.8);
   border-color: hsl(from rgba(143, 215, 175, 0.8) var(--app-accent-hue, h) var(--app-accent-s, s) l / alpha);
   background: rgba(28, 64, 50, 0.9);
@@ -5033,31 +5123,10 @@ button.theme-category-tab.is-active {
   color: hsl(from #d6f3e2 var(--app-accent-hue, h) var(--app-accent-s, s) l / alpha);
 }
 
-button.theme-category-tab {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
 /* Favorites and saved themes at the start of the card row: mobile only (desktop
    shows them in their own sections). */
 .theme-list-group {
   display: none;
-}
-
-/* A category's color fills the chip's left end, like a cap. */
-button.theme-category-tab.has-color {
-  position: relative;
-  overflow: hidden;
-  padding-left: 22px;
-}
-
-button.theme-category-tab.has-color::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 13px;
-  background: var(--category-color);
 }
 
 /* Short explanation under the Color tab title. */

@@ -762,6 +762,11 @@
     display: block;
   }
 
+  /* The open filter list fits, also above a short or empty theme list. */
+  .desktop-settings-slide .theme-summary-view {
+    min-height: 400px;
+  }
+
   /* Settings panel chrome reset inside the slide */
   .desktop-settings-slide .settings-panel {
     border: none;
