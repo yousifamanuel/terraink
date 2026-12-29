@@ -1004,7 +1004,25 @@
 
   .settings-card-item {
     min-width: 0;
+    min-height: 0;
     padding: 2px 5px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    box-shadow: none;
+    font: inherit;
+    text-align: left;
+    letter-spacing: normal;
+    text-transform: none;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .settings-card-item:hover:not(:disabled) {
+    transform: none;
+    filter: none;
+    background: rgba(68, 122, 153, 0.38);
+    background: hsl(from rgba(68, 122, 153, 0.38) calc(h + var(--app-hue-shift, 0)) calc(s * var(--app-sat, 1)) l / alpha);
   }
 
   /* Long names: the markers are cut off first. */
