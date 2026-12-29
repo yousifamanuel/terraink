@@ -66,12 +66,16 @@
       "dheader dheader"
       "dnav    dmap";
 
+    /* The location search sits just above the poster (see .poster-frame). The
+       open tab and the ads start below it, or beside it in wide windows. */
+    --search-top: calc(62px + max(6px, 8vh - 82px));
+    --side-columns-top: calc(var(--search-top) + 48px);
+
     /* Left column: the open tab, and below it the current settings. */
-    --left-panel-top: 124px;
     --settings-card-height: 46px;
     --settings-card-bottom: 52px;
     --left-panel-max-height: calc(
-      100vh - var(--left-panel-top) - var(--settings-card-height) -
+      100vh - var(--side-columns-top) - var(--settings-card-height) -
         var(--settings-card-bottom) - 10px
     );
   }
@@ -421,7 +425,7 @@
   .desktop-left-panel {
     display: block;
     position: fixed;
-    top: var(--left-panel-top);
+    top: var(--side-columns-top);
     left: 82px; /* 64px nav + 18px gap */
     width: 356px;
     z-index: 45;
@@ -432,8 +436,9 @@
   .desktop-location-row-wrap {
     display: block;
     position: fixed;
-    top: 76px;
-    left: 82px; /* 64px nav + 18px gap */
+    top: var(--search-top);
+    /* Always centered on the poster, and one width in every window. */
+    left: calc(50vw + 32px - 220px);
     width: 440px;
     z-index: 46;
     pointer-events: none;
@@ -871,7 +876,11 @@
     padding: 0;
     position: relative;
     overflow: hidden;
-    --poster-frame-margin-top: -40px;
+    /* The free line above the poster is 8vh - 38px high. Where that is less
+       than the location search needs, the poster gets this much smaller. */
+    --poster-frame-shrink: max(0px, calc(88px - 8vh));
+    --poster-frame-height: calc(84vh - 44px - var(--poster-frame-shrink));
+    --poster-frame-margin-top: calc(-40px + var(--poster-frame-shrink));
     --poster-frame-margin-bottom: 18px;
     --poster-frame-center-offset-y: calc(
       (var(--poster-frame-margin-top) - var(--poster-frame-margin-bottom)) / 2
@@ -892,10 +901,10 @@
   /* Ghost frame: poster floats above ghost map; no more 100vmax overlay */
   .app-shell > .preview-panel .poster-frame {
     box-shadow: 0 24px 48px rgba(0, 0, 0, 0.65);
-    max-height: calc(84vh - 44px);
+    max-height: var(--poster-frame-height);
     width: min(
       calc(100% - 48px),
-      calc((84vh - 44px) * var(--poster-aspect, 0.6666667))
+      calc(var(--poster-frame-height) * var(--poster-aspect, 0.6666667))
     );
     margin-top: var(--poster-frame-margin-top);
     margin-bottom: var(--poster-frame-margin-bottom);
@@ -966,7 +975,8 @@
   /* Desktop right panel — holds the sidebar ads */
   .app-shell > .preview-panel .desktop-right-panel {
     position: absolute;
-    top: 14px;
+    /* The panel starts below the 62px header. */
+    top: calc(var(--side-columns-top) - 62px);
     right: 14px;
     /* Room for a 320px ad plus the padding and border of its frame. */
     width: 344px;
@@ -1662,5 +1672,12 @@
 @media (max-width: 900px) {
   .settings-card-item:nth-child(3) {
     display: none;
+  }
+}
+
+/* Wide enough for the location search between the open tab and the ads. */
+@media (min-width: 1264px) and (hover: hover) and (pointer: fine) {
+  .app-shell {
+    --side-columns-top: 76px;
   }
 }
