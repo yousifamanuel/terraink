@@ -2988,13 +2988,19 @@ button.location-clear-btn:focus-visible {
 }
 
 @media (max-width: 760px) {
-  .theme-section--favorites,
-  .theme-section--saved {
+  .theme-section--extra {
     display: none;
   }
 
+  .theme-list-empty {
+    flex: 1 0 calc(100% - 32px);
+    box-sizing: border-box;
+    margin: 0;
+    white-space: normal;
+  }
+
   /* The row carries vertical labels instead of the section title. */
-  .theme-section--builtin > .theme-section-heading {
+  .theme-section--main > .theme-section-heading {
     display: none;
   }
 
@@ -3760,7 +3766,7 @@ button.theme-card-delete:focus-visible {
   background: rgba(82, 38, 26, 0.96);
 }
 
-.saved-themes-empty {
+.theme-list-empty {
   margin: 12px 0;
   padding: 24px 14px;
   border: 1px dashed rgba(151, 183, 207, 0.32);
@@ -3771,7 +3777,7 @@ button.theme-card-delete:focus-visible {
   text-align: center;
 }
 
-.saved-themes-empty-text {
+.theme-list-empty-text {
   margin: 0;
   font-size: 0.86rem;
   color: #9fb6c6;
@@ -5031,14 +5037,6 @@ button.theme-category-tab {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-}
-
-/* Favorites / Saved filters while there is nothing in them. */
-button.theme-category-tab:disabled {
-  opacity: 0.4;
-  cursor: default;
-  border-color: rgba(151, 183, 207, 0.28);
-  border-color: hsl(from rgba(151, 183, 207, 0.28) var(--app-text-hue, calc(h + var(--app-hue-shift, 0))) var(--app-text-s, calc(s * var(--app-sat, 1))) l / alpha);
 }
 
 /* Favorites and saved themes at the start of the card row: mobile only (desktop

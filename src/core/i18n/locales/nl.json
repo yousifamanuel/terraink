@@ -429,7 +429,8 @@
       "builtInThemes": "Ingebouwd",
       "themeOptionsAria": "Themaopties",
       "savedThemeDescription": "Opgeslagen thema",
-      "favorites": "Favorieten"
+      "favorites": "Favorieten",
+      "favoritesEmpty": "Geef een thema een ster om het hier te zien."
     },
     "card": {
       "deleteAria": "{{name}} wissen",

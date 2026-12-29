@@ -427,7 +427,8 @@
       "builtInThemes": "内置主题",
       "themeOptionsAria": "主题选项",
       "savedThemeDescription": "已保存的主题",
-      "favorites": "收藏"
+      "favorites": "收藏",
+      "favoritesEmpty": "为主题点亮星标后，会显示在这里。"
     },
     "card": {
       "deleteAria": "删除{{name}}",

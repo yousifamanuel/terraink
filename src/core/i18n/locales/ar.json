@@ -437,7 +437,8 @@
       "builtInThemes": "الألوان المضمنة",
       "themeOptionsAria": "خيارات الألوان",
       "savedThemeDescription": "ألوان محفوظة",
-      "favorites": "المفضلة"
+      "favorites": "المفضلة",
+      "favoritesEmpty": "اضغط على النجمة لتظهر الألوان هنا."
     },
     "card": {
       "deleteAria": "حذف {{name}}",

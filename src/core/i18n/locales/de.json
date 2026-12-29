@@ -429,7 +429,8 @@
       "builtInThemes": "Integriert",
       "themeOptionsAria": "Designoptionen",
       "savedThemeDescription": "Gespeichertes Design",
-      "favorites": "Favoriten"
+      "favorites": "Favoriten",
+      "favoritesEmpty": "Markiere ein Design mit dem Stern, dann erscheint es hier."
     },
     "card": {
       "deleteAria": "{{name}} löschen",

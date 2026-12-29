@@ -431,7 +431,8 @@
       "builtInThemes": "Intégrés",
       "themeOptionsAria": "Options de thème",
       "savedThemeDescription": "Thème enregistré",
-      "favorites": "Favoris"
+      "favorites": "Favoris",
+      "favoritesEmpty": "Marquez un thème d’une étoile pour le voir ici."
     },
     "card": {
       "deleteAria": "Supprimer {{name}}",

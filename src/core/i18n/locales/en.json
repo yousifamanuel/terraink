@@ -429,7 +429,8 @@
       "builtInThemes": "Built-in Themes",
       "themeOptionsAria": "Theme options",
       "savedThemeDescription": "Saved theme",
-      "favorites": "Favorites"
+      "favorites": "Favorites",
+      "favoritesEmpty": "Star a theme to see it here."
     },
     "card": {
       "deleteAria": "Delete {{name}}",

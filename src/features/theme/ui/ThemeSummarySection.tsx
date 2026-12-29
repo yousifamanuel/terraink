@@ -8,6 +8,7 @@ import {
 import { useTranslation } from "react-i18next";
 import { getThemeDescription } from "@/features/theme/application/themeDescription";
 import ThemeCard from "./ThemeCard";
+import ThemeListSection from "./ThemeListSection";
 import { EditIcon } from "@/shared/ui/Icons";
 import {
   DISPLAY_PALETTE_KEYS,
@@ -97,18 +98,6 @@ export default function ThemeSummarySection({
     )
     .filter((option): option is ThemeOption => Boolean(option));
 
-  // Favorites and Saved are filters too; they can't be picked while empty,
-  // and the list falls back once the last one is removed.
-  const filterCounts: Record<string, number> = {
-    favorites: favoriteOptions.length,
-    saved: savedThemes.length,
-  };
-  const isEmptyFilter = (id: string) => id in filterCounts && filterCounts[id] === 0;
-  useEffect(() => {
-    if (isEmptyFilter(category)) setCategory(startCategory);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [category, favoriteOptions.length, savedThemes.length]);
-
   // A new filter shows its list from the start.
   useEffect(() => {
     const list = listRef?.current;
@@ -142,20 +131,13 @@ export default function ThemeSummarySection({
 
   // On mobile, favorites and saved themes lead the one card row, each behind a
   // vertical label (desktop shows them in their own sections instead).
-  const leadingGroup = (key: string, label: string, cards: ReactNode[]) =>
+  const leadingGroup = (label: string, cards: ReactNode[]) =>
     cards.length > 0 ? (
-      <div className="theme-list-group" key={key}>
+      <div className="theme-list-group">
         <span className="theme-list-group-label">{label}</span>
         {cards}
       </div>
     ) : null;
-
-  // A row label on its own (mobile), e.g. before the built-in themes.
-  const rowLabel = (key: string, label: string) => (
-    <div className="theme-list-group" key={key}>
-      <span className="theme-list-group-label">{label}</span>
-    </div>
-  );
 
   // "All" lists every theme once; a category lists all its themes (a theme
   // can be in several).
@@ -170,8 +152,8 @@ export default function ThemeSummarySection({
   const description =
     getThemeDescription(selectedThemeOption) || t("theme.summary.noDescription");
 
-  // The filter decides what shows: Favorites or Saved only those, All
-  // everything (favorites, saved, built-in), a category only its themes.
+  // The filter decides what shows: Favorites or Saved only those (or a hint
+  // while empty), All everything there is, a category only its themes.
   const isAll = category === "all";
   const listTitle =
     category === "favorites"
@@ -193,6 +175,12 @@ export default function ThemeSummarySection({
         : visibleThemes.map((option, index) =>
             renderCard(option, { order: orderAroundAd(index) }),
           );
+  const emptyText =
+    category === "favorites"
+      ? t("theme.summary.favoritesEmpty")
+      : category === "saved"
+        ? t("theme.summary.savedEmpty")
+        : undefined;
 
   return (
     <div className="theme-summary-view">
@@ -235,7 +223,6 @@ export default function ThemeSummarySection({
             aria-selected={category === id}
             className={`theme-category-tab${category === id ? " is-active" : ""}${color ? " has-color" : ""}`}
             style={color ? ({ "--category-color": color } as CSSProperties) : undefined}
-            disabled={isEmptyFilter(id)}
             onClick={() => setCategory(id)}
           >
             {label}
@@ -245,61 +232,48 @@ export default function ThemeSummarySection({
 
       {/* Desktop: with "All", favorites and saved themes get their own
           sections; on mobile they lead the card row below instead. */}
-      {isAll && favoriteOptions.length > 0 ? (
-        <section className="theme-section theme-section--favorites">
-          <h3 className="theme-section-heading">{t("theme.summary.favorites")}</h3>
-          <div
-            className="theme-card-list card-scroll-list"
-            role="list"
-            aria-label={t("theme.summary.favorites")}
-          >
-            {favoriteOptions.map((option) => renderCard(option))}
-          </div>
-        </section>
-      ) : null}
-
       {isAll ? (
-        <section className="theme-section theme-section--saved">
-          <h3 className="theme-section-heading">{t("theme.summary.savedThemes")}</h3>
-          {savedThemes.length === 0 ? (
-            <div className="saved-themes-empty" role="status">
-              <p className="saved-themes-empty-text">
-                {t("theme.summary.savedEmpty")}
-              </p>
-            </div>
-          ) : (
-            <div
-              className="theme-card-list card-scroll-list saved-themes-list"
-              role="list"
-              aria-label={t("theme.summary.savedThemesAria")}
-            >
-              {savedCards()}
-            </div>
-          )}
-        </section>
+        <>
+          <ThemeListSection
+            title={t("theme.summary.favorites")}
+            className="theme-section--extra"
+            cards={favoriteOptions.map((option) => renderCard(option))}
+          />
+          <ThemeListSection
+            title={t("theme.summary.savedThemes")}
+            ariaLabel={t("theme.summary.savedThemesAria")}
+            className="theme-section--extra"
+            cards={savedCards()}
+          />
+        </>
       ) : null}
 
-      <section className="theme-section theme-section--builtin">
-        <h3 className="theme-section-heading">{listTitle}</h3>
-        <div
-          className="theme-card-list card-scroll-list theme-card-list--with-ad"
-          role="list"
-          aria-label={t("theme.summary.themeOptionsAria")}
-          ref={listRef}
-        >
-          {isAll
-            ? [
-                leadingGroup("favorites", t("theme.categories.favorites"), favoriteOptions.map((option) => renderCard(option))),
-                leadingGroup("saved", t("theme.categories.saved"), savedCards()),
-                rowLabel("list-title", listTitle),
-                ...listCards,
-              ]
-            : [rowLabel("list-title", listTitle), ...listCards]}
-          {/* Last in the page and placed between the cards by its order, so
-              another filter only changes the cards and never this ad. */}
-          <ListAd order={LIST_AD_ORDER} />
-        </div>
-      </section>
+      <ThemeListSection
+        title={listTitle}
+        ariaLabel={t("theme.summary.themeOptionsAria")}
+        className="theme-section--main"
+        listClassName="theme-card-list--with-ad"
+        listRef={listRef}
+        cards={listCards}
+        emptyText={emptyText}
+        leading={
+          <>
+            {isAll ? (
+              <>
+                {leadingGroup(t("theme.categories.favorites"), favoriteOptions.map((option) => renderCard(option)))}
+                {leadingGroup(t("theme.categories.saved"), savedCards())}
+              </>
+            ) : null}
+            <div className="theme-list-group">
+              <span className="theme-list-group-label">{listTitle}</span>
+            </div>
+          </>
+        }
+      >
+        {/* Last in the page and placed between the cards by its order, so
+            another filter only changes the cards and never this ad. */}
+        <ListAd order={LIST_AD_ORDER} />
+      </ThemeListSection>
     </div>
   );
 }

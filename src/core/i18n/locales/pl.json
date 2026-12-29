@@ -433,7 +433,8 @@
       "builtInThemes": "Wbudowane",
       "themeOptionsAria": "Opcje motywu",
       "savedThemeDescription": "Zapisany motyw",
-      "favorites": "Ulubione"
+      "favorites": "Ulubione",
+      "favoritesEmpty": "Oznacz motyw gwiazdką, aby zobaczyć go tutaj."
     },
     "card": {
       "deleteAria": "Usuń: {{name}}",

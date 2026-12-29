@@ -431,7 +431,8 @@
       "builtInThemes": "Integrati",
       "themeOptionsAria": "Opzioni tema",
       "savedThemeDescription": "Salvato",
-      "favorites": "Preferiti"
+      "favorites": "Preferiti",
+      "favoritesEmpty": "Segna un tema con la stella per vederlo qui."
     },
     "card": {
       "deleteAria": "Elimina {{name}}",

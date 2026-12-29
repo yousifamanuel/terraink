@@ -427,7 +427,8 @@
       "builtInThemes": "標準テーマ",
       "themeOptionsAria": "テーマのオプション",
       "savedThemeDescription": "保存したテーマ",
-      "favorites": "お気に入り"
+      "favorites": "お気に入り",
+      "favoritesEmpty": "テーマに星を付けると、ここに表示されます。"
     },
     "card": {
       "deleteAria": "{{name}}を削除",

@@ -429,7 +429,8 @@
       "builtInThemes": "Yerleşik",
       "themeOptionsAria": "Tema seçenekleri",
       "savedThemeDescription": "Kayıtlı tema",
-      "favorites": "Favoriler"
+      "favorites": "Favoriler",
+      "favoritesEmpty": "Burada görmek için bir temayı yıldızlayın."
     },
     "card": {
       "deleteAria": "{{name}} öğesini sil",
