@@ -95,6 +95,11 @@ function SettingsDrawer({
   );
 }
 
+/** Desktop windows where the open panel leaves an A4 poster uncovered; the
+    first tab starts open there. */
+const PANEL_FITS_QUERY =
+  "(min-width: 1300px) and (min-aspect-ratio: 7/5) and (hover: hover) and (pointer: fine)";
+
 export default function AppShell() {
   const { t } = useTranslation();
   const { state, dispatch } = usePosterContext();
@@ -117,7 +122,9 @@ export default function AppShell() {
 
   // Desktop state
   const [desktopTab, setDesktopTab] = useState<MobileTab>("theme");
-  const [desktopPanelOpen, setDesktopPanelOpen] = useState(false);
+  const [desktopPanelOpen, setDesktopPanelOpen] = useState(
+    () => window.matchMedia(PANEL_FITS_QUERY).matches,
+  );
   const [desktopLocationRowVisible, setDesktopLocationRowVisible] =
     useState(true);
   const [aboutOpen, setAboutOpen] = useState(false);
