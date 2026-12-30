@@ -683,7 +683,7 @@ export default function MapSettingsSection({
           </div>
         ) : (
           <div className="layout-inline-groups" ref={layoutGroupsRef}>
-            {layoutGroups.map((group) => (
+            {layoutGroups.map((group, index) => (
               <section key={group.id} className="layout-inline-group">
                 <h3>{t(`layout.groups.${group.id}`, { defaultValue: group.name })}</h3>
                 <div className="layout-inline-list card-scroll-list">
@@ -696,7 +696,7 @@ export default function MapSettingsSection({
                     />
                   ))}
                 </div>
-                <ListAd />
+                {index === 0 ? <ListAd list="layout" /> : null}
               </section>
             ))}
           </div>

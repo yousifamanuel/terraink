@@ -1,8 +1,4 @@
-import {
-  ADS_LIST_ENABLED,
-  AD_LIST_UNITS_DESKTOP,
-  AD_SLOT_FEED_MOBILE,
-} from "@/core/config";
+import { ADS_LIST_ENABLED, AD_LIST_SLOTS } from "@/core/config";
 import { useIsDesktopLayout } from "@/shared/hooks/useIsDesktopLayout";
 import AdUnit from "@/shared/ui/AdUnit";
 import {
@@ -10,49 +6,29 @@ import {
   MEDIUM_AD_WIDTH_PX,
   SMALL_AD_HEIGHT_PX,
 } from "../domain/adSizes";
-import { pickListAd } from "../domain/listAd";
-
-/** Drawn once per visit, so the kind of ad stays the same while the app is open. */
-const VISIT_DRAW = Math.random();
+import { LIST_AD_NAMES, type AdList } from "../domain/listAd";
 
 interface ListAdProps {
+  list: AdList;
   /** Place in a flex list. */
   order?: number;
 }
 
-/** One ad in a list of cards: in-feed or display by chance, on phones a low display one. */
-export default function ListAd({ order }: ListAdProps) {
+/** The one ad in a list of cards; each list has its own units. */
+export default function ListAd({ list, order }: ListAdProps) {
   const isDesktop = useIsDesktopLayout();
+  const device = isDesktop ? "desktop" : "mobile";
 
   return (
     <div className="list-ad" role="listitem" style={{ order }}>
-      {isDesktop ? <DesktopListAd /> : <MobileListAd />}
+      <AdUnit
+        key={device}
+        name={LIST_AD_NAMES[list][device]}
+        enabled={ADS_LIST_ENABLED}
+        slot={AD_LIST_SLOTS[list][device]}
+        width={isDesktop ? MEDIUM_AD_WIDTH_PX : undefined}
+        height={isDesktop ? MEDIUM_AD_HEIGHT_PX : SMALL_AD_HEIGHT_PX}
+      />
     </div>
-  );
-}
-
-function DesktopListAd() {
-  const { infeed, feed } = AD_LIST_UNITS_DESKTOP;
-  return pickListAd({ infeed, feed }, VISIT_DRAW) === "infeed" ? (
-    <AdUnit name="Infeed Desktop" enabled={ADS_LIST_ENABLED} {...infeed} />
-  ) : (
-    <AdUnit
-      name="Feed Desktop"
-      enabled={ADS_LIST_ENABLED}
-      slot={feed.slot}
-      width={MEDIUM_AD_WIDTH_PX}
-      height={MEDIUM_AD_HEIGHT_PX}
-    />
-  );
-}
-
-function MobileListAd() {
-  return (
-    <AdUnit
-      name="Feed Mobile"
-      enabled={ADS_LIST_ENABLED}
-      slot={AD_SLOT_FEED_MOBILE}
-      height={SMALL_AD_HEIGHT_PX}
-    />
   );
 }

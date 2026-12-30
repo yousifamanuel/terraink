@@ -18,8 +18,6 @@ interface AdUnitProps {
   /** Height of the placeholder when there is no set one. */
   placeholderHeight?: number;
   onStatusChange?: (status: AdStatus) => void;
-  /** The layout key of an in-feed unit; makes this one an in-feed ad. */
-  layoutKey?: string;
   className?: string;
 }
 
@@ -35,7 +33,6 @@ export default function AdUnit({
   height,
   placeholderHeight = 100,
   onStatusChange,
-  layoutKey,
   className,
 }: AdUnitProps) {
   const { t } = useTranslation();
@@ -125,12 +122,10 @@ export default function AdUnit({
         </div>
       );
     }
-    // In-feed, set-height and dynamic units need different attributes.
-    const formatProps = layoutKey
-      ? { "data-ad-format": "fluid", "data-ad-layout-key": layoutKey }
-      : height
-        ? {}
-        : { "data-ad-format": "auto", "data-full-width-responsive": "true" };
+    // Set-height and dynamic units need different attributes.
+    const formatProps = height
+      ? {}
+      : { "data-ad-format": "auto", "data-full-width-responsive": "true" };
     return (
       <ins
         ref={insRef}

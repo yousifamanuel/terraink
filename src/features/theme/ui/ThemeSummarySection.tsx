@@ -270,7 +270,7 @@ export default function ThemeSummarySection({
       >
         {/* Last in the page and placed between the cards by its order, so
             another filter only changes the cards and never this ad. */}
-        <ListAd order={LIST_AD_ORDER} />
+        <ListAd list="theme" order={LIST_AD_ORDER} />
       </ThemeListSection>
     </div>
   );
