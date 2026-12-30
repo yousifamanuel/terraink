@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import {
   ADS_SIDEBAR_ENABLED,
-  AD_SLOT_SIDEBAR,
-  AD_SLOT_SIDEBAR_SECOND,
+  AD_SIDEBAR_DESKTOP,
+  AD_SIDEBAR_DESKTOP_2,
 } from "@/core/config";
 import AdUnit, { type AdStatus } from "@/shared/ui/AdUnit";
 import {
@@ -37,14 +37,14 @@ export default function SidebarAds() {
     <div className="sidebar-ads" ref={roomRef}>
       <SidebarAd
         name="Sidebar Desktop"
-        slot={AD_SLOT_SIDEBAR}
+        slot={AD_SIDEBAR_DESKTOP}
         room={room}
         onHeightChange={setFirstHeight}
       />
       {firstHeight !== null ? (
         <SidebarAd
           name="Sidebar Desktop 2"
-          slot={AD_SLOT_SIDEBAR_SECOND}
+          slot={AD_SIDEBAR_DESKTOP_2}
           room={room - (firstHeight ? firstHeight + SIDEBAR_AD_GAP_PX : 0)}
         />
       ) : null}

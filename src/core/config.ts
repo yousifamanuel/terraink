@@ -63,23 +63,22 @@ export const ADS_LOCATION_MOBILE_ENABLED = isOn(
 export const ADS_LIST_ENABLED = isOn(import.meta.env.VITE_ADS_LIST_ENABLED);
 
 export const ADSENSE_AD_CLIENT = import.meta.env.VITE_ADSENSE_AD_CLIENT ?? "";
-export const AD_SLOT_SIDEBAR = import.meta.env.VITE_AD_SLOT_SIDEBAR ?? "";
-export const AD_SLOT_SIDEBAR_SECOND =
-  import.meta.env.VITE_AD_SLOT_SIDEBAR_SECOND ?? "";
-export const AD_SLOT_MAP_MOBILE =
-  import.meta.env.VITE_AD_SLOT_MAP_MOBILE ?? "";
-export const AD_SLOT_LOCATION_MOBILE =
-  import.meta.env.VITE_AD_SLOT_LOCATION_MOBILE ?? "";
+export const AD_SIDEBAR_DESKTOP = import.meta.env.VITE_AD_SIDEBAR_DESKTOP ?? "";
+export const AD_SIDEBAR_DESKTOP_2 =
+  import.meta.env.VITE_AD_SIDEBAR_DESKTOP_2 ?? "";
+export const AD_MAP_MOBILE = import.meta.env.VITE_AD_MAP_MOBILE ?? "";
+export const AD_LOCATION_MOBILE =
+  import.meta.env.VITE_AD_LOCATION_MOBILE ?? "";
 
 /** Units for the theme and layout lists, one per list and kind of device. */
-export const AD_LIST_SLOTS = {
+export const AD_LIST_UNITS = {
   theme: {
-    desktop: import.meta.env.VITE_AD_SLOT_THEME_DESKTOP ?? "",
-    mobile: import.meta.env.VITE_AD_SLOT_THEME_MOBILE ?? "",
+    desktop: import.meta.env.VITE_AD_THEME_DESKTOP ?? "",
+    mobile: import.meta.env.VITE_AD_THEME_MOBILE ?? "",
   },
   layout: {
-    desktop: import.meta.env.VITE_AD_SLOT_LAYOUT_DESKTOP ?? "",
-    mobile: import.meta.env.VITE_AD_SLOT_LAYOUT_MOBILE ?? "",
+    desktop: import.meta.env.VITE_AD_LAYOUT_DESKTOP ?? "",
+    mobile: import.meta.env.VITE_AD_LAYOUT_MOBILE ?? "",
   },
 };
 

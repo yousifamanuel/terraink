@@ -1,4 +1,4 @@
-import { ADS_LIST_ENABLED, AD_LIST_SLOTS } from "@/core/config";
+import { ADS_LIST_ENABLED, AD_LIST_UNITS } from "@/core/config";
 import { useIsDesktopLayout } from "@/shared/hooks/useIsDesktopLayout";
 import AdUnit from "@/shared/ui/AdUnit";
 import {
@@ -25,7 +25,7 @@ export default function ListAd({ list, order }: ListAdProps) {
         key={device}
         name={LIST_AD_NAMES[list][device]}
         enabled={ADS_LIST_ENABLED}
-        slot={AD_LIST_SLOTS[list][device]}
+        slot={AD_LIST_UNITS[list][device]}
         width={isDesktop ? MEDIUM_AD_WIDTH_PX : undefined}
         height={isDesktop ? MEDIUM_AD_HEIGHT_PX : SMALL_AD_HEIGHT_PX}
       />
