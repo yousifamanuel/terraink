@@ -218,7 +218,9 @@
       "showRoads": "Show roads",
       "showRail": "Show rail",
       "showAeroway": "Show aeroway",
-      "showBorders": "Show borders"
+      "showBorders": "Show borders",
+      "showAppCredit": "Show app credit",
+      "showOsmAttribution": "Show OpenStreetMap notice"
     },
     "dimensions": {
       "widthCm": "Width (cm)",
@@ -585,6 +587,15 @@
     },
     "flyout": {
       "download": "Download"
+    },
+    "resolution": {
+      "title": "Choose export resolution",
+      "description": "Choose whether to keep the export within the recommended size limits.",
+      "optimized": "Optimized size",
+      "optimizedDescription": "Downscale large posters for faster, more reliable exports.",
+      "full": "Full requested size",
+      "fullDescription": "Use the full 300 DPI dimensions. Large exports may use more memory or fail.",
+      "cancel": "Cancel"
     },
     "support": {
       "close": "Close",

@@ -37,6 +37,7 @@ export async function compositeExport(
     showOverlay = true,
     posterLayout,
     includeCredits = true,
+    includeOsmAttribution = true,
     markers = [],
     markerIcons = [],
     markerProjection,
@@ -129,6 +130,7 @@ export async function compositeExport(
     includeCredits,
     template,
     coordinateText,
+    includeOsmAttribution,
   );
 
   const size: CanvasSize = {

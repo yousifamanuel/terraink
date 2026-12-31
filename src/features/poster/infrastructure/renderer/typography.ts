@@ -60,6 +60,7 @@ export function drawPosterText(
   template: PosterStyleTemplate = buildPosterLayout(),
   /** Pre-formatted coordinates; "" hides them. */
   coordinateText: string = formatCoordinates(center.lat, center.lon),
+  includeOsmAttribution: boolean = true,
 ): void {
   const text = template.text;
   const textColor = theme.ui?.text || "#111111";
@@ -169,16 +170,18 @@ export function drawPosterText(
 
   if (template.attribution.side === "stacked-left") {
     ctx.textAlign = "left";
-    ctx.fillText(
-      "\u00a9 OpenStreetMap contributors",
-      width * margin,
-      height * (1 - marginY),
-    );
+    if (includeOsmAttribution) {
+      ctx.fillText(
+        "\u00a9 OpenStreetMap contributors",
+        width * margin,
+        height * (1 - marginY),
+      );
+    }
     if (includeCredits) {
       ctx.fillText(
         `\u00a9 ${APP_CREDIT_URL}`,
         width * margin,
-        height * (1 - marginY) - attributionFontSize * 1.25,
+        height * (1 - marginY) - (includeOsmAttribution ? attributionFontSize * 1.25 : 0),
       );
     }
     ctx.restore();
@@ -186,11 +189,13 @@ export function drawPosterText(
   }
 
   ctx.textAlign = "right";
-  ctx.fillText(
-    "\u00a9 OpenStreetMap",
-    width * (1 - margin),
-    height * (1 - marginY),
-  );
+  if (includeOsmAttribution) {
+    ctx.fillText(
+      "\u00a9 OpenStreetMap",
+      width * (1 - margin),
+      height * (1 - marginY),
+    );
+  }
 
   if (includeCredits) {
     const isRightStack = template.attribution.side === "right";
@@ -199,7 +204,7 @@ export function drawPosterText(
       `\u00a9 ${APP_CREDIT_URL}`,
       isRightStack ? width * (1 - margin) : width * margin,
       isRightStack
-        ? height * (1 - marginY) - attributionFontSize * 1.25
+        ? height * (1 - marginY) - (includeOsmAttribution ? attributionFontSize * 1.25 : 0)
         : height * (1 - marginY),
     );
   }

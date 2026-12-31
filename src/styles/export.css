@@ -132,6 +132,46 @@
   color: hsl(from #effff5 var(--app-accent-hue, h) var(--app-accent-s, s) l / alpha);
 }
 
+.export-resolution-backdrop {
+  z-index: 230;
+}
+
+.export-resolution-description {
+  margin: 0 0 12px;
+  color: rgba(197, 224, 241, 0.84);
+  line-height: 1.45;
+}
+
+.export-resolution-option {
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  min-height: 64px;
+  text-transform: none;
+  letter-spacing: normal;
+  background: rgba(17, 33, 47, 0.88);
+  border-color: var(--line);
+  color: rgba(214, 234, 247, 0.96);
+}
+
+.export-resolution-option small {
+  color: rgba(177, 202, 220, 0.82);
+  font-size: 0.78rem;
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.export-resolution-cancel {
+  display: block;
+  margin: 10px auto 0;
+  padding: 8px 12px;
+  border: 0;
+  background: transparent;
+  color: rgba(197, 224, 241, 0.84);
+  font: inherit;
+  cursor: pointer;
+}
+
 .export-modal-option-icon {
   width: 24px;
   height: 24px;

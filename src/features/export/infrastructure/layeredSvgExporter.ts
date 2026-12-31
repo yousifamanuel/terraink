@@ -42,6 +42,7 @@ interface LayeredSvgOptions {
   coordinateText?: string;
   showOverlay: boolean;
   includeCredits: boolean;
+  includeOsmAttribution: boolean;
   /** Text position and alignment on the poster. */
   posterLayout?: Partial<PosterLayoutOptions>;
   markers: MarkerItem[];
@@ -100,6 +101,7 @@ export async function createLayeredSvgBlobFromMap({
   coordinateText,
   showOverlay,
   includeCredits,
+  includeOsmAttribution,
   posterLayout,
   markers,
   markerIcons,
@@ -304,6 +306,7 @@ export async function createLayeredSvgBlobFromMap({
           includeCredits,
           template,
           coordinateText,
+          includeOsmAttribution,
         );
       }),
     });

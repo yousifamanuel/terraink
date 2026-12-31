@@ -124,6 +124,7 @@ export const DEFAULT_FORM: PosterForm = {
   showCoordinates: true,
   coordinateSeparator: "/",
   includeCredits: true,
+  includeOsmAttribution: true,
   includeLandcover: true,
   includeBuildings: false,
   includeWater: true,

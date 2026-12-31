@@ -218,7 +218,9 @@
       "showRoads": "Yollar",
       "showRail": "Demiryolu",
       "showAeroway": "Havayolu",
-      "showBorders": "Sınırlar"
+      "showBorders": "Sınırlar",
+      "showAppCredit": "Uygulama kredisini göster",
+      "showOsmAttribution": "OpenStreetMap bildirimini göster"
     },
     "dimensions": {
       "widthCm": "Genişlik (cm)",
@@ -585,6 +587,15 @@
     },
     "flyout": {
       "download": "İndir"
+    },
+    "resolution": {
+      "title": "Dışa aktarma çözünürlüğünü seçin",
+      "description": "Dışa aktarmanın önerilen boyut sınırlarında kalıp kalmayacağını seçin.",
+      "optimized": "Optimize edilmiş boyut",
+      "optimizedDescription": "Daha hızlı ve güvenilir dışa aktarma için büyük posterleri küçültün.",
+      "full": "İstenen tam boyut",
+      "fullDescription": "Tam 300 DPI boyutlarını kullanın. Büyük dışa aktarmalar daha fazla bellek kullanabilir veya başarısız olabilir.",
+      "cancel": "İptal"
     },
     "support": {
       "close": "Kapat",

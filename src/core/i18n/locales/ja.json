@@ -217,7 +217,9 @@
       "showRoads": "道路を表示",
       "showRail": "鉄道を表示",
       "showAeroway": "空港を表示",
-      "showBorders": "国境を表示"
+      "showBorders": "国境を表示",
+      "showAppCredit": "アプリのクレジットを表示",
+      "showOsmAttribution": "OpenStreetMap の表示を切り替え"
     },
     "dimensions": {
       "widthCm": "幅（cm）",
@@ -583,6 +585,15 @@
     },
     "flyout": {
       "download": "ダウンロード"
+    },
+    "resolution": {
+      "title": "書き出し解像度を選択",
+      "description": "推奨サイズ制限を適用するか選択してください。",
+      "optimized": "最適化サイズ",
+      "optimizedDescription": "大きなポスターを縮小し、書き出しを高速かつ安定させます。",
+      "full": "指定サイズのまま",
+      "fullDescription": "300 DPI の指定寸法を使用します。大きな書き出しはメモリを多く使い、失敗する場合があります。",
+      "cancel": "キャンセル"
     },
     "support": {
       "close": "閉じる",

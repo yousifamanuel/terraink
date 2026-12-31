@@ -17,6 +17,8 @@ interface LayerForm {
   includeRoadMinorLow: boolean;
   includeRoadOutline: boolean;
   includeBorders: boolean;
+  includeCredits: boolean;
+  includeOsmAttribution: boolean;
 }
 
 interface LayersSectionProps {
@@ -132,6 +134,30 @@ export default function LayersSection({
             type="checkbox"
             name="includeBorders"
             checked={Boolean(form.includeBorders)}
+            onChange={onChange}
+          />
+          <span className="theme-switch-track" aria-hidden="true" />
+        </span>
+      </label>
+      <label className="toggle-field">
+        <span>{t("map.layers.showOsmAttribution")}</span>
+        <span className="theme-switch">
+          <input
+            type="checkbox"
+            name="includeOsmAttribution"
+            checked={Boolean(form.includeOsmAttribution)}
+            onChange={onChange}
+          />
+          <span className="theme-switch-track" aria-hidden="true" />
+        </span>
+      </label>
+      <label className="toggle-field">
+        <span>{t("map.layers.showAppCredit")}</span>
+        <span className="theme-switch">
+          <input
+            type="checkbox"
+            name="includeCredits"
+            checked={Boolean(form.includeCredits)}
             onChange={onChange}
           />
           <span className="theme-switch-track" aria-hidden="true" />
