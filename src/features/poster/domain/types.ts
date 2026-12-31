@@ -32,6 +32,7 @@ export interface ExportOptions {
   /** Text position and alignment on the poster. */
   posterLayout?: Partial<PosterLayoutOptions>;
   includeCredits?: boolean;
+  includeOsmAttribution?: boolean;
   markers?: MarkerItem[];
   markerIcons?: MarkerIconDefinition[];
   markerProjection?: MarkerProjectionInput;
@@ -50,4 +51,5 @@ export interface Typography {
   /** Text position and alignment on the poster. */
   posterLayout?: Partial<PosterLayoutOptions>;
   includeCredits?: boolean;
+  includeOsmAttribution?: boolean;
 }

@@ -219,7 +219,9 @@
       "showRoads": "Strade",
       "showRail": "Ferrovie",
       "showAeroway": "Aeroporti",
-      "showBorders": "Confini"
+      "showBorders": "Confini",
+      "showAppCredit": "Mostra i crediti dell’app",
+      "showOsmAttribution": "Mostra la dicitura OpenStreetMap"
     },
     "dimensions": {
       "widthCm": "Larghezza (cm)",
@@ -587,6 +589,15 @@
     },
     "flyout": {
       "download": "Scarica"
+    },
+    "resolution": {
+      "title": "Scegli la risoluzione di esportazione",
+      "description": "Scegli se mantenere l’esportazione entro i limiti di dimensione consigliati.",
+      "optimized": "Dimensione ottimizzata",
+      "optimizedDescription": "Riduci i poster grandi per esportazioni più rapide e affidabili.",
+      "full": "Dimensione completa richiesta",
+      "fullDescription": "Usa le dimensioni complete a 300 DPI. Le esportazioni grandi possono richiedere più memoria o non riuscire.",
+      "cancel": "Annulla"
     },
     "support": {
       "close": "Chiudi",

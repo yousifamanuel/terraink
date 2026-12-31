@@ -153,7 +153,7 @@ export function useExport() {
   );
 
   const exportPoster = useCallback(
-    async (format: ExportFormat) => {
+    async (format: ExportFormat, options?: { downscale?: boolean }) => {
       const map = mapRef.current;
       if (!map) {
         dispatch({ type: "SET_ERROR", error: i18n.t("export.errors.mapNotReady") });
@@ -201,7 +201,7 @@ export function useExport() {
             : {}),
         };
 
-        const size = resolveCanvasSize(widthInches, heightInches);
+        const size = resolveCanvasSize(widthInches, heightInches, options?.downscale ?? true);
 
         const lat = Number(form.latitude) || 0;
         const lon = Number(form.longitude) || 0;
@@ -238,6 +238,7 @@ export function useExport() {
             coordinateText,
             showOverlay: form.showMarkers,
             includeCredits: form.includeCredits,
+            includeOsmAttribution: form.includeOsmAttribution,
             posterLayout: getPosterLayoutOptions(form),
             markers: hasVisibleMarkers ? state.markers : [],
             markerIcons: hasVisibleOverlays
@@ -280,6 +281,7 @@ export function useExport() {
           coordinateText,
           showOverlay: form.showMarkers,
           includeCredits: form.includeCredits,
+          includeOsmAttribution: form.includeOsmAttribution,
           posterLayout: getPosterLayoutOptions(form),
           markers: hasVisibleMarkers ? state.markers : [],
           markerIcons: hasVisibleOverlays

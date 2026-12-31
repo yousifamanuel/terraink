@@ -52,6 +52,7 @@ interface PosterTextOverlayProps {
   /** Pre-formatted coordinates; "" hides them. */
   coordinateText?: string;
   includeCredits: boolean;
+  includeOsmAttribution: boolean;
   showOverlay: boolean;
   template: PosterStyleTemplate;
   /** Poster width ÷ height and theme, for the decoration and border pattern. */
@@ -73,6 +74,7 @@ export default function PosterTextOverlay({
   showPosterText,
   coordinateText,
   includeCredits,
+  includeOsmAttribution,
   showOverlay,
   template,
   aspect,
@@ -289,7 +291,7 @@ export default function PosterTextOverlay({
         </>
       )}
 
-      <span
+      {includeOsmAttribution ? <span
         className="poster-attribution"
         style={{
           ...attributionBaseStyle,
@@ -298,7 +300,7 @@ export default function PosterTextOverlay({
         }}
       >
         &copy; OpenStreetMap
-      </span>
+      </span> : null}
 
       {includeCredits && (
         <span

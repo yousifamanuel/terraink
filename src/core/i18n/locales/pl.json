@@ -220,7 +220,9 @@
       "showRoads": "Drogi",
       "showRail": "Koleje",
       "showAeroway": "Lotniska",
-      "showBorders": "Granice"
+      "showBorders": "Granice",
+      "showAppCredit": "Pokaż oznaczenie aplikacji",
+      "showOsmAttribution": "Pokaż informację o OpenStreetMap"
     },
     "dimensions": {
       "widthCm": "Szerokość (cm)",
@@ -589,6 +591,15 @@
     },
     "flyout": {
       "download": "Pobierz"
+    },
+    "resolution": {
+      "title": "Wybierz rozdzielczość eksportu",
+      "description": "Wybierz, czy eksport ma mieścić się w zalecanych limitach rozmiaru.",
+      "optimized": "Rozmiar zoptymalizowany",
+      "optimizedDescription": "Zmniejsz duże plakaty, aby eksportować je szybciej i pewniej.",
+      "full": "Pełny żądany rozmiar",
+      "fullDescription": "Użyj pełnych wymiarów przy 300 DPI. Duże eksporty mogą zużywać więcej pamięci lub się nie powieść.",
+      "cancel": "Anuluj"
     },
     "support": {
       "close": "Zamknij",

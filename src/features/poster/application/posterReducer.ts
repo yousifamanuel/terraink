@@ -100,6 +100,7 @@ export interface PosterForm {
   /** Text between latitude and longitude; "" = none (just a space). */
   coordinateSeparator: string;
   includeCredits: boolean;
+  includeOsmAttribution: boolean;
   includeLandcover: boolean;
   includeBuildings: boolean;
   includeWater: boolean;

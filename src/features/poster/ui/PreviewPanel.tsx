@@ -482,6 +482,7 @@ export default function PreviewPanel() {
                 : ""
             }
             includeCredits={form.includeCredits}
+            includeOsmAttribution={form.includeOsmAttribution}
             showOverlay={form.showMarkers}
             template={posterLayout}
             aspect={aspect}

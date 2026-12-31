@@ -217,7 +217,9 @@
       "showRoads": "显示道路",
       "showRail": "显示铁路",
       "showAeroway": "显示航空设施",
-      "showBorders": "显示国界"
+      "showBorders": "显示国界",
+      "showAppCredit": "显示应用署名",
+      "showOsmAttribution": "显示 OpenStreetMap 署名"
     },
     "dimensions": {
       "widthCm": "宽度 (cm)",
@@ -583,6 +585,15 @@
     },
     "flyout": {
       "download": "下载"
+    },
+    "resolution": {
+      "title": "选择导出分辨率",
+      "description": "选择是否将导出内容限制在建议的尺寸范围内。",
+      "optimized": "优化尺寸",
+      "optimizedDescription": "缩小大型海报，以便更快、更可靠地导出。",
+      "full": "完整的指定尺寸",
+      "fullDescription": "使用完整的 300 DPI 尺寸。大型导出可能占用更多内存或失败。",
+      "cancel": "取消"
     },
     "support": {
       "close": "关闭",

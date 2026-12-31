@@ -4,6 +4,7 @@ import type { ExportFormat } from "@/features/export/domain/types";
 import { CloseIcon, DownloadIcon, LoaderIcon } from "@/shared/ui/Icons";
 import { useTranslation } from "react-i18next";
 import SocialLinkGroup from "@/shared/ui/SocialLinkGroup";
+import ExportResolutionModal from "./ExportResolutionModal";
 
 const FORMAT_OPTIONS: { format: ExportFormat; label: string }[] = [
   { format: "png", label: "PNG" },
@@ -20,6 +21,7 @@ export default function ExportFab({ isMobile }: ExportFabProps) {
   const { isExporting, exportPoster } = useExport();
   const [isOpen, setIsOpen] = useState(false);
   const [activeFormat, setActiveFormat] = useState<ExportFormat | null>(null);
+  const [pendingFormat, setPendingFormat] = useState<ExportFormat | null>(null);
   const [isTriggerVisible, setIsTriggerVisible] = useState(true);
 
   useEffect(() => {
@@ -51,9 +53,10 @@ export default function ExportFab({ isMobile }: ExportFabProps) {
     };
   }, [isMobile]);
 
-  const runExport = (format: ExportFormat) => {
+  const runExport = (format: ExportFormat, downscale: boolean) => {
+    setPendingFormat(null);
     setActiveFormat(format);
-    void exportPoster(format);
+    void exportPoster(format, { downscale });
   };
 
   const triggerClass = isMobile
@@ -105,7 +108,7 @@ export default function ExportFab({ isMobile }: ExportFabProps) {
                   key={format}
                   type="button"
                   className={`export-modal-option export-modal-option--${format}`}
-                  onClick={() => runExport(format)}
+                  onClick={() => setPendingFormat(format)}
                   disabled={isExporting}
                 >
                   {isExporting && activeFormat === format ? (
@@ -123,6 +126,12 @@ export default function ExportFab({ isMobile }: ExportFabProps) {
             <SocialLinkGroup variant="mobile-export" />
           </div>
         </div>
+      ) : null}
+      {pendingFormat ? (
+        <ExportResolutionModal
+          onChoose={(downscale) => runExport(pendingFormat, downscale)}
+          onCancel={() => setPendingFormat(null)}
+        />
       ) : null}
     </>
   );

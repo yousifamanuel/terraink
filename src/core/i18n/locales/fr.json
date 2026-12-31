@@ -219,7 +219,9 @@
       "showRoads": "Routes",
       "showRail": "Voies ferrées",
       "showAeroway": "Aéroports",
-      "showBorders": "Frontières"
+      "showBorders": "Frontières",
+      "showAppCredit": "Afficher le crédit de l’application",
+      "showOsmAttribution": "Afficher la mention OpenStreetMap"
     },
     "dimensions": {
       "widthCm": "Largeur (cm)",
@@ -587,6 +589,15 @@
     },
     "flyout": {
       "download": "Télécharger"
+    },
+    "resolution": {
+      "title": "Choisir la résolution d’exportation",
+      "description": "Choisissez si l’exportation doit respecter les limites de taille recommandées.",
+      "optimized": "Taille optimisée",
+      "optimizedDescription": "Réduisez les grandes affiches pour accélérer et fiabiliser l’exportation.",
+      "full": "Taille complète demandée",
+      "fullDescription": "Utilisez les dimensions complètes à 300 DPI. Les gros fichiers peuvent utiliser plus de mémoire ou échouer.",
+      "cancel": "Annuler"
     },
     "support": {
       "close": "Fermer",

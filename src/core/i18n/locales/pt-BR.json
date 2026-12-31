@@ -219,7 +219,9 @@
       "showRoads": "Ruas",
       "showRail": "Ferrovias",
       "showAeroway": "Aeroportos",
-      "showBorders": "Fronteiras"
+      "showBorders": "Fronteiras",
+      "showAppCredit": "Mostrar crédito do aplicativo",
+      "showOsmAttribution": "Mostrar aviso do OpenStreetMap"
     },
     "dimensions": {
       "widthCm": "Largura (cm)",
@@ -587,6 +589,15 @@
     },
     "flyout": {
       "download": "Baixar"
+    },
+    "resolution": {
+      "title": "Escolha a resolução de exportação",
+      "description": "Escolha se a exportação deve respeitar os limites de tamanho recomendados.",
+      "optimized": "Tamanho otimizado",
+      "optimizedDescription": "Reduza pôsteres grandes para exportações mais rápidas e confiáveis.",
+      "full": "Tamanho completo solicitado",
+      "fullDescription": "Use as dimensões completas a 300 DPI. Exportações grandes podem consumir mais memória ou falhar.",
+      "cancel": "Cancelar"
     },
     "support": {
       "close": "Fechar",
